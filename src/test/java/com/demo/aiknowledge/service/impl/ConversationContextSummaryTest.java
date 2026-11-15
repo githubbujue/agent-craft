@@ -8,6 +8,7 @@ import com.demo.aiknowledge.entity.Message;
 import com.demo.aiknowledge.mapper.ConversationContextMapper;
 import com.demo.aiknowledge.mapper.MessageMapper;
 import com.demo.aiknowledge.service.CacheService;
+import com.demo.aiknowledge.service.EmbeddingClient;
 import com.demo.aiknowledge.service.SummaryGenerator;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.ibatis.builder.MapperBuilderAssistant;
@@ -50,6 +51,8 @@ class ConversationContextSummaryTest {
     private ObjectMapper objectMapper;
     @Mock
     private SummaryGenerator summaryGenerator;
+    @Mock
+    private EmbeddingClient embeddingClient;
 
     private ConversationContextServiceImpl service;
 
@@ -62,7 +65,7 @@ class ConversationContextSummaryTest {
     void setUp() {
         service = new ConversationContextServiceImpl(
                 messageMapper, conversationContextMapper, cacheService,
-                objectMapper, stringRedisTemplate, summaryGenerator);
+                objectMapper, stringRedisTemplate, summaryGenerator, embeddingClient);
         ReflectionTestUtils.setField(service, "taskExecutor", taskExecutor);
     }
 

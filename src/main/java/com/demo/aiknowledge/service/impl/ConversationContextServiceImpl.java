@@ -9,12 +9,15 @@ import com.demo.aiknowledge.mapper.ConversationContextMapper;
 import com.demo.aiknowledge.mapper.MessageMapper;
 import com.demo.aiknowledge.service.CacheService;
 import com.demo.aiknowledge.service.ConversationContextService;
+import com.demo.aiknowledge.service.EmbeddingClient;
 import com.demo.aiknowledge.service.SummaryGenerator;
 import com.demo.aiknowledge.util.TextSimilarity;
+import com.demo.aiknowledge.util.VectorMath;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -44,6 +47,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
     private final ObjectMapper objectMapper;
     private final StringRedisTemplate stringRedisTemplate;
     private final SummaryGenerator summaryGenerator;
+    private final EmbeddingClient embeddingClient;
     /**
      * 摘要专用线程池（summaryTaskExecutor），与 SSE 转发的 applicationTaskExecutor 隔离。
      * 用字段注入是因为 @RequiredArgsConstructor 生成的构造参数带不上 @Qualifier，
@@ -426,7 +430,11 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             Long lastMsgId = messages.get(messages.size() - 1).getId();
             int nextVersion = (context.getSummaryVersion() == null ? 0 : context.getSummaryVersion()) + 1;
 
-            conversationContextMapper.update(null,
+            // 新摘要必须配新向量：生成失败就显式写 NULL，绝不能让"旧向量 + 新摘要"
+            // 的错配留在库里 —— 那种错配不会报错，只会让召回命中已经过时的历史会话。
+            String embeddingJson = buildEmbeddingJson(summaryText);
+
+            LambdaUpdateWrapper<ConversationContext> summaryUpdate =
                     new LambdaUpdateWrapper<ConversationContext>()
                             .eq(ConversationContext::getConversationId, conversationId)
                             .set(ConversationContext::getSummary, summaryText)
@@ -435,8 +443,15 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                             .set(ConversationContext::getSummaryStatus,
                                     degraded ? SUMMARY_STATUS_FAILED : SUMMARY_STATUS_READY)
                             .set(ConversationContext::getSummaryUpdateTime, LocalDateTime.now())
-                            .set(ConversationContext::getUpdateTime, LocalDateTime.now())
-            );
+                            .set(ConversationContext::getUpdateTime, LocalDateTime.now());
+            if (embeddingJson != null) {
+                summaryUpdate.set(ConversationContext::getEmbedding, embeddingJson);
+            } else {
+                // 用 setSql 而不是 set(field, null)：后者依赖 MP 对 null 的拼接行为，
+                // 这里要的是"确定把脏向量清掉"
+                summaryUpdate.setSql("embedding = NULL");
+            }
+            conversationContextMapper.update(null, summaryUpdate);
 
             invalidateSummaryCache(conversationId);
 
@@ -614,6 +629,9 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             if (context.getSummary() == null) {
                 String summary = generateConversationSummary(conversationId);
                 context.setSummary(summary);
+                // 新摘要 → 同步重算向量。生成失败时留 null：此处库里原本没有摘要，
+                // 也就不存在"旧向量配新摘要"，而 updateById 会忽略 null 不覆盖旧值
+                context.setEmbedding(buildEmbeddingJson(summary));
             }
 
             // 3. 计算重要性评分
@@ -655,6 +673,16 @@ public class ConversationContextServiceImpl implements ConversationContextServic
         }
     }
 
+    /**
+     * 向量召回阈值：问题向量与历史摘要向量的余弦相似度下限。
+     *
+     * <p>0.5 是在 text-embedding-v1 上的经验值：低于 0.45 时"今天天气怎么样"也会
+     * 蹭上历史摘要；高于 0.6 时"上次我们说的部署方案"（措辞差异大）反而漏召。
+     * 阈值可用配置覆盖，不必改代码。
+     */
+    @Value("${memory.recall.vector.min-similarity:0.5}")
+    private double vectorRecallMinSimilarity;
+
     /** 召回候选池：先取候选再打分，而不是先 LIMIT topK 再过滤（那样只能从 topK 条里筛） */
     private static final int RECALL_CANDIDATE_LIMIT = 20;
     /**
@@ -689,8 +717,19 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                         .orderByDesc(ConversationContext::getUpdateTime)
                         .last("LIMIT " + RECALL_CANDIDATE_LIMIT)
         );
+        if (candidates.isEmpty()) {
+            return Collections.emptyList();
+        }
 
-        return candidates.stream()
+        // 向量优先；不可用或全部低于阈值时回退关键词。
+        // 回退而不是"向量说没有就没有"：阈值是经验值，宁可按关键词多带一条
+        // （块里已声明"无关时请忽略"），也不要因为阈值选偏而彻底不召回。
+        List<ConversationContext> byVector = recallByVector(query, candidates, topK);
+        if (!byVector.isEmpty()) {
+            return byVector;
+        }
+
+        List<ConversationContext> byKeyword = candidates.stream()
                 .filter(context -> TextSimilarity.isRelevant(
                         query, context.getSummary(), RECALL_MIN_COVERAGE, RECALL_MIN_HIT_GRAMS))
                 .sorted(Comparator.comparingDouble(
@@ -699,6 +738,125 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                         .reversed())
                 .limit(topK)
                 .collect(Collectors.toList());
+        if (!byKeyword.isEmpty()) {
+            log.info("[Recall] 关键词兜底召回 {} 条（候选 {}）", byKeyword.size(), candidates.size());
+        }
+        return byKeyword;
+    }
+
+    private record ScoredContext(ConversationContext context, double score) {
+    }
+
+    /**
+     * 向量召回。返回空列表表示"这条路没有可用结果"，由调用方回退到关键词匹配。
+     *
+     * <p>候选里 embedding 为空的行（改造前的存量数据、或上次向量化失败）会在这里
+     * 一次性批量补齐并回写，否则存量会话永远进不了向量召回。
+     */
+    private List<ConversationContext> recallByVector(String query, List<ConversationContext> candidates,
+                                                     int topK) {
+        if (!embeddingClient.isAvailable()) {
+            return Collections.emptyList();
+        }
+        Optional<double[]> queryVector = embeddingClient.embedOne(query);
+        if (queryVector.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        Map<Long, double[]> vectors = new HashMap<>();
+        List<ConversationContext> missing = new ArrayList<>();
+        for (ConversationContext candidate : candidates) {
+            double[] vector = VectorMath.fromJson(candidate.getEmbedding());
+            if (vector == null) {
+                missing.add(candidate);
+            } else {
+                vectors.put(candidate.getId(), vector);
+            }
+        }
+        backfillEmbeddings(missing, vectors);
+
+        if (vectors.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        List<ScoredContext> hits = new ArrayList<>();
+        for (ConversationContext candidate : candidates) {
+            double[] vector = vectors.get(candidate.getId());
+            if (vector == null) {
+                continue;
+            }
+            double score = VectorMath.cosine(queryVector.get(), vector);
+            if (score >= vectorRecallMinSimilarity) {
+                hits.add(new ScoredContext(candidate, score));
+            }
+        }
+        if (hits.isEmpty()) {
+            log.debug("[Recall] 向量召回无命中（阈值 {}）- 候选: {}", vectorRecallMinSimilarity, candidates.size());
+            return Collections.emptyList();
+        }
+
+        List<ConversationContext> result = hits.stream()
+                .sorted(Comparator.comparingDouble(ScoredContext::score).reversed())
+                .limit(topK)
+                .map(ScoredContext::context)
+                .collect(Collectors.toList());
+        log.info("[Recall] 向量召回 {} 条（候选 {}，阈值 {}，最高分 {}）",
+                result.size(), candidates.size(), vectorRecallMinSimilarity,
+                String.format("%.3f", hits.get(0).score()));
+        return result;
+    }
+
+    /**
+     * 给缺向量的候选批量补向量并回写。任何异常只记日志 —— 补不上就当没有向量，
+     * 召回会继续走关键词路径，不能因为补齐失败影响本次问答。
+     */
+    private void backfillEmbeddings(List<ConversationContext> missing, Map<Long, double[]> vectors) {
+        if (missing.isEmpty()) {
+            return;
+        }
+        List<String> texts = missing.stream()
+                .map(ConversationContext::getSummary)
+                .collect(Collectors.toList());
+        Optional<List<double[]>> generated = embeddingClient.embed(texts);
+        if (generated.isEmpty() || generated.get().size() != missing.size()) {
+            return;
+        }
+        List<double[]> generatedVectors = generated.get();
+        for (int i = 0; i < missing.size(); i++) {
+            ConversationContext context = missing.get(i);
+            String json = VectorMath.toJson(generatedVectors.get(i));
+            if (json == null || context.getId() == null) {
+                continue;
+            }
+            try {
+                LambdaUpdateWrapper<ConversationContext> update =
+                        new LambdaUpdateWrapper<ConversationContext>()
+                                .eq(ConversationContext::getId, context.getId())
+                                // 只在仍为空时写：并发下别的线程可能已经补过
+                                .isNull(ConversationContext::getEmbedding)
+                                .set(ConversationContext::getEmbedding, json);
+                if (context.getSummaryVersion() != null) {
+                    // 摘要已换代则放弃：否则会把旧摘要的向量写给新摘要
+                    update.eq(ConversationContext::getSummaryVersion, context.getSummaryVersion());
+                }
+                conversationContextMapper.update(null, update);
+                context.setEmbedding(json);
+                vectors.put(context.getId(), generatedVectors.get(i));
+            } catch (Exception e) {
+                log.warn("[Recall] 回写 embedding 失败 - conversationId: {}, error: {}",
+                        context.getConversationId(), e.getMessage());
+            }
+        }
+    }
+
+    /**
+     * 摘要文本 → 向量 JSON；不可用或失败返回 null。
+     */
+    private String buildEmbeddingJson(String summary) {
+        if (summary == null || summary.isBlank() || !embeddingClient.isAvailable()) {
+            return null;
+        }
+        return embeddingClient.embedOne(summary).map(VectorMath::toJson).orElse(null);
     }
 
     @Override

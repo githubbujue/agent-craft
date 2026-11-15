@@ -36,14 +36,15 @@ public class ConversationContext {
     private String summary;
 
     /**
-     * 对话向量 —— <b>预留字段，从未写入，目前恒为 null</b>。
+     * 摘要向量（{@link com.demo.aiknowledge.util.VectorMath#toJson} 序列化的数组，1536 维）。
      *
-     * <p>跨会话召回现在走 2-gram 文本相似度（{@code util/TextSimilarity}），而不是向量检索。
-     * 原因：向量库在 Python 侧（FAISS/Milvus），而召回逻辑在 Java 侧，
-     * 跨进程检索的架构成本远高于收益；且召回对象是"已浓缩的会话摘要"，短文本上 2-gram 够用。
+     * <p>写入时机：摘要生成成功后（{@code runSummaryTask} / {@code saveLongTermMemory}）；
+     * 向量生成失败时显式写 NULL —— 不允许"旧向量 + 新摘要"的错配留在库里，
+     * 那种错配不会报错，只会让召回命中已经过时的历史会话。
      *
-     * <p>将来会话量上来（几百条以上）时：由 Python 侧生成向量回写此字段，
-     * 并提供检索接口，Java 侧改为调用即可。在此之前不要把它当成已实现的能力。
+     * <p>读取时机：跨会话召回（{@code recallByVector}）优先用余弦相似度排序；
+     * 候选缺向量时批量补齐并回写（存量数据靠这一步自动收敛）；
+     * 向量不可用或全部低于阈值时，回退到 {@code util/TextSimilarity} 的 2-gram 匹配。
      */
     private String embedding;
 

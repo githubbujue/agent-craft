@@ -665,10 +665,11 @@ Java 的 `ConversationContextService` 从 MySQL 维护 `conversation_context`（
   中文查询**必然零命中**。改成 2-gram 覆盖率 + 命中数双条件后接进两条链路，
   问"上次我们说的部署方案"能把另一个会话的摘要召回来。阈值是拿真实数据标定的
   （纯覆盖率 0.25 会漏掉典型提问，见 [docs/记忆改造计划.md](docs/记忆改造计划.md) §七）。
-- **别把设计当实现**：`conversation_context` 表在 Java 侧是**真实读写**的（摘要 / 窗口 / 重要性），
-  但 Python 链路从不访问它。`embedding` 字段是**预留、从未写入** —— 跨会话召回目前走 2-gram 文本
-  相似度而不是向量：向量在 Python 侧的 FAISS/Milvus，召回逻辑在 Java 侧，跨进程检索的成本
-  远高于收益。等会话量上来再做。
+- **别把设计当实现**：`conversation_context` 表在 Java 侧是**真实读写**的（摘要 / 窗口 / 重要性 / 向量），
+  但 Python 链路从不访问它。`embedding` 字段改造初期一直是 NULL，阶段 3.2 才真正写入：
+  摘要生成后调 Python 的 `/api/internal/embed` 拿 1536 维向量落库，召回按余弦排序（阈值 0.5），
+  向量缺失或不可用时才回退 2-gram。**没有切 Milvus** —— 候选池只有 20 条摘要，浮点运算比一次
+  DB 查询还便宜，而引入向量库要额外承担双写一致性。
 
 **面试要点**
 - 为什么分层？→ 生命周期与读写成本的权衡：请求内 contextvars → 24 小时 Redis → 持久化向量库
@@ -676,8 +677,8 @@ Java 的 `ConversationContextService` 从 MySQL 维护 `conversation_context`（
 - 记忆存在哪、谁在用？→ 必须能说出具体文件和具体 Agent
 - 用户记忆做到哪一步？→ **完整闭环**：预筛 + LLM 抽取 → MySQL → 读侧阈值过滤注入 → 管理端可删。
   正则降为兜底，成本靠预筛控制
-- 跨会话记忆呢？→ `conversation_context` 存摘要，2-gram 召回；`embedding` 字段预留但未用，
-  原因是向量在 Python 侧、召回在 Java 侧，跨进程成本不划算
+- 跨会话记忆呢？→ `conversation_context` 存摘要 + 摘要向量，召回**向量优先**（余弦 ≥ 0.5）、
+  2-gram 兜底；候选缺向量会惰性补齐并回写。仍不上 Milvus：单用户候选池 20 条，够用
 
 ### 3.5 EventBus 与轨迹落库
 

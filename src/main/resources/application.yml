@@ -36,6 +36,15 @@ ai:
 internal:
   token: ${INTERNAL_TOKEN:}
 
+# 跨会话召回的向量检索（阶段 3.2）
+# enabled=false：完全不调 Python 向量接口，召回退回 2-gram 关键词匹配
+# min-similarity：余弦相似度下限，低于该值的历史摘要不注入 Prompt
+memory:
+  recall:
+    vector:
+      enabled: ${MEMORY_VECTOR_RECALL:true}
+      min-similarity: ${MEMORY_VECTOR_MIN_SIMILARITY:0.5}
+
 # 阿里云短信配置
 aliyun:
   sms:

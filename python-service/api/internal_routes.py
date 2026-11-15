@@ -124,3 +124,70 @@ async def summarize(payload: SummarizeRequest,
         raise HTTPException(status_code=500, detail="摘要生成失败: 模型返回为空或兜底话术")
 
     return SummarizeResponse(summary=summary, covered_messages=len(dialog_msgs))
+
+
+# ---------------------------------------------------------------------------
+# 向量接口：Java 侧写 conversation_context.embedding / 向量召回时调用。
+#
+# 刻意与 /internal/summarize 分开而不是合成一个接口：摘要走 LLM（10s 级、失败降级
+# 到关键词桩），向量走 embedding（毫秒级、失败必须显式知道才能不写脏数据）。
+# 两者超时与降级语义不同，混在一个接口里调用方就没法分别设超时。
+# ---------------------------------------------------------------------------
+MAX_EMBED_TEXTS = 64
+MAX_EMBED_CHARS = 2000
+EMBED_BATCH_SIZE = 25  # DashScope 单批上限
+
+
+class EmbedRequest(BaseModel):
+    texts: List[str] = Field(default_factory=list)
+
+
+class EmbedResponse(BaseModel):
+    vectors: List[List[float]]
+    dim: int
+    model: str = ""
+
+
+def _embedding_model_name() -> str:
+    try:
+        from core.vector_store import vector_store_manager
+        return str(getattr(vector_store_manager.embeddings, "model", "") or "")
+    except Exception:
+        return ""
+
+
+@router.post("/internal/embed", response_model=EmbedResponse)
+async def embed(payload: EmbedRequest,
+                x_internal_token: Optional[str] = Header(None)):
+    """批量文本转向量，供 Java 侧写 embedding 字段与向量召回使用"""
+    _verify_internal_token(x_internal_token)
+
+    texts = [(t or "").strip() for t in payload.texts]
+    texts = [t[:MAX_EMBED_CHARS] for t in texts if t]
+    if not texts:
+        raise HTTPException(status_code=400, detail="texts 为空，无内容可向量化")
+    if len(texts) > MAX_EMBED_TEXTS:
+        raise HTTPException(status_code=400, detail=f"单次最多 {MAX_EMBED_TEXTS} 条文本")
+
+    try:
+        from core.vector_store import vector_store_manager
+        embeddings = vector_store_manager.embeddings
+        vectors: List[List[float]] = []
+        for start in range(0, len(texts), EMBED_BATCH_SIZE):
+            batch = texts[start:start + EMBED_BATCH_SIZE]
+            batch_vectors = embeddings.embed_documents(batch)
+            if not batch_vectors or len(batch_vectors) != len(batch):
+                raise ValueError(
+                    f"向量条数不匹配: 期望 {len(batch)}, 实际 {len(batch_vectors) if batch_vectors else 0}"
+                )
+            vectors.extend([[float(x) for x in vec] for vec in batch_vectors])
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"[Internal] embed failed - texts: {len(texts)}: {e}")
+        raise HTTPException(status_code=500, detail=f"向量化失败: {e}")
+
+    if not vectors or not vectors[0]:
+        raise HTTPException(status_code=500, detail="向量化失败: 返回空向量")
+    return EmbedResponse(vectors=vectors, dim=len(vectors[0]),
+                         model=_embedding_model_name())
