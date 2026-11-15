@@ -195,7 +195,8 @@ public class ChatServiceImpl implements ChatService {
         messageMapper.updateById(message);
 
         // 3. 清除该会话的缓存，确保下次获取时从数据库读取最新数据
-        String cacheKey = CacheConfig.CacheConstants.KEY_CONVERSATION_CONTEXT + message.getConversationId();
+        //    key 只传业务 id：前缀由 CacheService 统一加，必须与读取端拼法一致
+        String cacheKey = String.valueOf(message.getConversationId());
         cacheService.delete(CacheConfig.CacheConstants.CACHE_CONVERSATION_CONTEXT, cacheKey);
         log.debug("Cleared conversation context cache for conversationId: {}", message.getConversationId());
 

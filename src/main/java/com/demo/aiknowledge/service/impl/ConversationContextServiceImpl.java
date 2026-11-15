@@ -84,7 +84,11 @@ public class ConversationContextServiceImpl implements ConversationContextServic
 
     @Override
     public List<Message> getConversationContext(Long conversationId, int maxMessages) {
-        String cacheKey = CacheConfig.CacheConstants.KEY_CONVERSATION_CONTEXT + conversationId;
+        // key 只传业务 id：前缀由 CacheService 按 cacheName 统一拼（getCachePrefix）。
+        // 这里再手动拼一次 KEY_CONVERSATION_CONTEXT 会得到 conv:ctx:conv:ctx:<id> ——
+        // 读写都用同一拼法时功能不受影响，但键名冗余，且任何一个"只传 id"的调用方
+        // 都读不到这份缓存（隐性失配，排查时极难发现）。
+        String cacheKey = String.valueOf(conversationId);
 
         // 1. 先查 Redis (获取原始 Object 列表，避免直接强转泛型导致 ClassCastException)
         // 注意：这里泛型指定为 List.class，内部元素会是 LinkedHashMap
@@ -166,7 +170,8 @@ public class ConversationContextServiceImpl implements ConversationContextServic
     @Override
     @Transactional
     public void updateConversationContext(Long conversationId, Long userId, Message newMessage) {
-        String cacheKey = CacheConfig.CacheConstants.KEY_CONVERSATION_CONTEXT + conversationId;
+        // 与读取端同一 key（只传 id，前缀由 CacheService 加），否则写进去的缓存读不到
+        String cacheKey = String.valueOf(conversationId);
 
         // 1. 获取当前上下文
         List<Message> currentContext = getConversationContext(conversationId, MAX_WINDOW_SIZE);
