@@ -10,6 +10,8 @@ import com.demo.aiknowledge.mapper.ConversationMapper;
 import com.demo.aiknowledge.mapper.KnowledgeDocMapper;
 import com.demo.aiknowledge.service.AiService;
 import com.demo.aiknowledge.service.CacheService;
+import com.demo.aiknowledge.service.InternalApiHeaders;
+import com.demo.aiknowledge.service.InternalTokenSource;
 import com.demo.aiknowledge.service.UserService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -18,9 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -47,6 +47,7 @@ public class AiServiceImpl implements AiService {
     private final ObjectMapper objectMapper;
     private final UserService userService;
     private final CacheService cacheService;
+    private final InternalTokenSource tokenSource;
 
     @Value("${ai.service.url}")
     private String aiServiceUrl;
@@ -138,9 +139,8 @@ public class AiServiceImpl implements AiService {
             requestBody.put("file_path", filePath);
             requestBody.put("doc_id", docId);
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
+                    InternalApiHeaders.json(tokenSource.token()));
 
             // 调用 Python 服务
             String url = aiServiceUrl + "/parse";
@@ -199,10 +199,6 @@ public class AiServiceImpl implements AiService {
             // 2. 构建请求（使用 /ask 接口，它内部已使用 RouterAgent）
             Map<String, Object> requestBody = buildAiRequestBody(question, context, userId, conversationId);
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
-
             // 使用原来的 /ask 接口（它内部已使用 RouterAgent）
             String url = aiServiceUrl + "/ask";
             log.info(">>> [AI Service] 正在调用 Python 服务: {}", url);
@@ -211,6 +207,8 @@ public class AiServiceImpl implements AiService {
             // 4. 发起调用
             ResponseEntity<Map> response;
             try {
+                HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
+                        InternalApiHeaders.json(tokenSource.token()));
                 response = restTemplate.postForEntity(url, entity, Map.class);
             } catch (Exception e) {
                 // 捕获网络层面的异常（如 ConnectionRefused, Timeout, UnknownHost）
@@ -318,15 +316,15 @@ public class AiServiceImpl implements AiService {
             requestBody.put("user_id", String.valueOf(userId));
         }
 
-        // 判断用户是否为管理员（userId == 1L 为管理员）
-        boolean isAdmin = (userId != null && userId == 1L);
+        // 普通聊天入口始终是用户链路：数据库主键不是权限角色。
+        // 管理员能力仅由受 ROLE_ADMIN 保护的管理端方法 buildAdminRequestBody 开启。
         if (userId != null) {
             User user = userService.getById(userId);
             if (user != null) {
                 requestBody.put("username", user.getUsername());
             }
         }
-        requestBody.put("is_admin", isAdmin);
+        requestBody.put("is_admin", false);
         return requestBody;
     }
 
@@ -383,9 +381,8 @@ public class AiServiceImpl implements AiService {
         String url = aiServiceUrl + "/ask/stream";
         log.info(">>> {} 调用 Python 流式接口: {}, 请求体: {}", tag, url, requestBody);
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
+        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
+                InternalApiHeaders.json(tokenSource.token()));
 
         restTemplate.execute(url, HttpMethod.POST,
                 restTemplate.httpEntityCallback(entity, Map.class),
@@ -424,9 +421,8 @@ public class AiServiceImpl implements AiService {
             Map<String, Object> requestBody = new HashMap<>();
             requestBody.put("question", question);
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
+                    InternalApiHeaders.json(tokenSource.token()));
 
             String url = aiServiceUrl + "/summary";
             ResponseEntity<Map> response = restTemplate.postForEntity(url, entity, Map.class);
@@ -457,9 +453,8 @@ public class AiServiceImpl implements AiService {
             // file_path 也是必需的参数，但删除逻辑不需要它，传空串
             requestBody.put("file_path", "");
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
+                    InternalApiHeaders.json(tokenSource.token()));
 
             String url = aiServiceUrl + "/delete";
             ResponseEntity<Map> response = restTemplate.postForEntity(url, entity, Map.class);
@@ -483,9 +478,8 @@ public class AiServiceImpl implements AiService {
             // 与流式链路共用同一份请求体（含 user_id 透传）—— 详见 buildAdminRequestBody 注释
             Map<String, Object> requestBody = buildAdminRequestBody(question, context, adminId);
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
+                    InternalApiHeaders.json(tokenSource.token()));
 
             String url = aiServiceUrl + "/ask";
             log.info(">>> [Admin AI Service] Calling Python service: {}", url);

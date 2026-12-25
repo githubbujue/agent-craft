@@ -1,4 +1,5 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
+from api.internal_auth import require_internal_token
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from workflows import RouterAgent
@@ -12,7 +13,7 @@ import uuid
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_internal_token)])
 
 router_agent = RouterAgent()
 

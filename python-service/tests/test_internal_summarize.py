@@ -28,7 +28,8 @@ def client(monkeypatch):
 @pytest.fixture
 def fake_llm(monkeypatch):
     """替换 llm_service.generate，避免测试真的调模型"""
-    from core.llm import llm_service
+    import sys
+    import types
 
     state = {"reply": "用户希望整理项目部署方案，已确认使用 Docker 部署，尚未确定监控方案。",
              "error": None, "prompts": []}
@@ -39,7 +40,9 @@ def fake_llm(monkeypatch):
             raise state["error"]
         return state["reply"]
 
-    monkeypatch.setattr(llm_service, "generate", fake_generate)
+    module = types.ModuleType("core.llm")
+    module.llm_service = types.SimpleNamespace(generate=fake_generate)
+    monkeypatch.setitem(sys.modules, "core.llm", module)
     return state
 
 
@@ -56,10 +59,12 @@ def _body(messages=None, old_summary=None):
 
 class TestAuth:
 
-    def test_rejects_when_token_not_configured(self, client, fake_llm, monkeypatch):
+    def test_rejects_when_token_not_configured(self, client, fake_llm, monkeypatch, tmp_path):
         from core.config import config
 
         monkeypatch.setattr(config, "INTERNAL_TOKEN", "", raising=False)
+        # 显式指向不存在的密钥文件：否则本地跑测试时会读到真实 .secrets 里的 token
+        monkeypatch.setattr("core.internal_token.TOKEN_FILE", tmp_path / "missing-token")
 
         r = client.post("/api/internal/summarize", json=_body(),
                         headers={"X-Internal-Token": "whatever"})

@@ -14,7 +14,7 @@ services:
       MYSQL_USER: ${MYSQL_USER:-ai_knowledge}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ai_knowledge_2024}
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -35,7 +35,7 @@ services:
     container_name: ai-knowledge-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -73,7 +73,9 @@ services:
       REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
       # JWT 配置
-      JWT_SECRET: ${JWT_SECRET:-docker-jwt-secret-change-in-production}
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET for both backends}"
+      INTERNAL_TOKEN_FILE: /app/.secrets/internal-token
+      INTERNAL_TOKEN: "${INTERNAL_TOKEN:-}"
       # 七牛云配置（留空则使用本地存储）
       QINIU_ACCESS_KEY: ${QINIU_ACCESS_KEY:-}
       QINIU_SECRET_KEY: ${QINIU_SECRET_KEY:-}
@@ -92,6 +94,7 @@ services:
       - "8080:8080"
     volumes:
       - java_uploads:/app/uploads
+      - internal_secrets:/app/.secrets
     networks:
       - ai-knowledge-net
 
@@ -105,6 +108,9 @@ services:
     container_name: ai-knowledge-python
     restart: unless-stopped
     environment:
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET for both backends}"
+      INTERNAL_TOKEN_FILE: /app/.secrets/internal-token
+      INTERNAL_TOKEN: "${INTERNAL_TOKEN:-}"
       # AI API Key（必须配置）
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-sk-your-api-key-here}
       # Embedding 模型
@@ -139,12 +145,14 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
       # 日志级别
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
-    ports:
-      - "8000:8000"
+    # Only Java and the frontend proxy access Python on the Docker network.
+    expose:
+      - "8000"
     volumes:
       - python_faiss:/app/faiss_index
       - python_temp:/app/temp
       - python_uploads:/app/uploads
+      - internal_secrets:/app/.secrets:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
@@ -203,6 +211,8 @@ volumes:
   python_temp:
     driver: local
   python_uploads:
+    driver: local
+  internal_secrets:
     driver: local
   # milvus_data:
   #   driver: local

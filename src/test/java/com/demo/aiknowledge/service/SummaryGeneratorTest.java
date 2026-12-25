@@ -35,7 +35,7 @@ class SummaryGeneratorTest {
 
     @BeforeEach
     void setUp() {
-        generator = new SummaryGenerator(restTemplate, URL, "test-token");
+        generator = new SummaryGenerator(restTemplate, URL, () -> "test-token");
     }
 
     private List<Message> messages() {
@@ -63,7 +63,7 @@ class SummaryGeneratorTest {
     @Test
     @DisplayName("token 未配置时不发请求，直接降级")
     void skipsHttpWhenTokenMissing() {
-        SummaryGenerator noToken = new SummaryGenerator(restTemplate, URL, "  ");
+        SummaryGenerator noToken = new SummaryGenerator(restTemplate, URL, () -> "  ");
 
         Optional<String> result = noToken.summarize(100L, null, messages());
 

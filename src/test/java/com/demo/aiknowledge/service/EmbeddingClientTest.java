@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class EmbeddingClientTest {
 
     private static EmbeddingClient client(boolean enabled, String token) {
-        return new EmbeddingClient(new RestTemplate(), "http://127.0.0.1:8000/api", token, enabled);
+        return new EmbeddingClient(new RestTemplate(), "http://127.0.0.1:8000/api", () -> token, enabled);
     }
 
     private static Map<String, Object> body(Object vectors) {

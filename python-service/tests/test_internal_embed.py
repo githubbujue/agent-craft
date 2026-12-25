@@ -65,10 +65,12 @@ def _post(client, texts, token=TOKEN):
 
 class TestAuth:
 
-    def test_rejects_when_token_not_configured(self, client, fake_embeddings, monkeypatch):
+    def test_rejects_when_token_not_configured(self, client, fake_embeddings, monkeypatch, tmp_path):
         from core.config import config
 
         monkeypatch.setattr(config, "INTERNAL_TOKEN", "", raising=False)
+        # 显式指向不存在的密钥文件：否则本地跑测试时会读到真实 .secrets 里的 token
+        monkeypatch.setattr("core.internal_token.TOKEN_FILE", tmp_path / "missing-token")
 
         r = _post(client, ["你好"], token="whatever")
 

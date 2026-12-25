@@ -43,3 +43,9 @@ images
 .playwright-mcp
 .trae
 .claude
+
+# Local service credentials must not enter any Docker build context.
+.secrets
+**/.secrets
+**/.env
+**/.env.local

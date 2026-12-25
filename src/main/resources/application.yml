@@ -32,8 +32,13 @@ ai:
     url: ${AI_SERVICE_URL:http://127.0.0.1:8000/api}
 
 # 服务间内部调用（Java -> Python /api/internal/*）
-# 未配置时不会裸奔，而是摘要自动降级为本地关键词兜底（见 SummaryGenerator）
+# token-file: 唯一的默认来源。Java 启动时若文件不存在会自动生成（.secrets/ 已 gitignore），
+#             Python 侧读同一个文件，因此任何启动方式拿到的都是同一个值。
+#             Java 按启动目录解析相对路径，所以要在项目根启动（start-all.ps1 已保证）。
+# token:      显式指定时优先于文件（容器用 Secret 注入的场景），两侧必须同时设置，
+#             否则内部接口 401 —— 启动时会打 WARN 明确"密钥文件已被忽略"。
 internal:
+  token-file: ${INTERNAL_TOKEN_FILE:.secrets/internal-token}
   token: ${INTERNAL_TOKEN:}
 
 # 跨会话召回的向量检索（阶段 3.2）

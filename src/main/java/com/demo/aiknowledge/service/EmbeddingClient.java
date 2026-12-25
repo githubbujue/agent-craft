@@ -5,7 +5,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -31,38 +30,50 @@ public class EmbeddingClient {
 
     private final RestTemplate restTemplate;
     private final String embedUrl;
-    private final String internalToken;
+    private final InternalTokenSource tokenSource;
     private final boolean enabled;
+
+    /** 首次失败时打一条 error：warn 会被淹没，配置问题必须显眼一次 */
+    private volatile boolean failureReported = false;
 
     public EmbeddingClient(@Qualifier("summaryRestTemplate") RestTemplate restTemplate,
                            @Value("${ai.service.url}") String aiServiceUrl,
-                           @Value("${internal.token:}") String internalToken,
+                           InternalTokenSource tokenSource,
                            @Value("${memory.recall.vector.enabled:true}") boolean enabled) {
         this.restTemplate = restTemplate;
         this.embedUrl = aiServiceUrl + "/internal/embed";
-        this.internalToken = internalToken;
+        this.tokenSource = tokenSource;
         this.enabled = enabled;
+
+        // 启动自检：缺 token 时不要等到"召回没命中"才发现配置没生效
+        if (enabled && !isAvailable()) {
+            log.error("[Embedding] 内部向量接口不可用（enabled={}，token={}）—— 跨会话召回将降级为 2-gram。"
+                            + "请确认 .secrets/internal-token 可读写，或两侧显式配置同一个 INTERNAL_TOKEN",
+                    enabled, tokenSource.token().isBlank() ? "不可用" : "已配置");
+        }
     }
 
     /**
-     * 开关关闭或未配置内部 token 时不可用 —— 后者必须视为不可用而不是"试一下"，
+     * 开关关闭或取不到内部 token 时不可用 —— 后者必须视为不可用而不是"试一下"，
      * 否则每次召回都多打一次注定 503 的请求。
      */
     public boolean isAvailable() {
-        return enabled && internalToken != null && !internalToken.isBlank();
+        return enabled && !tokenSource.token().isBlank();
     }
 
     /**
      * 批量向量化。返回的列表与入参一一对应；条数不匹配视为失败。
      */
     public Optional<List<double[]>> embed(List<String> texts) {
-        if (!isAvailable() || texts == null || texts.isEmpty()) {
+        if (!enabled || texts == null || texts.isEmpty()) {
+            return Optional.empty();
+        }
+        String internalToken = tokenSource.token();
+        if (internalToken.isBlank()) {
             return Optional.empty();
         }
         try {
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.set("X-Internal-Token", internalToken);
+            HttpHeaders headers = InternalApiHeaders.json(internalToken);
             HttpEntity<Map<String, Object>> entity =
                     new HttpEntity<>(Map.of("texts", texts), headers);
 
@@ -70,6 +81,7 @@ public class EmbeddingClient {
             Optional<List<double[]>> vectors = parseVectors(response.getBody());
             if (vectors.isEmpty()) {
                 log.warn("[Embedding] 向量接口返回空结果 - texts: {}", texts.size());
+                reportFailure(new IllegalStateException("向量接口返回空结果"));
                 return Optional.empty();
             }
             if (vectors.get().size() != texts.size()) {
@@ -81,8 +93,26 @@ public class EmbeddingClient {
         } catch (Exception e) {
             log.warn("[Embedding] 向量化失败, 降级到关键词召回 - texts: {}, error: {}",
                     texts.size(), e.getMessage());
+            reportFailure(e);
             return Optional.empty();
         }
+    }
+
+    /**
+     * 首次失败时打一条 error 并带上排查方向。
+     *
+     * <p>为什么不能只有 warn：内部接口失败的两种常见原因（token 两边不一致、Python 未就绪）
+     * 都表现为"召回命中率变低"，没有任何报错指向配置 —— warn 级日志根本不会被看到。
+     */
+    private void reportFailure(Exception e) {
+        if (failureReported) {
+            return;
+        }
+        failureReported = true;
+        log.error("[Embedding] 内部向量接口调用失败，跨会话召回已降级为 2-gram。"
+                        + "排查方向：① INTERNAL_TOKEN 是否与 Python 侧一致（共用的密钥文件，或两侧一致的显式环境变量）；"
+                        + "② Python 服务是否已就绪；③ 模型额度是否用尽。error: {}",
+                e.getMessage());
     }
 
     public Optional<double[]> embedOne(String text) {

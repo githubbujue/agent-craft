@@ -7,18 +7,18 @@
 - 请求体只带"未覆盖的增量消息"和"上一版摘要"，裁剪在服务端做
 - 失败一律返回 5xx，由 Java 侧降级到关键词桩，绝不能让半成品写进 MySQL
 """
-import hmac
 import logging
 from typing import List, Optional
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from core.config import config
+from api.internal_auth import require_internal_token
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_internal_token)])
 
 # 输入裁剪：单条与总量上限，避免把长会话整段塞进模型
 MAX_MESSAGE_CHARS = 500
@@ -66,16 +66,6 @@ class SummarizeResponse(BaseModel):
     covered_messages: int
 
 
-def _verify_internal_token(token: Optional[str]):
-    expected = getattr(config, "INTERNAL_TOKEN", "") or ""
-    if not expected:
-        # 未配置时拒绝而不是放行：内部接口裸奔比不可用更危险
-        logger.error("[Internal] INTERNAL_TOKEN 未配置，拒绝内部接口调用")
-        raise HTTPException(status_code=503, detail="服务端未配置 INTERNAL_TOKEN")
-    if not token or not hmac.compare_digest(token, expected):
-        raise HTTPException(status_code=401, detail="内部 token 无效")
-
-
 def _trim_messages(messages: List[SummarizeMessage]) -> List[tuple]:
     """按"从最新往前取"裁剪，控制单条与总长度；返回 (role, content) 列表（已恢复正序）"""
     picked = []
@@ -95,10 +85,8 @@ def _trim_messages(messages: List[SummarizeMessage]) -> List[tuple]:
 
 
 @router.post("/internal/summarize", response_model=SummarizeResponse)
-async def summarize(payload: SummarizeRequest,
-                    x_internal_token: Optional[str] = Header(None)):
+async def summarize(payload: SummarizeRequest):
     """把增量对话合并进已有摘要，供 Java 摘要任务调用"""
-    _verify_internal_token(x_internal_token)
 
     dialog_msgs = _trim_messages(payload.messages)
     if not dialog_msgs:
@@ -157,10 +145,8 @@ def _embedding_model_name() -> str:
 
 
 @router.post("/internal/embed", response_model=EmbedResponse)
-async def embed(payload: EmbedRequest,
-                x_internal_token: Optional[str] = Header(None)):
+async def embed(payload: EmbedRequest):
     """批量文本转向量，供 Java 侧写 embedding 字段与向量召回使用"""
-    _verify_internal_token(x_internal_token)
 
     texts = [(t or "").strip() for t in payload.texts]
     texts = [t[:MAX_EMBED_CHARS] for t in texts if t]

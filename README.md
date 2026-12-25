@@ -122,6 +122,14 @@ start-all.bat
 > **Windows 注意**：启动 Python 服务时不要加 `--reload`，watchfiles 会递归扫描 `venv`（含 torch）
 > 导致 CPU 空转；`start-all.bat` 已按此方式启动。
 
+### 服务间鉴权与 Docker 部署
+
+- Java 到 Python 的业务接口（问答/SSE、解析、标题、向量维护、Agent、内部摘要和 embedding）统一要求 X-Internal-Token 请求头。不得把内部密钥传给浏览器。/api/memory/* 继续使用用户/管理员 JWT。
+- 本地默认由 Java 在项目根 .secrets/internal-token 首次生成，Python 只读同一文件。文件需原子替换，两个服务每次请求重新读取；若指定 INTERNAL_TOKEN_FILE，两端应指向同一个文件（推荐绝对路径）。显式 INTERNAL_TOKEN 优先，必须两端一致。
+- Docker Compose 启动前需通过环境配置同一个强随机 JWT_SECRET，该值由两端共用。内部 Token 默认在 internal_secrets 卷生成，Java 可写、Python 只读；也可为两端提供同一个 INTERNAL_TOKEN。不要将密钥放进镜像或日志。
+- Python 的 8000 端口仅在容器网络内使用；浏览器通过前端代理访问 Java 和 JWT 记忆接口。MySQL、Redis 的主机端口仅绑定回环地址。/health 为最小存活检查，不表示模型或数据库已经就绪。
+- Token 不存在或不可读时，私有接口返回 503；缺失或错误的请求密钥返回 401。Java 问答显示失败；内部摘要/向量调用保留原有显式降级行为。密钥轮换期间的在途请求可能失败，不自动重放有副作用的业务请求。
+
 ## 技术栈
 
 Java 17 / Spring Boot / MyBatis-Plus · Python 3.x / FastAPI / LangChain / FAISS /
