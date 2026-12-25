@@ -93,6 +93,15 @@ class QuestionRewriteTool(Tool):
             
             # 清理结果
             rewritten_question = rewritten_question.strip()
+            # get_answer 可能返回固定错误话术而非抛异常，不应把错误话术作为检索 query。
+            if (not rewritten_question
+                    or rewritten_question.startswith("抱歉，我暂时无法回答")
+                    or ("未配置API密钥" in rewritten_question and rewritten_question.startswith("我是AI知识库助手"))):
+                return {
+                    "rewritten_question": question,
+                    "original_question": question,
+                    "fallback_reason": "rewrite_unavailable",
+                }
             
             config.logger.info(f"Question rewritten: '{question}' -> '{rewritten_question}'")
             
@@ -106,5 +115,6 @@ class QuestionRewriteTool(Tool):
             # 如果重写失败，返回原始问题
             return {
                 "rewritten_question": question,
-                "original_question": question
+                "original_question": question,
+                "fallback_reason": "rewrite_failed",
             }

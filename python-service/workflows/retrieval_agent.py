@@ -5,7 +5,7 @@ from tools.rerank import RerankTool
 from tools.citation import CitationIntegrator, CitationTracker
 from core.vector_store import vector_store
 from core.config import config
-from core.retrieval_evaluator import publish_step
+from core.retrieval_evaluator import publish_step, extract_scores
 import logging
 import json
 import time
@@ -94,88 +94,102 @@ class RetrievalAgent:
             RetrievalResult: 检索结果
         """
         logger.info(f"[RetrievalAgent] Starting retrieval for: {query[:50]}...")
-
         original_query = query
         rewritten_query = query
 
-        try:
-            if use_rewrite:
-                _rw0 = time.time()
+        # Optional stages fail open independently: a failed rewrite or rerank
+        # must not discard the original query or already retrieved documents.
+        if use_rewrite:
+            _rw0 = time.time()
+            fallback_reason = None
+            try:
                 rewrite_result = self.question_rewrite_tool.execute({
                     "question": query,
-                    "conversation_context": conversation_context
+                    "conversation_context": conversation_context,
                 })
-                rewritten_query = rewrite_result.get("rewritten_question", query)
-                publish_step("question_rewritten", {
-                    "rewritten": rewritten_query[:100],
-                }, duration_ms=(time.time() - _rw0) * 1000, input_text=query)
-                logger.info(f"[RetrievalAgent] Query rewritten: '{query}' -> '{rewritten_query}'")
+                candidate = rewrite_result.get("rewritten_question")
+                fallback_reason = rewrite_result.get("fallback_reason")
+                if not isinstance(candidate, str) or not candidate.strip():
+                    fallback_reason = fallback_reason or "empty_rewrite"
+                if not fallback_reason:
+                    rewritten_query = candidate.strip()
+            except Exception as e:
+                logger.warning("[RetrievalAgent] rewrite failed, using original query: %s", e)
+                fallback_reason = "rewrite_failed"
+            output = {"rewritten": rewritten_query[:100]}
+            if fallback_reason:
+                output.update({"fallback": "original_query", "reason": fallback_reason})
+            publish_step("question_rewritten", output,
+                         duration_ms=(time.time() - _rw0) * 1000, input_text=query,
+                         status="FAILED" if fallback_reason else None,
+                         error=fallback_reason)
 
-            _rd0 = time.time()
+        _rd0 = time.time()
+        try:
             retrieved_docs = self._retrieve_documents(
                 rewritten_query,
                 k=top_k * 3 if use_rerank else top_k,
-                similarity_threshold=similarity_threshold
-            )
-            # 检索完成立即发布事件 —— 保证轨迹时序: 问题改写 → 知识检索 → 重排序
-            _sims = [float(d.get("metadata", {}).get("score", 0.5))
-                     for d in retrieved_docs if isinstance(d, dict)]
+                similarity_threshold=similarity_threshold,
+            ) or []
+            sims = extract_scores(retrieved_docs)
             publish_step("retrieval_completed", {
                 "chunk_count": len(retrieved_docs),
-                "avg_score": round(sum(_sims) / len(_sims), 3) if _sims else 0.0,
+                "avg_score": round(sum(sims) / len(sims), 3) if sims else 0.0,
             }, duration_ms=(time.time() - _rd0) * 1000, input_text=rewritten_query)
-
-            if use_rerank and retrieved_docs:
-                _rr0 = time.time()
-                reranked_result = self._rerank_documents(
-                    rewritten_query,
-                    retrieved_docs,
-                    top_k=top_k
-                )
-                publish_step("rerank_completed", {
-                    "candidates": len(retrieved_docs),
-                    "kept": len(reranked_result.get("reranked_documents", [])),
-                }, duration_ms=(time.time() - _rr0) * 1000)
-                reranked_docs = reranked_result.get("reranked_documents", retrieved_docs)
-                scores = reranked_result.get("scores", [])
-            else:
-                reranked_docs = retrieved_docs[:top_k]
-                scores = [0.5] * len(reranked_docs)
-
-            citation_result = self.citation_integrator.integrate(
-                answer="",
-                documents=reranked_docs,
-                scores=scores,
-                query=query
-            )
-
-            result = RetrievalResult(
-                original_query=original_query,
-                rewritten_query=rewritten_query,
-                retrieved_documents=retrieved_docs,
-                reranked_documents=reranked_docs,
-                scores=scores,
-                citations=citation_result,
-                success=True
-            )
-
-            logger.info(
-                f"[RetrievalAgent] Retrieval completed: "
-                f"original='{original_query[:30]}...', "
-                f"rewritten='{rewritten_query[:30]}...', "
-                f"retrieved={len(retrieved_docs)}, "
-                f"reranked={len(reranked_docs)}"
-            )
-
-            return result
-
         except Exception as e:
-            logger.error(f"[RetrievalAgent] Retrieval failed: {e}")
-            return RetrievalResult(
-                original_query=original_query,
-                success=False,
-                error=str(e)
+            logger.warning("[RetrievalAgent] retrieval failed: %s", e)
+            publish_step("retrieval_completed", {"chunk_count": 0},
+                         duration_ms=(time.time() - _rd0) * 1000, input_text=rewritten_query,
+                         status="FAILED", error=type(e).__name__)
+            # Even in failure a single retrieval event exists. The shared QA
+            # preparation layer can now use its normal no-docs fallback.
+            return RetrievalResult(original_query=original_query,
+                                   rewritten_query=rewritten_query,
+                                   success=False, error=type(e).__name__)
+
+        reranked_docs = retrieved_docs[:top_k]
+        scores = [0.5] * len(reranked_docs)
+        if use_rerank and retrieved_docs:
+            _rr0 = time.time()
+            fallback_reason = None
+            try:
+                result = self._rerank_documents(rewritten_query, retrieved_docs, top_k=top_k)
+                candidate = result.get("reranked_documents")
+                fallback_reason = result.get("fallback_reason")
+                if not isinstance(candidate, list) or not candidate:
+                    fallback_reason = fallback_reason or "empty_rerank"
+                if not fallback_reason:
+                    reranked_docs = candidate[:top_k]
+                    scores = (result.get("scores") or [])[:len(reranked_docs)]
+            except Exception as e:
+                logger.warning("[RetrievalAgent] rerank failed, retaining retrieved docs: %s", e)
+                fallback_reason = "rerank_failed"
+            output = {"candidates": len(retrieved_docs), "kept": len(reranked_docs)}
+            if fallback_reason:
+                output.update({"fallback": "original_order", "reason": fallback_reason})
+            publish_step("rerank_completed", output,
+                         duration_ms=(time.time() - _rr0) * 1000,
+                         status="FAILED" if fallback_reason else None,
+                         error=fallback_reason)
+
+        try:
+            citation_result = self.citation_integrator.integrate(
+                answer="", documents=reranked_docs, scores=scores, query=query,
             )
+        except Exception as e:
+            # Citation metadata is auxiliary here; retain valid retrieval results.
+            logger.warning("[RetrievalAgent] citation integration failed (ignored): %s", e)
+            citation_result = {}
+
+        return RetrievalResult(
+            original_query=original_query,
+            rewritten_query=rewritten_query,
+            retrieved_documents=retrieved_docs,
+            reranked_documents=reranked_docs,
+            scores=scores,
+            citations=citation_result,
+            success=True,
+        )
 
     def retrieve_stream(
         self,
@@ -349,7 +363,8 @@ class RetrievalAgent:
                 "reranked_documents": documents[:top_k],
                 "scores": [0.5] * min(top_k, len(documents)),
                 "original_indices": list(range(min(top_k, len(documents)))),
-                "count": min(top_k, len(documents))
+                "count": min(top_k, len(documents)),
+                "fallback_reason": "rerank_failed",
             }
 
     def integrate_citations(

@@ -22,17 +22,23 @@ class LLMService:
         api_key = config.LLM_API_KEY
         
         if not api_key:
-            config.logger.warning("DASHSCOPE_API_KEY not found. LLM features will not work properly.")
+            config.logger.warning("LLM generation key not configured. LLM features will not work properly.")
             self.llm = None
         else:
             # 模型 / 端点均由配置注入(见 core/config.py), 默认走百炼兼容模式
             # 切换模型: 在 .env 设置 LLM_MODEL 即可(如 qwen-plus / deepseek-v4.1-flash / kimi-k3.1-pro)
             # 注意模型名带版本号且会下架, 404 说明名字失效、403 FreeTierOnly 说明该模型额度用尽
+            # DeepSeek 官方接口默认开启思考；常规 RAG / 改写 / 摘要 / 评估只需可见回答。
+            # 在共享客户端设定默认参数，使直接使用 llm_service.llm 的角色也保持一致。
+            provider_options = {}
+            if config.LLM_PROVIDER == "deepseek":
+                provider_options["extra_body"] = {"thinking": {"type": "disabled"}}
             self.llm = ChatOpenAI(
                 model=config.LLM_MODEL,
                 api_key=api_key,
                 base_url=config.LLM_BASE_URL,
-                streaming=True  # 启用流式输出
+                streaming=True,
+                **provider_options,
             )
             # 启动日志打印当前模型, 便于确认切换是否生效
             config.logger.info(
@@ -98,7 +104,10 @@ class LLMService:
         if not self.llm:
             # 当没有API密钥时，返回一个友好的默认响应
             config.logger.info(f"LLM get_answer completed in {time.time() - start_time:.4f}s (no API key)")
-            return "我是AI知识库助手，很高兴为您服务。由于系统未配置API密钥，我暂时无法提供详细回答。请联系管理员配置DASHSCOPE_API_KEY环境变量以启用完整功能。"
+            return "我是AI知识库助手，很高兴为您服务。由于系统未配置API密钥，我暂时无法提供详细回答。请联系管理员配置LLM_API_KEY环境变量以启用完整功能。"
+
+        # 仅百炼原生接口支持 enable_search；独立搜索工具无需此参数。
+        enable_search = enable_search and config.LLM_PROVIDER == "bailian"
 
         # 处理包含图片的问题
         image_process_start = time.time()
@@ -215,6 +224,9 @@ class LLMService:
             config.logger.info(f"LLM get_answer_stream completed in {time.time() - start_time:.4f}s (no API key)")
             yield json.dumps({"type": "error", "content": "未配置API密钥"})
             return
+
+        # 仅百炼原生接口支持 enable_search；独立搜索工具无需此参数。
+        enable_search = enable_search and config.LLM_PROVIDER == "bailian"
 
         # 处理包含图片的问题
         image_process_start = time.time()
@@ -425,15 +437,12 @@ class LLMService:
 
         try:
             simple_prompt = PromptTemplate.from_template("{input}")
-            # enable_thinking=False: 本模型是"思考+输出"共享 max_tokens 预算的推理模型。
-            # 思考开启时: 首 token 延迟翻倍(实测 2.4s→1.3s), 且思考越长可见输出越早被截断
-            # （历史 bug: 报告解读随机在半句话处断掉）。闲聊/解读这类短任务无需思考。
-            chain = (
-                simple_prompt
-                | self.llm.bind(temperature=temperature, max_tokens=max_tokens,
-                                extra_body={"enable_thinking": False})
-                | StrOutputParser()
-            )
+            # 百炼沿用原参数；官方 DeepSeek 继承共享客户端的 thinking.type=disabled。
+            # 不能向 DeepSeek / 其他兼容端点发送百炼专属 enable_thinking 参数。
+            options = {"temperature": temperature, "max_tokens": max_tokens}
+            if config.LLM_PROVIDER == "bailian":
+                options["extra_body"] = {"enable_thinking": False}
+            chain = simple_prompt | self.llm.bind(**options) | StrOutputParser()
             first_token_at = None
             for chunk in chain.stream({"input": prompt}):
                 if not chunk:

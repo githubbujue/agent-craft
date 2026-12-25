@@ -7,6 +7,7 @@
 import json
 
 from workflows.knowledge_qa_agent import KnowledgeQAAgent
+from workflows.router_agent import RouterAgent
 
 
 class _Doc:
@@ -29,6 +30,7 @@ class _LLM:
                           enable_search=False):
         for piece in ("回答", "内容"):
             yield json.dumps({"type": "token", "content": piece}, ensure_ascii=False)
+        yield json.dumps({"type": "end", "content": "回答内容"}, ensure_ascii=False)
 
 
 def _make_agent() -> KnowledgeQAAgent:
@@ -36,6 +38,7 @@ def _make_agent() -> KnowledgeQAAgent:
     agent = KnowledgeQAAgent.__new__(KnowledgeQAAgent)
     agent.vector_store = _VectorStore()
     agent.llm_service = _LLM()
+    agent._router = RouterAgent.__new__(RouterAgent)
     return agent
 
 

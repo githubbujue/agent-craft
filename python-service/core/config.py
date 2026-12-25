@@ -1,6 +1,7 @@
 import os
 import logging
 from typing import Dict, Any
+from urllib.parse import urlsplit
 
 class ConfigManager:
     """统一配置管理模块"""
@@ -29,8 +30,18 @@ class ConfigManager:
         self.LLM_MODEL = os.getenv("LLM_MODEL", "deepseek-v4.1-flash")
         self.LLM_BASE_URL = os.getenv(
             "LLM_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
-        # 切到其他厂商时可单独配 LLM_API_KEY; 不配则沿用 DASHSCOPE_API_KEY(向后兼容)
-        self.LLM_API_KEY = os.getenv("LLM_API_KEY") or self.DASHSCOPE_API_KEY
+        # 厂商参数与实际 API 端点绑定，不能仅凭模型名称判断。
+        host = (urlsplit(self.LLM_BASE_URL).hostname or "").lower()
+        if host == "api.deepseek.com":
+            self.LLM_PROVIDER = "deepseek"
+        elif host in ("dashscope.aliyuncs.com", "dashscope-intl.aliyuncs.com"):
+            self.LLM_PROVIDER = "bailian"
+        else:
+            self.LLM_PROVIDER = "compatible"
+        # 官方 DeepSeek 必须使用其独立 key，不能把百炼 embedding key 发给另一厂商。
+        self.LLM_API_KEY = os.getenv("LLM_API_KEY") or (
+            "" if self.LLM_PROVIDER == "deepseek" else self.DASHSCOPE_API_KEY
+        )
         
         # Milvus Configuration
         self.MILVUS_HOST = os.getenv("MILVUS_HOST", "localhost")
@@ -77,9 +88,17 @@ class ConfigManager:
         #   tool    —— 调用本项目 WebSearchTool(需配搜索服务 key, 能拿到来源链接)
         #   off     —— 不联网
         self.WEB_SEARCH_MODE = os.getenv("WEB_SEARCH_MODE", "bailian")
-        self.WEB_SEARCH_PROVIDER = os.getenv("WEB_SEARCH_PROVIDER", "tavily")
+        self.WEB_SEARCH_PROVIDER = os.getenv("WEB_SEARCH_PROVIDER", "tavily").strip().lower()
         self.TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
         # 8s 上限: 联网是"补救手段", 宁可放弃也不能拖慢主链路
+        # 官方 DeepSeek 不支持百炼 enable_search；已有独立工具仍可使用。
+        if self.LLM_PROVIDER == "deepseek" and self.WEB_SEARCH_MODE == "bailian":
+            self.WEB_SEARCH_MODE = (
+                "tool" if self.WEB_SEARCH_ENABLED and (
+                    (self.WEB_SEARCH_PROVIDER == "deepseek" and self.LLM_API_KEY)
+                    or (self.WEB_SEARCH_PROVIDER == "tavily" and self.TAVILY_API_KEY)
+                ) else "off"
+            )
         self.WEB_SEARCH_TIMEOUT_MS = int(os.getenv("WEB_SEARCH_TIMEOUT_MS", "8000"))
         self.WEB_SEARCH_TOP_K = int(os.getenv("WEB_SEARCH_TOP_K", "5"))
 
@@ -199,11 +218,17 @@ class ConfigManager:
                 f"(expected one of {list(_valid_modes)}), web search will be skipped")
         elif not self.WEB_SEARCH_ENABLED:
             self.logger.info("WEB_SEARCH_ENABLED=false, web search disabled")
-        elif self.WEB_SEARCH_MODE == "tool" and not self.TAVILY_API_KEY:
-            self.logger.warning(
-                "WEB_SEARCH_MODE=tool but TAVILY_API_KEY is empty — "
-                "web search will be SILENTLY SKIPPED on every knowledge-base miss. "
-                "Set TAVILY_API_KEY, or switch WEB_SEARCH_MODE to 'bailian'")
+        elif self.WEB_SEARCH_MODE == "tool":
+            if self.WEB_SEARCH_PROVIDER == "deepseek":
+                if self.LLM_PROVIDER != "deepseek" or not self.LLM_API_KEY:
+                    self.logger.warning("DeepSeek Search requires official DeepSeek generation configuration and key; search skipped")
+                else:
+                    self.logger.info("Independent DeepSeek Search enabled")
+            elif self.WEB_SEARCH_PROVIDER == "tavily":
+                if not self.TAVILY_API_KEY:
+                    self.logger.warning("WEB_SEARCH_MODE=tool but TAVILY_API_KEY is empty; search skipped")
+            else:
+                self.logger.warning("Unsupported WEB_SEARCH_PROVIDER; search skipped")
 
         return is_valid
 

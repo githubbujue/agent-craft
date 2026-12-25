@@ -112,7 +112,9 @@ class RerankTool(Tool):
 
         if reranker is None:
             config.logger.warning("Reranker not available, returning original order")
-            return self._format_results(docs[:top_k], list(range(len(docs[:top_k]))), list(range(len(docs[:top_k]))))
+            result = self._format_results(docs[:top_k], list(range(len(docs[:top_k]))), list(range(len(docs[:top_k]))))
+            result["fallback_reason"] = "reranker_unavailable"
+            return result
 
         try:
             results = reranker.rerank(query, docs, top_k=top_k)
@@ -126,7 +128,9 @@ class RerankTool(Tool):
 
         except Exception as e:
             config.logger.error(f"Rerank failed: {e}")
-            return self._format_results(docs[:top_k], list(range(len(docs[:top_k]))), list(range(len(docs[:top_k]))))
+            result = self._format_results(docs[:top_k], list(range(len(docs[:top_k]))), list(range(len(docs[:top_k]))))
+            result["fallback_reason"] = "rerank_failed"
+            return result
 
     def _convert_to_documents(self, documents: List[Any]) -> List[Document]:
         """将输入转换为Document对象"""

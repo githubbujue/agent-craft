@@ -412,6 +412,7 @@ async def ask_question_stream(request: ChatRequest):
             # 表现为"响应头很快返回, 但所有内容直到生成结束才一次性到达"（假流式）。
             # 累积回答内容: 供 run.output 留痕(此前恒为空字符串, 管理端"输出"栏一直是空白)
             answer_parts = []
+            stream_error = None
             async for event_data in iterate_in_threadpool(
                 router_agent.route_stream(
                     input_text=request.question,
@@ -430,6 +431,8 @@ async def ask_question_stream(request: ChatRequest):
                     _type = _evt.get("type")
                     if _type == "token":
                         answer_parts.append(_evt.get("content") or "")
+                    elif _type == "error":
+                        stream_error = str(_evt.get("content") or "流式问答失败")[:500]
                     elif _type == "end":
                         # end 携带完整回答(可能是字符串或 {answer, sources, task_type}), 以其为准
                         _c = _evt.get("content")
@@ -450,11 +453,18 @@ async def ask_question_stream(request: ChatRequest):
                     "process_time": process_time
                 })
             )
-            event_bus.publish(Event(
-                event_type="run_completed", run_id=run_id,
-                data={"output": "".join(answer_parts)[:2000], "task_type": "stream",
-                      "total_ms": process_time},
-            ))
+            if stream_error is not None:
+                # SSE 已发出 error，HTTP 状态无法再改；运行记录不能误标 COMPLETED。
+                event_bus.publish(Event(
+                    event_type="run_failed", run_id=run_id,
+                    data={"error": stream_error, "total_ms": process_time},
+                ))
+            else:
+                event_bus.publish(Event(
+                    event_type="run_completed", run_id=run_id,
+                    data={"output": "".join(answer_parts)[:2000], "task_type": "stream",
+                          "total_ms": process_time},
+                ))
 
         except Exception as e:
             process_time = time.time() - start_time

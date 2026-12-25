@@ -8,6 +8,7 @@ from workflows.retrieval_agent import RetrievalAgent
 from intent.classifier import IntentClassifier, IntentType
 from core.events import EventBus, Event
 from core.run_context import get_run_id
+from tools.web_search import deepseek_search_mode, explicit_web_search
 import logging
 import json
 import time
@@ -225,6 +226,11 @@ class RouterAgent:
         Returns:
             任务类型
         """
+        # A user's explicit public web-search request should reach the bounded
+        # search-enabled QA path, not be misclassified as chat or split into
+        # multiple paid L3 subqueries. Ordinary L3/admin routing is unchanged.
+        if not is_admin and deepseek_search_mode() and explicit_web_search(input_text):
+            return TaskType.KNOWLEDGE_QA
         result = self.classifier.classify(input_text, is_admin)
 
         # 将IntentType映射到TaskType
