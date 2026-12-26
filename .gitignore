@@ -70,4 +70,5 @@ faiss_index/
 .codebuddy/
 
 # 服务间内部调用密钥（Java 启动时自动生成，不入库）
+# Local JWT signing key and internal service tokens; never commit.
 .secrets/

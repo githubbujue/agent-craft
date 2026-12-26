@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { clearAdminSession } from '../utils/accountSecurity.js';
 
 const api = axios.create({
   baseURL: '/api/admin',
@@ -31,8 +32,7 @@ api.interceptors.response.use(
   error => {
     // Unauthorized - clear token and redirect to login
     if (error.response?.status === 401) {
-      localStorage.removeItem('adminToken');
-      localStorage.removeItem('adminInfo');
+      clearAdminSession();
       window.location.href = '/admin/login';
     }
     return Promise.reject(error);
@@ -40,6 +40,7 @@ api.interceptors.response.use(
 );
 
 export const adminAuthAPI = {
+  changePassword: (data) => api.post('/password', data),
   login: (username, password) => {
     const params = new URLSearchParams();
     params.append('username', username);

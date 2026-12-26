@@ -3,6 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from pathlib import Path
 from dotenv import load_dotenv
+from core.jwt_secret import initialize_jwt_secret
+
+# Validate shared JWT credential before Python-only .env or model initialization.
+initialize_jwt_secret()
 
 # 加载环境变量 (确保加载当前目录下的 .env 文件)
 env_path = Path(__file__).parent / '.env'

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { clearOrdinarySession } from '../utils/accountSecurity.js';
 
 const api = axios.create({
   baseURL: '/api',
@@ -13,7 +14,8 @@ const api = axios.create({
 api.interceptors.request.use(
   config => {
     const token = getCookie('accessToken');
-    if (token) {
+    const publicAuth = ['/auth/login', '/auth/register', '/auth/sendCode', '/auth/refresh'].some(path => (config.url || '').split('?')[0] === path);
+    if (token && !publicAuth && !config.headers.Authorization) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -39,32 +41,30 @@ api.interceptors.response.use(
     return Promise.reject(new Error(response.data.message || 'Request failed'));
   },
   error => {
-    // 处理401错误，尝试刷新token
-    if (error.response && error.response.status === 401) {
+    const config = error.config;
+    const url = (config?.url || '').split('?')[0];
+    if (error.response?.status === 401 && config &&
+        !['/auth/login', '/auth/register', '/auth/sendCode', '/auth/refresh'].includes(url)) {
       const refreshToken = getCookie('refreshToken');
-      if (refreshToken) {
+      if (!config._authRetried && refreshToken) {
+        config._authRetried = true;
         return api.post('/auth/refresh', {}, {
-          headers: {
-            Authorization: `Bearer ${refreshToken}`
-          }
+          headers: { Authorization: 'Bearer ' + refreshToken }
         }).then(response => {
-          if (response.data && response.data.accessToken) {
-            setCookie('accessToken', response.data.accessToken, 1);
-            setCookie('refreshToken', response.data.refreshToken, 24);
-            // 重新发送原请求
-            error.config.headers.Authorization = `Bearer ${response.data.accessToken}`;
-            return api(error.config);
-          }
-        }).catch(() => {
-          // 刷新token失败，清除cookie并跳转到登录页
-          clearCookies();
+          const data = response.data;
+          if (!data?.accessToken || !data?.refreshToken) throw new Error('Session expired');
+          setCookie('accessToken', data.accessToken, 1);
+          setCookie('refreshToken', data.refreshToken, 24);
+          config.headers.Authorization = 'Bearer ' + data.accessToken;
+          return config;
+        }).catch(refreshError => {
+          clearOrdinarySession();
           window.location.href = '/login';
-        });
-      } else {
-        // 没有refreshToken，跳转到登录页
-        clearCookies();
-        window.location.href = '/login';
+          return Promise.reject(refreshError);
+        }).then(retryConfig => api(retryConfig));
       }
+      clearOrdinarySession();
+      window.location.href = '/login';
     }
     return Promise.reject(error);
   }

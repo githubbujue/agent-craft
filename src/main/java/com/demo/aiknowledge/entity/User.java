@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
+import lombok.ToString;
 import java.time.LocalDateTime;
 
 @Data
@@ -16,6 +17,7 @@ public class User {
     private String phone;
     
     @JsonIgnore
+    @ToString.Exclude
     private String password;
     
     private Integer status; // 1-正常 0-封禁

@@ -42,10 +42,11 @@ public class SecurityConfig {
                                         jakarta.servlet.DispatcherType.ERROR).permitAll()
                 // 允许OPTIONS预检请求
                 .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
-                // 允许所有/api/auth下的请求
-                .requestMatchers("/api/auth/**").permitAll()
-                // 允许所有/api/admin/login请求
-                .requestMatchers("/api/admin/login").permitAll()
+                // Only explicit public POST auth endpoints; profile updates require USER.
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/auth/sendCode",
+                        "/api/auth/register", "/api/auth/login", "/api/auth/refresh", "/api/admin/login").permitAll()
+                .requestMatchers("/api/auth/update").hasRole("USER")
+                .requestMatchers("/api/auth/**").authenticated()
                 // 允许图片访问路径
                 .requestMatchers("/api/chat/view/image/**").permitAll()
                 // 管理员接口需要ADMIN角色
@@ -89,7 +90,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000")); // 前端开发服务器
+        configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://127.0.0.1:3000")); // 前端开发服务器
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setAllowCredentials(true);

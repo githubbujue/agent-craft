@@ -73,7 +73,7 @@ services:
       REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
       # JWT 配置
-      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET for both backends}"
+      JWT_SECRET_FILE: /run/secrets/agentcraft_jwt
       INTERNAL_TOKEN_FILE: /app/.secrets/internal-token
       INTERNAL_TOKEN: "${INTERNAL_TOKEN:-}"
       # 七牛云配置（留空则使用本地存储）
@@ -95,6 +95,8 @@ services:
     volumes:
       - java_uploads:/app/uploads
       - internal_secrets:/app/.secrets
+    secrets:
+      - agentcraft_jwt
     networks:
       - ai-knowledge-net
 
@@ -108,7 +110,7 @@ services:
     container_name: ai-knowledge-python
     restart: unless-stopped
     environment:
-      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET for both backends}"
+      JWT_SECRET_FILE: /run/secrets/agentcraft_jwt
       INTERNAL_TOKEN_FILE: /app/.secrets/internal-token
       INTERNAL_TOKEN: "${INTERNAL_TOKEN:-}"
       # AI API Key（必须配置）
@@ -153,6 +155,8 @@ services:
       - python_temp:/app/temp
       - python_uploads:/app/uploads
       - internal_secrets:/app/.secrets:ro
+    secrets:
+      - agentcraft_jwt
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
@@ -199,6 +203,11 @@ services:
 # ============================================
 # 数据卷
 # ============================================
+# Read-only shared JWT file; Compose fails if not provisioned.
+secrets:
+  agentcraft_jwt:
+    file: ./.secrets/jwt-secret.local
+
 volumes:
   mysql_data:
     driver: local

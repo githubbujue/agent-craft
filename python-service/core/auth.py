@@ -9,30 +9,18 @@ import hashlib
 import hmac
 import json
 import logging
-import os
+import math
+import re
 import time
 from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
 
-# 与 src/main/resources/application.yml 的 jwt.secret 默认值保持一致，
-# 否则本地开发时 Java 签发的 token 在 Python 侧必然验签失败
-_DEFAULT_SECRET = "your-secret-key-change-in-production"
-_warned_default_secret = False
+from core.jwt_secret import get_jwt_secret
 
 
 def _get_secret() -> str:
-    global _warned_default_secret
-    secret = os.getenv("JWT_SECRET", "")
-    if secret:
-        return secret
-    if not _warned_default_secret:
-        logger.warning(
-            "[Auth] JWT_SECRET 未配置，回退到默认密钥（仅限本地开发，"
-            "生产环境必须与 Java 侧配置同一把密钥）"
-        )
-        _warned_default_secret = True
-    return _DEFAULT_SECRET
+    return get_jwt_secret()
 
 
 def _b64url_decode(segment: str) -> bytes:
@@ -49,7 +37,7 @@ def decode_jwt(token: str, secret: Optional[str] = None) -> Dict[str, Any]:
     header_seg, payload_seg, signature_seg = parts
     signing_input = f"{header_seg}.{payload_seg}".encode()
     expected = hmac.new(
-        (secret or _get_secret()).encode(), signing_input, hashlib.sha256
+        (secret if secret is not None else _get_secret()).encode(), signing_input, hashlib.sha256
     ).digest()
     try:
         actual = _b64url_decode(signature_seg)
@@ -83,3 +71,57 @@ def is_admin(claims: Dict[str, Any]) -> bool:
 def caller_id(claims: Dict[str, Any]) -> str:
     """Java 侧把用户 ID 放在 `userId` claim 里（不是标准 sub，sub 是用户名）。"""
     return str(claims.get("userId") or "")
+
+def credential_stamp(role: str, user_id: int, stored_password: str, secret: Optional[str] = None) -> str:
+    message = ("agentcraft:credential-stamp:v1\x00" + role + "\x00" +
+               str(user_id) + "\x00" + stored_password).encode("utf-8")
+    return hmac.new((secret if secret is not None else _get_secret()).encode("utf-8"), message, hashlib.sha256).hexdigest()
+
+
+def _lookup_stored_password(role: str, user_id: int) -> Optional[str]:
+    """Short-lived DB connection; never log/return credentials outside this verifier."""
+    from contextlib import closing
+    import mysql.connector
+    from core.config import config
+
+    sql = {
+        "ADMIN": "SELECT password FROM admin WHERE id = %s",
+        "USER": "SELECT password FROM `user` WHERE id = %s AND status = 1",
+    }[role]
+    with closing(mysql.connector.connect(
+        host=config.DB_HOST, port=int(config.DB_PORT), database=config.DB_NAME,
+        user=config.DB_USER, password=config.DB_PASSWORD,
+        charset="utf8mb4", connection_timeout=5,
+    )) as conn:
+        with closing(conn.cursor()) as cursor:
+            cursor.execute(sql, (user_id,))
+            row = cursor.fetchone()
+            return row[0] if row else None
+
+
+def verify_access_credentials(token: str) -> Dict[str, Any]:
+    """Validate signed claims and the current account credential, failing closed."""
+    try:
+        secret = _get_secret()
+        claims = decode_jwt(token, secret=secret)
+        role = claims.get("role")
+        uid = claims.get("userId")
+        expiry = claims.get("exp")
+        stamp = claims.get("credentialStamp")
+        if (role not in ("ADMIN", "USER") or type(uid) is not int
+                or not 0 < uid < 2**63 or claims.get("sub") != str(uid)
+                or claims.get("tokenType") != "access"
+                or type(expiry) not in (int, float) or not math.isfinite(expiry)
+                or expiry <= time.time() or not isinstance(stamp, str)
+                or re.fullmatch(r"[0-9a-f]{64}", stamp) is None):
+            raise ValueError("invalid access claims")
+        stored_password = _lookup_stored_password(role, uid)
+        if not isinstance(stored_password, str) or not stored_password:
+            raise ValueError("invalid account")
+        expected = credential_stamp(role, uid, stored_password, secret=secret)
+        if not hmac.compare_digest(expected, stamp):
+            raise ValueError("stale credential")
+        return claims
+    except Exception:
+        # Never pass DB driver details or token contents to a caller or logger.
+        raise ValueError("invalid access credential") from None

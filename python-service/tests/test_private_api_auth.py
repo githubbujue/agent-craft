@@ -15,10 +15,10 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from core.config import config
-from core import internal_token
+from core import internal_token, auth
 
 TOKEN = "synthetic-stage1-service-token"
-JWT_SECRET = "synthetic-stage1-jwt-key-for-tests-only"
+JWT_SECRET = "synthetic-stage5-private-api-fixture-key-only-0123456789"
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -44,6 +44,9 @@ def private_client(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "INTERNAL_TOKEN", TOKEN)
     monkeypatch.setattr(internal_token, "TOKEN_FILE", tmp_path / "missing-token")
     monkeypatch.setenv("JWT_SECRET", JWT_SECRET)
+    monkeypatch.setattr(auth, "_lookup_stored_password", lambda role, uid: {
+        ("USER", 7): "synthetic-user-stored", ("ADMIN", 1): "synthetic-admin-stored"
+    }.get((role, uid)))
 
     agent = Mock()
     agent.route.return_value = {
@@ -134,10 +137,15 @@ def test_valid_service_token_allows_sync_and_sse(private_client):
     assert agent.route_stream.call_args.kwargs["conversation_id"] == "11"
 
 
-def sign_jwt(user_id, role):
+def sign_jwt(user_id, original_role, **overrides):
+    role = original_role.upper()
+    stored = {("USER", 7): "synthetic-user-stored", ("ADMIN", 1): "synthetic-admin-stored"}.get((role, user_id), "synthetic-other")
     encode = lambda value: base64.urlsafe_b64encode(value).rstrip(b"=")
     head = encode(json.dumps({"alg": "HS256", "typ": "JWT"}).encode())
-    body = encode(json.dumps({"userId": user_id, "role": role, "exp": int(time.time()) + 120}).encode())
+    claims = {"userId": user_id, "role": role, "sub": str(user_id), "tokenType": "access",
+              "credentialStamp": auth.credential_stamp(role, user_id, stored, JWT_SECRET), "exp": int(time.time()) + 120}
+    claims.update(overrides)
+    body = encode(json.dumps(claims).encode())
     signature = encode(hmac.new(JWT_SECRET.encode(), head + b"." + body, hashlib.sha256).digest())
     return b".".join((head, body, signature)).decode()
 
@@ -153,3 +161,73 @@ def test_jwt_memory_boundary_is_separate(private_client):
     assert client.get("/api/memory/8", headers=admin).status_code == 200
     assert client.post("/api/ask", json={"question": "test"}, headers=admin).status_code == 401
     assert memory.list_user_memory.call_count == 2
+
+@pytest.mark.parametrize("method,path", [
+    ("GET", "/api/memory/7"), ("DELETE", "/api/memory/7"),
+    ("DELETE", "/api/memory/7/nickname"),
+])
+def test_memory_rejects_stale_stamp_on_every_route(private_client, monkeypatch, method, path):
+    client, _, _, _, memory = private_client
+    old = sign_jwt(7, "USER")
+    monkeypatch.setattr(auth, "_lookup_stored_password", lambda role, uid: "synthetic-changed")
+    assert client.request(method, path, headers={"Authorization": "Bearer " + old}).status_code == 401
+    memory.list_user_memory.assert_not_called()
+    memory.delete_user_memory.assert_not_called()
+
+
+@pytest.mark.parametrize("overrides", [
+    {"tokenType": "refresh"}, {"credentialStamp": None}, {"credentialStamp": "x"*64},
+    {"sub": "8"}, {"userId": True}, {"userId": 7.0}, {"role": "user"},
+    {"exp": None}, {"exp": float("inf")}, {"exp": float("nan")}, {"exp": "9999999999"}
+])
+def test_memory_rejects_bad_access_claims(private_client, monkeypatch, overrides):
+    client, _, _, _, memory = private_client
+    lookup = Mock(return_value="synthetic-user-stored")
+    monkeypatch.setattr(auth, "_lookup_stored_password", lookup)
+    token = sign_jwt(7, "USER", **overrides)
+    assert client.get("/api/memory/7", headers={"Authorization": "Bearer " + token}).status_code == 401
+    if overrides != {"credentialStamp": "x"*64}:
+        lookup.assert_not_called()
+    memory.list_user_memory.assert_not_called()
+
+
+def test_memory_credential_namespace_and_database_failure(private_client, monkeypatch):
+    client, _, _, _, memory = private_client
+    lookup = Mock(return_value="synthetic-new-admin")
+    monkeypatch.setattr(auth, "_lookup_stored_password", lookup)
+    # Same ID but wrong role's stamp cannot authenticate.
+    token = sign_jwt(7, "USER", credentialStamp=auth.credential_stamp("ADMIN", 7, "synthetic-new-admin", JWT_SECRET))
+    assert client.get("/api/memory/7", headers={"Authorization": "Bearer " + token}).status_code == 401
+    lookup.assert_called_once_with("USER", 7)
+    lookup.side_effect = RuntimeError("synthetic internal detail")
+    response = client.get("/api/memory/7", headers={"Authorization": "Bearer " + sign_jwt(7, "USER")})
+    assert response.status_code == 401
+    assert "synthetic internal detail" not in response.text
+    memory.list_user_memory.assert_not_called()
+
+def test_credential_lookup_parameterized_active_user_and_role_tables(monkeypatch):
+    import mysql.connector
+    conn, cursor = Mock(), Mock()
+    conn.cursor.return_value = cursor
+    cursor.fetchone.side_effect = [("synthetic-stored-admin",), ("synthetic-stored-user",), None]
+    monkeypatch.setattr(mysql.connector, "connect", Mock(return_value=conn))
+    assert auth._lookup_stored_password("ADMIN", 7) == "synthetic-stored-admin"
+    assert auth._lookup_stored_password("USER", 7) == "synthetic-stored-user"
+    assert auth._lookup_stored_password("USER", 8) is None
+    calls = cursor.execute.call_args_list
+    assert calls[0].args == ("SELECT password FROM admin WHERE id = %s", (7,))
+    assert calls[1].args == ("SELECT password FROM \x60user\x60 WHERE id = %s AND status = 1", (7,))
+    assert cursor.close.call_count == conn.close.call_count == 3
+
+
+def test_memory_admin_stamp_revoked_without_affecting_colliding_user(private_client, monkeypatch):
+    client, _, _, _, memory = private_client
+    monkeypatch.setattr(auth, "_lookup_stored_password", lambda role, uid: {
+        ("ADMIN", 7): "synthetic-after-admin-change", ("USER", 7): "synthetic-user-stored"
+    }.get((role, uid)))
+    prior = auth.credential_stamp("ADMIN", 7, "synthetic-before-admin-change", JWT_SECRET)
+    stale = sign_jwt(7, "ADMIN", credentialStamp=prior)
+    assert client.get("/api/memory/7", headers={"Authorization": "Bearer " + stale}).status_code == 401
+    user = sign_jwt(7, "USER")
+    assert client.get("/api/memory/7", headers={"Authorization": "Bearer " + user}).status_code == 200
+    assert client.get("/api/memory/8", headers={"Authorization": "Bearer " + user}).status_code == 403

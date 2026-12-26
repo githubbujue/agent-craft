@@ -22,7 +22,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
-        log.error("MethodArgumentNotValidException", e);
+        log.warn("Request argument validation failed");
         String message = e.getBindingResult().getFieldError().getDefaultMessage();
         return Result.error(400, message);
     }
@@ -48,5 +48,19 @@ public class GlobalExceptionHandler {
         log.error("System Exception", e);
         // 生产环境不返回具体错误信息
         return Result.error(500, "系统内部错误");
+    }
+
+    @ExceptionHandler(org.springframework.dao.DataAccessException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public Result<?> handleDataAccessException(org.springframework.dao.DataAccessException e) {
+        log.error("Database operation failed (details suppressed)");
+        return Result.error(500, "系统内部错误");
+    }
+
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Result<?> handleUnreadableRequest(org.springframework.http.converter.HttpMessageNotReadableException e) {
+        log.warn("Malformed request body");
+        return Result.error(400, "请求格式错误");
     }
 }

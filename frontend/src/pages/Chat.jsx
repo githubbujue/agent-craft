@@ -733,6 +733,10 @@ export default function Chat() {
                 <span className="user-menu-icon">📚</span>
                 知识库
               </div>
+              <div className="user-menu-item" onClick={() => { setUserMenuOpen(false); navigate("/account"); }}>
+                <span className="user-menu-icon">⚙️</span>
+                账号设置
+              </div>
               <div className="user-menu-item" onClick={handleLogout}>
                 <span className="user-menu-icon">⏻</span>
                 退出登录

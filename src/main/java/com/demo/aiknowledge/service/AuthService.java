@@ -8,6 +8,6 @@ public interface AuthService {
     void sendSmsCode(String phone);
     Map<String, Object> register(String phone, String code, String password, String username);
     Map<String, Object> login(String phone, String password);
-    User updateUserInfo(Long userId, String username, String password);
+    User updateUserInfo(Long userId, String stamp, String username, String currentPassword, String password);
     Map<String, Object> refreshToken(String token);
 }

@@ -1,0 +1,14 @@
+ .account-settings { max-width: 760px; margin: 0 auto; padding: 36px 24px; color: var(--text-primary, #202b27); }
+.account-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.account-heading h1 { margin: 0 0 8px; font-size: 28px; }
+.account-heading p, .account-panel > p { color: var(--text-secondary, #58635e); line-height: 1.6; }
+.account-panel { background: var(--bg-card, #fff); border: 1px solid var(--border-default, #dfe6e2); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+.account-panel h2 { margin: 0 0 12px; font-size: 18px; }
+.account-panel form { display: grid; max-width: 430px; gap: 10px; }
+.account-panel label { font-weight: 500; margin-top: 10px; }
+.account-panel input { padding: 12px; border-radius: 8px; border: 1px solid var(--border-default, #dfe6e2); background: var(--bg-card, #fff); color: inherit; width: 100%; box-sizing: border-box; }
+.account-panel input:focus-visible { outline: 2px solid var(--accent-primary, #34705d); outline-offset: 2px; }
+.account-panel button { justify-self: start; margin-top: 14px; }
+.account-error { color: var(--text-danger, #a12626); }
+.account-message { color: var(--accent-primary, #34705d); }
+.admin-sidebar .account-settings-btn { width: 100%; margin-bottom: 8px; color: var(--sidebar-text-strong); border: 1px solid var(--sidebar-border); background: var(--sidebar-hover); }

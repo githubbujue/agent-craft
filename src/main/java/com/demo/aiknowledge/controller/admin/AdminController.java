@@ -3,6 +3,9 @@ package com.demo.aiknowledge.controller.admin;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.demo.aiknowledge.common.Result;
+import com.demo.aiknowledge.common.SecurityUtils;
+import com.demo.aiknowledge.common.JwtUtil;
+import com.demo.aiknowledge.dto.ChangePasswordRequest;
 import com.demo.aiknowledge.entity.Admin;
 import com.demo.aiknowledge.entity.KnowledgeDoc;
 import com.demo.aiknowledge.entity.User;
@@ -35,6 +38,14 @@ public class AdminController {
     @PostMapping("/login")
     public Result<Map<String, Object>> login(@RequestParam String username, @RequestParam String password) {
         return Result.success(adminService.login(username, password));
+    }
+
+    @PostMapping("/password")
+    public Result<Void> changePassword(@RequestBody ChangePasswordRequest request) {
+        SecurityUtils.requireRole(JwtUtil.ADMIN);
+        adminService.changePassword(SecurityUtils.getCurrentUserId(), SecurityUtils.getCredentialStamp(),
+                request.getCurrentPassword(), request.getNewPassword());
+        return Result.success(null);
     }
 
     // --- 用户管理 ---

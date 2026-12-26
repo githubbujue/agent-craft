@@ -10,14 +10,14 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from typing import Any, Dict, Optional
 import logging
 
-from core.auth import caller_id, decode_jwt, is_admin
+from core.auth import caller_id, is_admin, verify_access_credentials
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
 
-async def require_auth(authorization: Optional[str] = Header(None)) -> Dict[str, Any]:
+def require_auth(authorization: Optional[str] = Header(None)) -> Dict[str, Any]:
     """校验 Authorization: Bearer <jwt>，返回 claims。"""
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(
@@ -26,7 +26,7 @@ async def require_auth(authorization: Optional[str] = Header(None)) -> Dict[str,
             headers={"WWW-Authenticate": "Bearer"},
         )
     try:
-        return decode_jwt(authorization[7:].strip())
+        return verify_access_credentials(authorization[7:].strip())
     except ValueError as e:
         raise HTTPException(
             status_code=401,

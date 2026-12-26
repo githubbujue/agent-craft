@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { adminAuthAPI } from '../../api/admin';
 import '../Auth.css';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [formData, setFormData] = useState({
     username: '',
     password: ''
@@ -88,6 +89,7 @@ export default function AdminLogin() {
             />
           </div>
 
+          {location.state?.passwordChanged && <p role="status">密码已修改，请使用新密码登录。</p>}
           {error && <div className="error">{error}</div>}
 
           <button type="submit" className="btn btn-primary auth-btn" disabled={loading}>

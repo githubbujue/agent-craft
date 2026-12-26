@@ -24,7 +24,7 @@ mybatis-plus:
   mapper-locations: classpath:/mapper/*.xml
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
 
 # AI 服务配置
 ai:
@@ -71,10 +71,12 @@ qiniu:
 logging:
   level:
     com.demo.aiknowledge: DEBUG
+    com.demo.aiknowledge.mapper.AdminMapper: "OFF"
+    com.demo.aiknowledge.mapper.UserMapper: "OFF"
 
 # JWT 配置
 jwt:
-  secret: ${JWT_SECRET:your-secret-key-change-in-production} # 必须通过环境变量配置生产环境密钥
+  # Signing credential resolved by JwtSecretSource (no public fallback).
   expiration: ${JWT_EXPIRATION:3600000}
   refresh-expiration: ${JWT_REFRESH_EXPIRATION:86400000}
 

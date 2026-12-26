@@ -7,6 +7,10 @@ import com.aliyuncs.dysmsapi.model.v20170525.SendSmsResponse;
 import com.aliyuncs.profile.DefaultProfile;
 import com.aliyuncs.exceptions.ClientException;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.demo.aiknowledge.common.PasswordPolicy;
+import io.jsonwebtoken.Claims;
+import org.springframework.transaction.annotation.Transactional;
 import com.demo.aiknowledge.common.JwtUtil;
 import com.demo.aiknowledge.common.SensitiveWordUtil;
 import com.demo.aiknowledge.entity.User;
@@ -18,7 +22,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -38,7 +41,6 @@ public class AuthServiceImpl implements AuthService {
     private final StringRedisTemplate redisTemplate;
     private final SensitiveWordUtil sensitiveWordUtil;
     private final JwtUtil jwtUtil;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Value("${aliyun.sms.accessKeyId}")
     private String accessKeyId;
@@ -98,6 +100,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public Map<String, Object> register(String phone, String code, String password, String username) {
         // 1. 基础校验
         if (!isValidPhone(phone)) {
@@ -106,9 +109,7 @@ public class AuthServiceImpl implements AuthService {
         if (!StringUtils.hasText(code)) {
             throw new BusinessException(ErrorCode.VERIFICATION_CODE_REQUIRED);
         }
-        if (!StringUtils.hasText(password) || password.length() < 6) {
-            throw new BusinessException(ErrorCode.PASSWORD_TOO_SHORT);
-        }
+        PasswordPolicy.requireRegistration(password);
 
         // 2. 校验验证码
         String cachedCode = redisTemplate.opsForValue().get(SMS_CODE_PREFIX + phone);
@@ -134,9 +135,10 @@ public class AuthServiceImpl implements AuthService {
         // 5. 创建用户
         User user = new User();
         user.setPhone(phone);
-        user.setPassword(passwordEncoder.encode(password)); // 加密存储密码
+        user.setPassword(PasswordPolicy.hash(password)); // BCrypt
         user.setUsername(finalUsername);
         user.setCreateTime(LocalDateTime.now());
+        user.setStatus(1);
         
         userMapper.insert(user);
         
@@ -152,71 +154,82 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public Map<String, Object> login(String phone, String password) {
         if (!isValidPhone(phone)) {
-            log.warn("Login attempt with invalid phone format: {}", phone);
             throw new BusinessException(ErrorCode.INVALID_PHONE_FORMAT);
         }
-        
-        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getPhone, phone));
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getPhone, phone).last("FOR UPDATE"));
         if (user == null) {
-            log.warn("Login attempt for non-existent user: {}", phone);
             throw new BusinessException(ErrorCode.USER_NOT_FOUND);
         }
-        
-        // 首先尝试使用加密方式验证密码
-        if (passwordEncoder.matches(password, user.getPassword())) {
-            log.info("User login successful: phone={}, userId={}", phone, user.getId());
-            return generateTokenResponse(user);
-        } else {
-            // 加密验证失败，检查是否为明文密码
-            if (user.getPassword().equals(password)) {
-                // 明文密码验证成功，自动迁移为加密存储
-                user.setPassword(passwordEncoder.encode(password));
-                userMapper.updateById(user);
-                log.info("Password migrated and login successful: phone={}, userId={}", phone, user.getId());
-                return generateTokenResponse(user);
-            } else {
-                // 密码验证失败
-                log.warn("Login failed: invalid password for phone={}", phone);
-                throw new BusinessException(ErrorCode.INVALID_PASSWORD);
-            }
+        if (!Integer.valueOf(1).equals(user.getStatus())) {
+            throw new BusinessException(ErrorCode.FORBIDDEN);
         }
+        if (!PasswordPolicy.matches(password, user.getPassword())) {
+            throw new BusinessException(ErrorCode.INVALID_PASSWORD);
+        }
+        if (PasswordPolicy.shouldMigrate(password, user.getPassword())) {
+            String hash = PasswordPolicy.hash(password);
+            if (userMapper.update(null, new LambdaUpdateWrapper<User>().eq(User::getId, user.getId())
+                    .set(User::getPassword, hash)) != 1) throw new BusinessException(ErrorCode.SYSTEM_ERROR);
+            user.setPassword(hash);
+        }
+        return generateTokenResponse(user);
     }
 
     @Override
-    public User updateUserInfo(Long userId, String username, String password) {
-        User user = userMapper.selectById(userId);
-        if (user == null) {
-            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
+    @Transactional
+    public User updateUserInfo(Long userId, String stamp, String username, String currentPassword, String password) {
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getId, userId).last("FOR UPDATE"));
+        if (user == null || !Integer.valueOf(1).equals(user.getStatus())
+                || !jwtUtil.matchesStamp(JwtUtil.USER, userId, user.getPassword(), stamp)) {
+            throw new BusinessException(ErrorCode.INVALID_TOKEN);
         }
-        if (StringUtils.hasText(username)) {
+        if (username == null && password == null) {
+            throw new BusinessException(ErrorCode.INVALID_PARAMS);
+        }
+        LambdaUpdateWrapper<User> update = new LambdaUpdateWrapper<User>().eq(User::getId, userId);
+        if (username != null) {
+            if (username.isBlank() || username.codePointCount(0, username.length()) > 50) {
+                throw new BusinessException(ErrorCode.INVALID_PARAMS, "用户名不符合长度要求");
+            }
+            if (sensitiveWordUtil.contains(username)) throw new BusinessException(ErrorCode.USERNAME_SENSITIVE);
             user.setUsername(username);
+            update.set(User::getUsername, username);
         }
-        if (StringUtils.hasText(password)) {
-            user.setPassword(passwordEncoder.encode(password)); // 加密存储密码
+        if (password != null) {
+            PasswordPolicy.requireNew(password);
+            if (!PasswordPolicy.matches(currentPassword, user.getPassword())) {
+                throw new BusinessException(ErrorCode.INVALID_PASSWORD, "当前密码错误");
+            }
+            if (PasswordPolicy.matches(password, user.getPassword())) {
+                throw new BusinessException(ErrorCode.INVALID_PARAMS, "新密码必须与当前密码不同");
+            }
+            String hash = PasswordPolicy.hash(password);
+            user.setPassword(hash);
+            update.set(User::getPassword, hash);
         }
-        userMapper.updateById(user);
+        if (userMapper.update(null, update) != 1) throw new BusinessException(ErrorCode.SYSTEM_ERROR);
         return user;
     }
 
     @Override
     public Map<String, Object> refreshToken(String token) {
-        if (token.startsWith("Bearer ")) {
-            token = token.substring(7);
+        if (token == null || !token.startsWith("Bearer ")) {
+            throw new BusinessException(ErrorCode.INVALID_TOKEN);
         }
-
         try {
-            if (jwtUtil.validateToken(token)) {
-                String userIdStr = jwtUtil.getSubject(token);
-                Long userId = Long.parseLong(userIdStr);
-                User user = userMapper.selectById(userId);
-                if (user != null) {
-                    return generateTokenResponse(user);
-                }
+            Claims claims = jwtUtil.parseToken(token.substring(7));
+            Long id = jwtUtil.requireIdentity(claims, JwtUtil.REFRESH, JwtUtil.USER);
+            User user = userMapper.selectById(id);
+            if (user != null && Integer.valueOf(1).equals(user.getStatus())
+                    && jwtUtil.matchesStamp(JwtUtil.USER, id, user.getPassword(),
+                        claims.get(JwtUtil.CREDENTIAL_STAMP, String.class))) {
+                return generateTokenResponse(user);
             }
-        } catch (Exception e) {
-            log.error("Token refresh failed: {}", e.getMessage());
+        } catch (Exception ignored) {
+            // Do not log token, claims, exception details, or credential data.
         }
         throw new BusinessException(ErrorCode.INVALID_TOKEN);
     }
@@ -228,8 +241,8 @@ public class AuthServiceImpl implements AuthService {
         claims.put("username", user.getUsername());
         claims.put("role", "USER"); // 默认角色
 
-        String accessToken = jwtUtil.generateToken(user.getId().toString(), claims);
-        String refreshToken = jwtUtil.generateRefreshToken(user.getId().toString());
+        String accessToken = jwtUtil.generateAccessToken(user.getId(), JwtUtil.USER, user.getPassword(), claims);
+        String refreshToken = jwtUtil.generateRefreshToken(user.getId(), JwtUtil.USER, user.getPassword());
 
         Map<String, Object> response = new HashMap<>();
         response.put("user", user);

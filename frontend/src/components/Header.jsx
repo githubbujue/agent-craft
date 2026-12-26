@@ -48,6 +48,7 @@ const Header = () => {
                   <label>注册时间：</label>
                   <span>{user.createTime ? new Date(user.createTime).toLocaleString() : '未知'}</span>
                 </div>
+                <button type="button" className="logout-btn full-width" onClick={() => { setShowUserInfo(false); navigate("/account"); }}>账号设置</button>
                 <button onClick={handleLogout} className="logout-btn full-width">退出登录</button>
               </div>
             </div>

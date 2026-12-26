@@ -148,6 +148,10 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8</argLine>
+                    <!-- Explicit synthetic test key: tests never touch the private production file. -->
+                    <environmentVariables>
+                        <JWT_SECRET>synthetic-agentcraft-surefire-test-key-only-0123456789</JWT_SECRET>
+                    </environmentVariables>
                 </configuration>
             </plugin>
         </plugins>

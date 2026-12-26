@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
+import lombok.ToString;
 import java.time.LocalDateTime;
 
 @Data
@@ -15,6 +16,7 @@ public class Admin {
     private String username;
     
     @JsonIgnore
+    @ToString.Exclude
     private String password;
     
     private String role;

@@ -106,11 +106,7 @@ pip install -r python-service\requirements.txt
 cd frontend && npm install
 ```
 
-之后一键启动（MySQL / Redis / Java:8080 / Python:8000 / 前端:3000 五个窗口）：
-
-```bat
-start-all.bat
-```
+已经运行 MySQL / Redis 时，按下方手动步骤只启动或重启 Java、Python、前端。不要用旧的一键启动脚本进行密钥轮换，它可能终止现有服务。
 
 手动启动顺序：MySQL → Redis → `mvn spring-boot:run`(8080) →
 `python -m uvicorn main:app --port 8000` → `npm run dev`(3000，Vite 已配 `/api` 代理到 8080)
@@ -120,15 +116,23 @@ start-all.bat
 访问地址：用户端 http://localhost:3000/login · 管理端 http://localhost:3000/admin/login
 
 > **Windows 注意**：启动 Python 服务时不要加 `--reload`，watchfiles 会递归扫描 `venv`（含 torch）
-> 导致 CPU 空转；`start-all.bat` 已按此方式启动。
+> 导致 CPU 空转。
 
 ### 服务间鉴权与 Docker 部署
 
 - Java 到 Python 的业务接口（问答/SSE、解析、标题、向量维护、Agent、内部摘要和 embedding）统一要求 X-Internal-Token 请求头。不得把内部密钥传给浏览器。/api/memory/* 继续使用用户/管理员 JWT。
 - 本地默认由 Java 在项目根 .secrets/internal-token 首次生成，Python 只读同一文件。文件需原子替换，两个服务每次请求重新读取；若指定 INTERNAL_TOKEN_FILE，两端应指向同一个文件（推荐绝对路径）。显式 INTERNAL_TOKEN 优先，必须两端一致。
-- Docker Compose 启动前需通过环境配置同一个强随机 JWT_SECRET，该值由两端共用。内部 Token 默认在 internal_secrets 卷生成，Java 可写、Python 只读；也可为两端提供同一个 INTERNAL_TOKEN。不要将密钥放进镜像或日志。
+- JWT 签名使用下方统一的私密文件或共享外部配置；两个服务都没有公开默认值。
 - Python 的 8000 端口仅在容器网络内使用；浏览器通过前端代理访问 Java 和 JWT 记忆接口。MySQL、Redis 的主机端口仅绑定回环地址。/health 为最小存活检查，不表示模型或数据库已经就绪。
 - Token 不存在或不可读时，私有接口返回 503；缺失或错误的请求密钥返回 401。Java 问答显示失败；内部摘要/向量调用保留原有显式降级行为。密钥轮换期间的在途请求可能失败，不自动重放有副作用的业务请求。
+
+### JWT 登录密钥：本地启动、Docker 与轮换
+
+- 原生启动前准备项目根目录下 .secrets/jwt-secret.local。文件仅一行 URL-safe 文本（无引号、无变量名；可有结尾换行），43–256 字符且至少 12 个不同字符。推荐用密码学随机源生成 64 字节后做 Base64 URL-safe 编码。此目录被 Git 忽略且排除在 Docker 构建上下文外；保持本地访问权限受限。不要把密钥写进命令行、源码、聊天、日志或提交。
+- 本机 Java 从项目根或其子目录启动、Python 从 python-service 启动时，默认解析到同一个文件。也可由统一启动环境提供 JWT_SECRET，或两个进程均设置同一个绝对路径 JWT_SECRET_FILE；明确的环境值优先，但空值/过短值直接失败，不会退回旧值。Python 专属 .env 不用于 JWT，避免 Java/Python 意外使用不同密钥。
+- Docker Compose 以 secret 文件方式将同一份 .secrets/jwt-secret.local 只读提供给 Java/Python，容器内使用相同的绝对 JWT_SECRET_FILE，不把密钥放入镜像。先在宿主机建立文件再启动 Compose。外部部署也可以在两个服务共同的安全运行环境中注入同一个合规 JWT_SECRET。
+- 轮换时在本机私下替换同一个文件的内容，保留文件访问权限，并在无活跃请求窗口同步重启 Java/Python（不要重启 MySQL/Redis）。两个进程启动时只读取一次，不是每次请求生成或读取。换钥后旧 access/refresh token 全部失效，用户用原密码重新登录即可；密码、权限、聊天、数据库表结构不变。
+- 密钥不存在、内容不合规或不可读时服务启动失败；不存在公开开发默认。测试使用显式合成密钥，不依赖真实文件。JWT 密钥与服务间内部令牌属于不同凭据，不应混用。
 
 ## 技术栈
 

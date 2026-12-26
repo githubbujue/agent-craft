@@ -17,7 +17,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     const info = localStorage.getItem('adminInfo');
-    if (!info) {
+    if (!info || !localStorage.getItem('adminToken')) {
       navigate('/admin/login');
       return;
     }
@@ -34,6 +34,7 @@ export default function AdminDashboard() {
     else if (path.includes('/reports')) setActiveMenu('reports');
     else if (path.includes('/eval')) setActiveMenu('eval');
     else if (path.includes('/chat')) setActiveMenu('chat');
+    else if (path.includes('/account')) setActiveMenu('account');
   }, [navigate, location.pathname]);
 
   const handleLogout = () => {
@@ -84,6 +85,7 @@ export default function AdminDashboard() {
             <div className="admin-name">{adminInfo?.username}</div>
             <div className="admin-role">{adminInfo?.role}</div>
           </div>
+          <button type="button" className="btn account-settings-btn" aria-current={activeMenu === "account" ? "page" : undefined} onClick={() => navigate("/admin/account")}>账号设置</button>
           <button className="btn btn-danger logout-btn" onClick={handleLogout}>
             退出登录
           </button>

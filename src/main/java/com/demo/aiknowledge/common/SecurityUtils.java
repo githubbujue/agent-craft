@@ -2,6 +2,7 @@ package com.demo.aiknowledge.common;
 
 import com.demo.aiknowledge.exception.BusinessException;
 import org.springframework.security.core.Authentication;
+import com.demo.aiknowledge.common.CredentialAuthenticationDetails;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 /**
@@ -67,4 +68,21 @@ public final class SecurityUtils {
             throw new BusinessException(ErrorCode.FORBIDDEN);
         }
     }
+
+    public static void requireRole(String role) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated()
+                || auth.getAuthorities().stream().noneMatch(a -> ("ROLE_" + role).equals(a.getAuthority()))) {
+            throw new BusinessException(ErrorCode.FORBIDDEN);
+        }
+    }
+
+    public static String getCredentialStamp() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !(auth.getDetails() instanceof CredentialAuthenticationDetails details)) {
+            throw new BusinessException(ErrorCode.INVALID_TOKEN);
+        }
+        return details.stamp();
+    }
+
 }

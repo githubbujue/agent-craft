@@ -1,6 +1,10 @@
 package com.demo.aiknowledge.controller;
 
 import com.demo.aiknowledge.common.Result;
+import com.demo.aiknowledge.common.SecurityUtils;
+import com.demo.aiknowledge.common.JwtUtil;
+import com.demo.aiknowledge.common.ErrorCode;
+import com.demo.aiknowledge.exception.BusinessException;
 import com.demo.aiknowledge.dto.LoginRequest;
 import com.demo.aiknowledge.dto.RegisterRequest;
 import com.demo.aiknowledge.dto.UpdateUserRequest;
@@ -38,7 +42,13 @@ public class AuthController {
 
     @PostMapping("/update")
     public Result<User> updateUserInfo(@RequestBody UpdateUserRequest request) {
-        User user = authService.updateUserInfo(request.getUserId(), request.getUsername(), request.getPassword());
+        SecurityUtils.requireRole(JwtUtil.USER);
+        Long owner = SecurityUtils.getCurrentUserId();
+        if (request.getUserId() != null && !owner.equals(request.getUserId())) {
+            throw new BusinessException(ErrorCode.FORBIDDEN);
+        }
+        User user = authService.updateUserInfo(owner, SecurityUtils.getCredentialStamp(), request.getUsername(),
+                request.getCurrentPassword(), request.getPassword());
         return Result.success(user);
     }
 
