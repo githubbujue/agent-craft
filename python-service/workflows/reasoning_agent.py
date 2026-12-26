@@ -30,18 +30,19 @@ class ReasoningAgent:
             #    不读记忆会导致分解出的子问题丢失指代对象。
             #    (此前 L3 只写不读, 与 L1/L2、闲聊不一致 —— 属于遗漏而非设计)
             conversation_history = ""
-            if conversation_id and tool_registry.has_tool("conversation_memory_read"):
+            if conversation_id and user_id and tool_registry.has_tool("conversation_memory_read"):
                 _mt0 = time.time()
                 try:
                     history = tool_registry.invoke_tool(
                         "conversation_memory_read",
-                        {"conversation_id": conversation_id, "limit": 10}
+                        {"conversation_id": str(conversation_id), "user_id": str(user_id), "limit": 10}
                     )
                     messages = history.get("messages", [])
                     publish_step("memory_read", {
                         "message_count": len(messages) if messages else 0,
                         "compressed": history.get("compressed", False),
-                    }, duration_ms=(time.time() - _mt0) * 1000)
+                    }, duration_ms=(time.time() - _mt0) * 1000,
+                                 status="SKIPPED" if history.get("skipped") else None)
                     if messages:
                         conversation_history = self._format_history(messages)
                         logger.info(f"[ReasoningAgent] Loaded {len(messages)} messages from memory"
@@ -115,23 +116,24 @@ class ReasoningAgent:
                         all_sources.append(src)
 
             # 写入会话记忆
-            if conversation_id and tool_registry.has_tool("conversation_memory_write"):
+            if conversation_id and user_id and tool_registry.has_tool("conversation_memory_write"):
                 _wt0 = time.time()
                 try:
-                    tool_registry.invoke_tool(
-                        "conversation_memory_write",
-                        {"conversation_id": conversation_id, "role": "user", "content": question}
-                    )
-                    tool_registry.invoke_tool(
-                        "conversation_memory_write",
-                        {"conversation_id": conversation_id, "role": "assistant", "content": final_answer}
-                    )
-                    # 留痕: 与 knowledge_qa_agent 保持一致 —— 否则轨迹里看不到"记忆写入",
-                    # 读/写两步只有一半可见, 排查时会误以为没写
-                    publish_step("memory_write", {
-                        "written": "user + assistant",
-                    }, duration_ms=(time.time() - _wt0) * 1000)
-                    logger.info(f"[ReasoningAgent] Saved conversation to memory")
+                    for role, text in (("user", question), ("assistant", final_answer)):
+                        result = tool_registry.invoke_tool(
+                            "conversation_memory_write",
+                            {"conversation_id": str(conversation_id), "user_id": str(user_id),
+                             "role": role, "content": text}
+                        )
+                        if isinstance(result, dict) and result.get("success") is False:
+                            publish_step("memory_write", {"written": "skipped",
+                                         "reason": "conversation_inactive_or_unavailable"},
+                                         duration_ms=(time.time() - _wt0) * 1000, status="SKIPPED")
+                            break
+                    else:
+                        publish_step("memory_write", {"written": "user + assistant"},
+                                     duration_ms=(time.time() - _wt0) * 1000)
+                        logger.info("[ReasoningAgent] Saved conversation to memory")
                 except Exception as e:
                     logger.warning(f"[ReasoningAgent] Failed to write memory: {e}")
 

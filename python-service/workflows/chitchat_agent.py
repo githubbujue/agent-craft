@@ -68,13 +68,14 @@ class ChitChatAgent:
         try:
             # 1. 读取会话记忆作为上下文
             conversation_history = ""
-            if conversation_id and tool_registry.has_tool("conversation_memory_read"):
+            if conversation_id and user_id and tool_registry.has_tool("conversation_memory_read"):
                 _mt0 = time.time()
                 try:
                     history = tool_registry.invoke_tool(
                         "conversation_memory_read",
                         {
-                            "conversation_id": conversation_id,
+                            "conversation_id": str(conversation_id),
+                            "user_id": str(user_id),
                             "limit": 10
                         }
                     )
@@ -82,7 +83,8 @@ class ChitChatAgent:
                     publish_step("memory_read", {
                         "message_count": len(messages) if messages else 0,
                         "compressed": history.get("compressed", False),
-                    }, duration_ms=(time.time() - _mt0) * 1000)
+                    }, duration_ms=(time.time() - _mt0) * 1000,
+                                 status="SKIPPED" if history.get("skipped") else None)
                     if messages:
                         conversation_history = self._format_history(messages)
                         logger.info(f"[ChitChatAgent] Loaded {len(messages)} messages from memory")
@@ -104,7 +106,7 @@ class ChitChatAgent:
             }, duration_ms=(time.time() - _g0) * 1000, input_text=question)
 
             # 3. 写入会话记忆
-            self._save_to_memory(conversation_id, question, answer)
+            self._save_to_memory(conversation_id, question, answer, user_id)
 
             return {
                 "answer": answer,
@@ -152,20 +154,26 @@ class ChitChatAgent:
         block = f"[用户长期偏好] {memory_text}"
         return f"{context}\n\n{block}" if context else block
 
-    def _save_to_memory(self, conversation_id: str, question: str, answer: str):
+    def _save_to_memory(self, conversation_id: str, question: str, answer: str,
+                        user_id: Optional[str] = None):
         """保存对话到会话记忆"""
-        if not conversation_id or not tool_registry.has_tool("conversation_memory_write"):
+        if not conversation_id or not user_id or not tool_registry.has_tool("conversation_memory_write"):
             return
         _wt0 = time.time()
         try:
-            tool_registry.invoke_tool(
-                "conversation_memory_write",
-                {"conversation_id": conversation_id, "role": "user", "content": question}
-            )
-            tool_registry.invoke_tool(
-                "conversation_memory_write",
-                {"conversation_id": conversation_id, "role": "assistant", "content": answer}
-            )
+            # Both writes revalidate owner and lifecycle. An inactive first write
+            # must not be followed by an assistant write or be logged as success.
+            for role, text in (("user", question), ("assistant", answer)):
+                result = tool_registry.invoke_tool(
+                    "conversation_memory_write",
+                    {"conversation_id": str(conversation_id), "user_id": str(user_id),
+                     "role": role, "content": text}
+                )
+                if isinstance(result, dict) and result.get("success") is False:
+                    publish_step("memory_write", {"written": "skipped",
+                                 "reason": "conversation_inactive_or_unavailable"},
+                                 duration_ms=(time.time() - _wt0) * 1000, status="SKIPPED")
+                    return
             publish_step("memory_write", {
                 "written": "user + assistant",
             }, duration_ms=(time.time() - _wt0) * 1000)
@@ -195,18 +203,19 @@ class ChitChatAgent:
         try:
             # 1. 读取会话记忆作为上下文（与同步链路一致, 含留痕）
             conversation_history = ""
-            if conversation_id and tool_registry.has_tool("conversation_memory_read"):
+            if conversation_id and user_id and tool_registry.has_tool("conversation_memory_read"):
                 _mt0 = time.time()
                 try:
                     history = tool_registry.invoke_tool(
                         "conversation_memory_read",
-                        {"conversation_id": conversation_id, "limit": 10}
+                        {"conversation_id": str(conversation_id), "user_id": str(user_id), "limit": 10}
                     )
                     messages = history.get("messages", [])
                     publish_step("memory_read", {
                         "message_count": len(messages) if messages else 0,
                         "compressed": history.get("compressed", False),
-                    }, duration_ms=(time.time() - _mt0) * 1000)
+                    }, duration_ms=(time.time() - _mt0) * 1000,
+                                 status="SKIPPED" if history.get("skipped") else None)
                     if messages:
                         conversation_history = self._format_history(messages)
                 except Exception as e:
@@ -239,7 +248,7 @@ class ChitChatAgent:
             }, duration_ms=gen_ms, input_text=question)
 
             # 3. 写入会话记忆
-            self._save_to_memory(conversation_id, question, full_response)
+            self._save_to_memory(conversation_id, question, full_response, user_id)
 
             yield json.dumps({
                 "type": "end",

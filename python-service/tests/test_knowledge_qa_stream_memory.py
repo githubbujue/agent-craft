@@ -47,7 +47,7 @@ def test_ask_stream_writes_conversation_memory(monkeypatch):
     saved = []
 
     monkeypatch.setattr(agent, "_build_full_context", lambda *a, **k: "")
-    monkeypatch.setattr(agent, "_save_to_memory", lambda cid, q, a: saved.append((cid, q, a)))
+    monkeypatch.setattr(agent, "_save_to_memory", lambda cid, q, a, user_id: saved.append((cid, q, a)))
     monkeypatch.setattr(agent, "_maybe_remember", lambda *a, **k: None)
     monkeypatch.setattr("workflows.knowledge_qa_agent.evaluate_retrieval",
                         lambda *a, **k: _Sufficiency())

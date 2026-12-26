@@ -11,6 +11,7 @@ import com.demo.aiknowledge.service.AiService;
 import com.demo.aiknowledge.service.ChatPersistenceService;
 import com.demo.aiknowledge.service.ChatStreamService;
 import com.demo.aiknowledge.service.ConversationContextService;
+import com.demo.aiknowledge.service.ConversationLifecycle;
 import com.demo.aiknowledge.service.QaUnansweredService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,7 @@ public class ChatStreamServiceImpl implements ChatStreamService {
     private final MessageMapper messageMapper;
     private final ChatPersistenceService chatPersistenceService;
     private final ConversationContextService conversationContextService;
+    private final ConversationLifecycle conversationLifecycle;
     private final AiService aiService;
     private final QaUnansweredService qaUnansweredService;
     private final ObjectMapper objectMapper;
@@ -79,10 +81,6 @@ public class ChatStreamServiceImpl implements ChatStreamService {
      * 转发 Python 事件流并在结束后落库。
      */
     private void doStream(SseEmitter emitter, Long userId, Long conversationId, String content) {
-        // 上下文 = 更早对话的摘要 + 可能相关的历史会话, 与同步链路共用同一实现
-        String conversationContext = conversationContextService.buildPromptContext(
-                conversationId, userId, content);
-
         // 累积区: token 拼接 / 完整回答(end 事件, 更可靠) / 引用 / 任务类型
         StringBuilder answerBuffer = new StringBuilder();
         AtomicReference<String> sourcesJsonRef = new AtomicReference<>(null);
@@ -92,6 +90,14 @@ public class ChatStreamServiceImpl implements ChatStreamService {
         AtomicBoolean persisted = new AtomicBoolean(false);
 
         try {
+            if (!conversationLifecycle.isActive(conversationId, userId)) {
+                throw new BusinessException(ErrorCode.INVALID_PARAMS, "会话已删除");
+            }
+            String conversationContext = conversationContextService.buildPromptContext(
+                    conversationId, userId, content);
+            if (!conversationLifecycle.isActive(conversationId, userId)) {
+                throw new BusinessException(ErrorCode.INVALID_PARAMS, "会话已删除");
+            }
             aiService.askStream(content, conversationContext, userId, conversationId, event -> {
                 if (clientGone.get()) {
                     return; // 客户端已断开, 无需再转发（但仍继续累积, 供断线保存）
@@ -203,12 +209,13 @@ public class ChatStreamServiceImpl implements ChatStreamService {
             log.info("流式回答为空, 跳过落库 - conversationId: {}", conversationId);
             return new Message();
         }
-        // 与同步链路保持一致的兜底记录逻辑
+        Message saved = chatPersistenceService.saveAssistantMessage(
+                conversationId, userId, question, answer, sourcesJson, taskType);
+        // Only record the outcome after the owned conversation has accepted the answer.
         if (answer.contains("抱歉") || answer.contains("无法回答")) {
             qaUnansweredService.recordUnansweredQuestion(question);
         }
-        return chatPersistenceService.saveAssistantMessage(
-                conversationId, userId, question, answer, sourcesJson, taskType);
+        return saved;
     }
 
 }

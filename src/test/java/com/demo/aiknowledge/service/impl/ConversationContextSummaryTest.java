@@ -4,10 +4,13 @@ import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
 import com.demo.aiknowledge.entity.ConversationContext;
+import com.demo.aiknowledge.entity.Conversation;
 import com.demo.aiknowledge.entity.Message;
 import com.demo.aiknowledge.mapper.ConversationContextMapper;
+import com.demo.aiknowledge.mapper.ConversationMapper;
 import com.demo.aiknowledge.mapper.MessageMapper;
 import com.demo.aiknowledge.service.CacheService;
+import com.demo.aiknowledge.service.ConversationLifecycle;
 import com.demo.aiknowledge.service.EmbeddingClient;
 import com.demo.aiknowledge.service.SummaryGenerator;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,6 +26,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.SimpleTransactionStatus;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -54,6 +59,8 @@ class ConversationContextSummaryTest {
     @Mock
     private EmbeddingClient embeddingClient;
 
+    @Mock private ConversationMapper conversationMapper;
+    @Mock private PlatformTransactionManager transactionManager;
     private ConversationContextServiceImpl service;
 
     /**
@@ -63,9 +70,15 @@ class ConversationContextSummaryTest {
      */
     @BeforeEach
     void setUp() {
+        Conversation parent = new Conversation();
+        parent.setId(100L);
+        parent.setUserId(7L);
+        when(conversationMapper.lockById(100L)).thenReturn(parent);
+        when(transactionManager.getTransaction(any())).thenAnswer(invocation -> new SimpleTransactionStatus());
         service = new ConversationContextServiceImpl(
                 messageMapper, conversationContextMapper, cacheService,
-                objectMapper, stringRedisTemplate, summaryGenerator, embeddingClient);
+                objectMapper, stringRedisTemplate, summaryGenerator, embeddingClient,
+                new ConversationLifecycle(conversationMapper, transactionManager, cacheService, stringRedisTemplate));
         ReflectionTestUtils.setField(service, "taskExecutor", taskExecutor);
     }
 

@@ -9,6 +9,7 @@ import com.demo.aiknowledge.mapper.ConversationContextMapper;
 import com.demo.aiknowledge.mapper.MessageMapper;
 import com.demo.aiknowledge.service.CacheService;
 import com.demo.aiknowledge.service.ConversationContextService;
+import com.demo.aiknowledge.service.ConversationLifecycle;
 import com.demo.aiknowledge.service.EmbeddingClient;
 import com.demo.aiknowledge.service.SummaryGenerator;
 import com.demo.aiknowledge.util.TextSimilarity;
@@ -48,6 +49,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
     private final StringRedisTemplate stringRedisTemplate;
     private final SummaryGenerator summaryGenerator;
     private final EmbeddingClient embeddingClient;
+    private final ConversationLifecycle conversationLifecycle;
     /**
      * 摘要专用线程池（summaryTaskExecutor），与 SSE 转发的 applicationTaskExecutor 隔离。
      * 用字段注入是因为 @RequiredArgsConstructor 生成的构造参数带不上 @Qualifier，
@@ -88,6 +90,11 @@ public class ConversationContextServiceImpl implements ConversationContextServic
 
     @Override
     public List<Message> getConversationContext(Long conversationId, int maxMessages) {
+        return conversationLifecycle.whileActive(conversationId, null, Collections.emptyList(),
+                row -> getConversationContextLocked(conversationId, maxMessages));
+    }
+
+    private List<Message> getConversationContextLocked(Long conversationId, int maxMessages) {
         // key 只传业务 id：前缀由 CacheService 按 cacheName 统一拼（getCachePrefix）。
         // 这里再手动拼一次 KEY_CONVERSATION_CONTEXT 会得到 conv:ctx:conv:ctx:<id> ——
         // 读写都用同一拼法时功能不受影响，但键名冗余，且任何一个"只传 id"的调用方
@@ -174,53 +181,35 @@ public class ConversationContextServiceImpl implements ConversationContextServic
     @Override
     @Transactional
     public void updateConversationContext(Long conversationId, Long userId, Message newMessage) {
-        // 与读取端同一 key（只传 id，前缀由 CacheService 加），否则写进去的缓存读不到
-        String cacheKey = String.valueOf(conversationId);
-
-        // 1. 获取当前上下文
-        List<Message> currentContext = getConversationContext(conversationId, MAX_WINDOW_SIZE);
-
-        // 2. 添加新消息（按消息 id 去重）
-        //    上方 messageMapper.insert 已提交,此处 getConversationContext 回源查库时
-        //    可能已包含该消息;若再无条件追加,缓存会出现同内容两条记录
-        //    （时间戳精度不同: DB 整秒 vs 内存带微秒），前端表现为消息重复显示
-        List<Message> updatedContext = new ArrayList<>(currentContext);
-        boolean alreadyInContext = newMessage.getId() != null && currentContext.stream()
-                .anyMatch(m -> Objects.equals(m.getId(), newMessage.getId()));
-        if (!alreadyInContext) {
-            updatedContext.add(newMessage);
+        conversationLifecycle.requireOwnedForUpdate(conversationId, userId);
+        // Invalidate rather than publish an uncommitted snapshot. A later read
+        // fills the cache from committed rows while holding the lifecycle lock.
+        // A rollback cannot leave an uncommitted message in Redis/Caffeine.
+        Runnable invalidate = () -> cacheService.delete(
+                CacheConfig.CacheConstants.CACHE_CONVERSATION_CONTEXT, String.valueOf(conversationId));
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    invalidate.run();
+                }
+            });
+        } else {
+            invalidate.run();
         }
-
-        // 3. 应用滑动窗口
-        int windowSize = getContextWindowSize(conversationId);
-        if (updatedContext.size() > windowSize) {
-            updatedContext = updatedContext.subList(updatedContext.size() - windowSize, updatedContext.size());
-        }
-
-        // 4. 更新缓存
-        cacheService.set(
-                CacheConfig.CacheConstants.CACHE_CONVERSATION_CONTEXT,
-                cacheKey,
-                updatedContext,
-                CacheConfig.CacheConstants.TTL_CONVERSATION_CONTEXT,
-                TimeUnit.SECONDS
-        );
-
-        // 5. 摘要生成移出事务：提交后再按需触发（详情见 triggerSummaryAfterCommit）
-        //    旧实现在事务内全量扫 message 表并写库，每来一条消息都扫一次，事务与行锁被拉长
         triggerSummaryAfterCommit(conversationId);
-
-        // 6. 更新长期记忆（每10条消息或对话结束时）
         if (shouldSaveLongTermMemory(conversationId)) {
             saveLongTermMemory(conversationId, userId);
         }
-
-        log.debug("Updated conversation context - conversationId: {}, new message: {}, context size: {}",
-                conversationId, newMessage.getRole(), updatedContext.size());
     }
 
     @Override
     public String generateConversationSummary(Long conversationId) {
+        return conversationLifecycle.whileActive(conversationId, null, "",
+                row -> generateConversationSummaryLocked(conversationId, row.getUserId()));
+    }
+
+    private String generateConversationSummaryLocked(Long conversationId, Long owner) {
         try {
             // 1. 获取对话历史
             List<Message> messages = messageMapper.selectList(
@@ -240,8 +229,9 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             // 3. 保存到数据库
             //    新行必须 insert：updateById 对 id 为 null 的行影响 0 行且不报错，
             //    表现为"摘要生成了但库里没有"，是最难排查的那类静默失败
-            ConversationContext context = getOrCreateContext(conversationId);
+            ConversationContext context = getOrCreateContext(conversationId, owner);
             context.setSummary(summaryText);
+            context.setEmbedding(null);
             context.setSummaryMsgId(messages.get(messages.size() - 1).getId());
             context.setSummaryVersion((context.getSummaryVersion() == null ? 0 : context.getSummaryVersion()) + 1);
             context.setSummaryStatus(SUMMARY_STATUS_READY);
@@ -250,7 +240,16 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             if (context.getId() == null) {
                 conversationContextMapper.insert(context);
             } else {
-                conversationContextMapper.updateById(context);
+                conversationContextMapper.update(null, new LambdaUpdateWrapper<ConversationContext>()
+                        .eq(ConversationContext::getId, context.getId())
+                        .set(ConversationContext::getUserId, owner)
+                        .set(ConversationContext::getSummary, summaryText)
+                        .set(ConversationContext::getSummaryMsgId, context.getSummaryMsgId())
+                        .set(ConversationContext::getSummaryVersion, context.getSummaryVersion())
+                        .set(ConversationContext::getSummaryStatus, SUMMARY_STATUS_READY)
+                        .set(ConversationContext::getSummaryUpdateTime, context.getSummaryUpdateTime())
+                        .set(ConversationContext::getUpdateTime, context.getUpdateTime())
+                        .setSql("embedding = NULL"));
             }
             invalidateSummaryCache(conversationId);
 
@@ -301,6 +300,21 @@ public class ConversationContextServiceImpl implements ConversationContextServic
     public void triggerSummaryIfNeeded(Long conversationId) {
         boolean claimedOnce = false;
         try {
+            claimedOnce = Boolean.TRUE.equals(conversationLifecycle.whileActive(
+                    conversationId, null, false, row -> claimSummary(conversationId, row.getUserId())));
+            if (claimedOnce) {
+                // TransactionTemplate has committed before model work is scheduled.
+                taskExecutor.execute(() -> runSummaryTask(conversationId));
+            }
+        } catch (Exception e) {
+            log.warn("Failed to trigger summary - conversationId: {}", conversationId, e);
+            if (claimedOnce) {
+                resetSummaryStatus(conversationId, SUMMARY_STATUS_FAILED);
+            }
+        }
+    }
+
+    private boolean claimSummary(Long conversationId, Long owner) {
             ConversationContext context = conversationContextMapper.selectOne(
                     new LambdaQueryWrapper<ConversationContext>()
                             .eq(ConversationContext::getConversationId, conversationId)
@@ -310,6 +324,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                 // 否则游标无处存放，摘要永远等不到第一次生成
                 context = new ConversationContext();
                 context.setConversationId(conversationId);
+                context.setUserId(owner);
                 context.setSummaryVersion(0);
                 context.setSummaryStatus(SUMMARY_STATUS_NONE);
                 context.setWindowSize(DEFAULT_WINDOW_SIZE);
@@ -324,7 +339,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                                     .eq(ConversationContext::getConversationId, conversationId)
                     );
                     if (context == null) {
-                        return;
+                        return false;
                     }
                 }
             }
@@ -336,7 +351,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                             .gt(Message::getId, baseMsgId)
             );
             if (pending == null || pending < SUMMARY_TRIGGER_MIN_NEW_MESSAGES) {
-                return;
+                return false;
             }
 
             // CAS 抢占：只有把 status 从「非 generating」改成 generating 的那一次才继续执行，
@@ -351,6 +366,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                                     // 抢占后超过 10 分钟仍未完成，说明任务已死（进程重启/线程丢失），
                                     // 否则该会话会永久停在 generating
                                     .or().lt(ConversationContext::getUpdateTime, staleBefore))
+                            .set(ConversationContext::getUserId, owner)
                             .set(ConversationContext::getSummaryStatus, SUMMARY_STATUS_GENERATING)
                             // 必须顺带刷新一个时间列：MySQL 对「所有列都赋成原值」的 UPDATE
                             // 返回 0 行，而卡死恢复场景下 status 本来就是 generating，
@@ -359,31 +375,18 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             );
             if (claimed == 0) {
                 log.debug("Summary task already running, skip - conversationId: {}", conversationId);
-                return;
+                return false;
             }
-            claimedOnce = true;
-
-            taskExecutor.execute(() -> runSummaryTask(conversationId));
-        } catch (Exception e) {
-            // 摘要只是上下文补充，触发失败不能影响消息落库（本方法在事务提交后执行）——
-            // 但"没生成"必须在数据上留痕：只写日志的话，翻日志才知道这个会话的摘要已经
-            // 停在很早的位置，管理端完全看不出来。失败的会话可被下次触发重新抢占。
-            log.warn("Failed to trigger summary, this round is skipped - conversationId: {}",
-                    conversationId, e);
-            if (claimedOnce) {
-                // 只有已经抢到锁才需要归还，否则会把别人的 generating 状态覆盖成 failed
-                resetSummaryStatus(conversationId, SUMMARY_STATUS_FAILED);
-            }
-        }
+        return true;
     }
 
     private void resetSummaryStatus(Long conversationId, String status) {
         try {
-            conversationContextMapper.update(null,
-                    new LambdaUpdateWrapper<ConversationContext>()
+            conversationLifecycle.whileActive(conversationId, null, 0, row ->
+                    conversationContextMapper.update(null, new LambdaUpdateWrapper<ConversationContext>()
                             .eq(ConversationContext::getConversationId, conversationId)
-                            .set(ConversationContext::getSummaryStatus, status)
-            );
+                            .eq(ConversationContext::getSummaryStatus, SUMMARY_STATUS_GENERATING)
+                            .set(ConversationContext::getSummaryStatus, status)));
         } catch (Exception e) {
             log.warn("Failed to reset summary status - conversationId: {}, status: {}",
                     conversationId, status, e);
@@ -396,11 +399,11 @@ public class ConversationContextServiceImpl implements ConversationContextServic
      */
     private void runSummaryTask(Long conversationId) {
         try {
-            ConversationContext context = conversationContextMapper.selectOne(
-                    new LambdaQueryWrapper<ConversationContext>()
-                            .eq(ConversationContext::getConversationId, conversationId)
-            );
-            if (context == null) {
+            ConversationContext context = conversationLifecycle.whileActive(conversationId, null, null,
+                    row -> conversationContextMapper.selectOne(new LambdaQueryWrapper<ConversationContext>()
+                            .eq(ConversationContext::getConversationId, conversationId)));
+            if (context == null || context.getId() == null
+                    || !SUMMARY_STATUS_GENERATING.equals(context.getSummaryStatus())) {
                 return;
             }
 
@@ -421,6 +424,9 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             // 优先交给 Python LLM（必须带旧摘要做合并）；不可用/超时/返回非法时降级到本地关键词桩。
             // 降级也照常推进游标并落库 —— 少内容比"这段对话彻底没摘要"好，
             // 状态记 failed 只是为了能在数据上看出"这份是降级产物"，不是"没生成"。
+            if (!conversationLifecycle.isActive(conversationId, context.getUserId())) {
+                return;
+            }
             Optional<String> llmSummary = summaryGenerator.summarize(
                     conversationId, context.getSummary(), messages);
             boolean degraded = llmSummary.isEmpty();
@@ -432,11 +438,16 @@ public class ConversationContextServiceImpl implements ConversationContextServic
 
             // 新摘要必须配新向量：生成失败就显式写 NULL，绝不能让"旧向量 + 新摘要"
             // 的错配留在库里 —— 那种错配不会报错，只会让召回命中已经过时的历史会话。
+            if (!conversationLifecycle.isActive(conversationId, context.getUserId())) {
+                return;
+            }
             String embeddingJson = buildEmbeddingJson(summaryText);
 
             LambdaUpdateWrapper<ConversationContext> summaryUpdate =
                     new LambdaUpdateWrapper<ConversationContext>()
+                            .eq(ConversationContext::getId, context.getId())
                             .eq(ConversationContext::getConversationId, conversationId)
+                            .eq(ConversationContext::getSummaryStatus, SUMMARY_STATUS_GENERATING)
                             .set(ConversationContext::getSummary, summaryText)
                             .set(ConversationContext::getSummaryMsgId, lastMsgId)
                             .set(ConversationContext::getSummaryVersion, nextVersion)
@@ -451,9 +462,25 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                 // 这里要的是"确定把脏向量清掉"
                 summaryUpdate.setSql("embedding = NULL");
             }
-            conversationContextMapper.update(null, summaryUpdate);
-
-            invalidateSummaryCache(conversationId);
+            if (context.getSummaryVersion() == null) {
+                summaryUpdate.isNull(ConversationContext::getSummaryVersion);
+            } else {
+                summaryUpdate.eq(ConversationContext::getSummaryVersion, context.getSummaryVersion());
+            }
+            if (context.getSummaryUpdateTime() != null) {
+                summaryUpdate.eq(ConversationContext::getSummaryUpdateTime, context.getSummaryUpdateTime());
+            }
+            boolean saved = Boolean.TRUE.equals(conversationLifecycle.whileActive(
+                    conversationId, context.getUserId(), false, row -> {
+                        int updated = conversationContextMapper.update(null, summaryUpdate);
+                        if (updated > 0) {
+                            invalidateSummaryCache(conversationId);
+                        }
+                        return updated > 0;
+                    }));
+            if (!saved) {
+                return; // deleted conversation or superseded summary task
+            }
 
             log.info("Summary generated{} - conversationId: {}, covered: {} messages, upToMsgId: {}, version: {}",
                     degraded ? " (degraded to keyword)" : " by LLM",
@@ -571,6 +598,11 @@ public class ConversationContextServiceImpl implements ConversationContextServic
 
     @Override
     public String getConversationSummaryIfPresent(Long conversationId) {
+        return conversationLifecycle.whileActive(conversationId, null, null,
+                row -> getConversationSummaryLocked(conversationId));
+    }
+
+    private String getConversationSummaryLocked(Long conversationId) {
         // 读取路径收敛：Redis 缓存 → miss 回源 MySQL → 回填缓存
         // 注：直连 StringRedisTemplate 而非 CacheService —— 摘要就是一段纯文本，
         // 走 CacheService 会被套上 conv:ctx: 前缀并用 Jackson 序列化，读出来必然对不上
@@ -618,58 +650,38 @@ public class ConversationContextServiceImpl implements ConversationContextServic
     }
 
     @Override
-    @Transactional
     public void saveLongTermMemory(Long conversationId, Long userId) {
         try {
-            // 1. 获取或创建上下文记录
-            ConversationContext context = getOrCreateContext(conversationId);
-            context.setUserId(userId);
-
-            // 2. 生成或更新摘要
-            if (context.getSummary() == null) {
-                String summary = generateConversationSummary(conversationId);
-                context.setSummary(summary);
-                // 新摘要 → 同步重算向量。生成失败时留 null：此处库里原本没有摘要，
-                // 也就不存在"旧向量配新摘要"，而 updateById 会忽略 null 不覆盖旧值
-                context.setEmbedding(buildEmbeddingJson(summary));
-            }
-
-            // 3. 计算重要性评分
-            List<Message> messages = messageMapper.selectList(
-                    new LambdaQueryWrapper<Message>()
-                            .eq(Message::getConversationId, conversationId)
-            );
-
-            double importanceScore = calculateConversationImportance(messages);
-            context.setImportanceScore(importanceScore);
-
-            // 4. 设置窗口大小（根据重要性动态调整）
-            int windowSize = calculateOptimalWindowSize(importanceScore, messages.size());
-            context.setWindowSize(windowSize);
-
-            // 5. 保存到数据库
-            //    摘要的三个状态字段归异步任务维护，这里用的是旧快照，
-            //    updateById 会把它们写回查询时的旧值，等于把任务刚推进的游标/版本回滚掉
-            context.setSummaryMsgId(null);
-            context.setSummaryVersion(null);
-            context.setSummaryStatus(null);
-            context.setSummaryUpdateTime(null);
-
-            context.setUpdateTime(LocalDateTime.now());
-            if (context.getId() == null) {
-                context.setCreateTime(LocalDateTime.now());
-                conversationContextMapper.insert(context);
-            } else {
-                conversationContextMapper.updateById(context);
-            }
-
-            // SLF4J 只认 {}，写 {:.2f} 会被当字面量原样打印
-            log.info("Saved long-term memory - conversationId: {}, userId: {}, importance: {}",
-                    conversationId, userId, String.format("%.2f", importanceScore));
-
+            conversationLifecycle.whileActive(conversationId, userId, false, row -> {
+                ConversationContext context = getOrCreateContext(conversationId, row.getUserId());
+                if (context.getSummary() == null) {
+                    // Keyword fallback is local and short. Embedding is produced by
+                    // the async summary or lazy recall, never by holding the DB lock
+                    // across a remote embedding request.
+                    generateConversationSummaryLocked(conversationId, row.getUserId());
+                    context = getOrCreateContext(conversationId, row.getUserId());
+                }
+                List<Message> messages = messageMapper.selectList(new LambdaQueryWrapper<Message>()
+                        .eq(Message::getConversationId, conversationId));
+                double importance = calculateConversationImportance(messages);
+                int windowSize = calculateOptimalWindowSize(importance, messages.size());
+                if (context.getId() == null) {
+                    context.setImportanceScore(importance);
+                    context.setWindowSize(windowSize);
+                    conversationContextMapper.insert(context);
+                } else {
+                    // Do not overwrite the async summary/version/embedding with an old snapshot.
+                    conversationContextMapper.update(null, new LambdaUpdateWrapper<ConversationContext>()
+                            .eq(ConversationContext::getId, context.getId())
+                            .set(ConversationContext::getUserId, row.getUserId())
+                            .set(ConversationContext::getImportanceScore, importance)
+                            .set(ConversationContext::getWindowSize, windowSize)
+                            .set(ConversationContext::getUpdateTime, LocalDateTime.now()));
+                }
+                return true;
+            });
         } catch (Exception e) {
-            log.error("Failed to save long-term memory - conversationId: {}, userId: {}",
-                    conversationId, userId, e);
+            log.warn("Failed to save long-term memory - conversationId: {}", conversationId, e);
         }
     }
 
@@ -706,17 +718,8 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             return Collections.emptyList();
         }
 
-        List<ConversationContext> candidates = conversationContextMapper.selectList(
-                new LambdaQueryWrapper<ConversationContext>()
-                        .eq(ConversationContext::getUserId, userId)
-                        .isNotNull(ConversationContext::getSummary)
-                        // 必须排除当前会话：否则自己的摘要会被当成"历史"，等于重复注入
-                        .ne(excludeConversationId != null,
-                                ConversationContext::getConversationId, excludeConversationId)
-                        .orderByDesc(ConversationContext::getImportanceScore)
-                        .orderByDesc(ConversationContext::getUpdateTime)
-                        .last("LIMIT " + RECALL_CANDIDATE_LIMIT)
-        );
+        List<ConversationContext> candidates = conversationContextMapper.selectActiveRecallCandidates(
+                userId, excludeConversationId, RECALL_CANDIDATE_LIMIT);
         if (candidates.isEmpty()) {
             return Collections.emptyList();
         }
@@ -724,7 +727,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
         // 向量优先；不可用或全部低于阈值时回退关键词。
         // 回退而不是"向量说没有就没有"：阈值是经验值，宁可按关键词多带一条
         // （块里已声明"无关时请忽略"），也不要因为阈值选偏而彻底不召回。
-        List<ConversationContext> byVector = recallByVector(query, candidates, topK);
+        List<ConversationContext> byVector = activeOwned(recallByVector(query, candidates, topK), userId);
         if (!byVector.isEmpty()) {
             return byVector;
         }
@@ -741,7 +744,16 @@ public class ConversationContextServiceImpl implements ConversationContextServic
         if (!byKeyword.isEmpty()) {
             log.info("[Recall] 关键词兜底召回 {} 条（候选 {}）", byKeyword.size(), candidates.size());
         }
-        return byKeyword;
+        return activeOwned(byKeyword, userId);
+    }
+
+    private List<ConversationContext> activeOwned(List<ConversationContext> rows, Long owner) {
+        // Remote vector computation may overlap a committed deletion. Recheck
+        // actual parent ownership before exposing a candidate's summary.
+        return rows.stream()
+                .filter(row -> Objects.equals(owner, row.getUserId())
+                        && conversationLifecycle.isActive(row.getConversationId(), owner))
+                .collect(Collectors.toList());
     }
 
     private record ScoredContext(ConversationContext context, double score) {
@@ -814,6 +826,11 @@ public class ConversationContextServiceImpl implements ConversationContextServic
         if (missing.isEmpty()) {
             return;
         }
+        missing = missing.stream().filter(row -> conversationLifecycle.isActive(
+                row.getConversationId(), row.getUserId())).collect(Collectors.toList());
+        if (missing.isEmpty()) {
+            return;
+        }
         List<String> texts = missing.stream()
                 .map(ConversationContext::getSummary)
                 .collect(Collectors.toList());
@@ -839,9 +856,12 @@ public class ConversationContextServiceImpl implements ConversationContextServic
                     // 摘要已换代则放弃：否则会把旧摘要的向量写给新摘要
                     update.eq(ConversationContext::getSummaryVersion, context.getSummaryVersion());
                 }
-                conversationContextMapper.update(null, update);
-                context.setEmbedding(json);
-                vectors.put(context.getId(), generatedVectors.get(i));
+                int updated = conversationLifecycle.whileActive(context.getConversationId(),
+                        context.getUserId(), 0, row -> conversationContextMapper.update(null, update));
+                if (updated > 0) {
+                    context.setEmbedding(json);
+                    vectors.put(context.getId(), generatedVectors.get(i));
+                }
             } catch (Exception e) {
                 log.warn("[Recall] 回写 embedding 失败 - conversationId: {}, error: {}",
                         context.getConversationId(), e.getMessage());
@@ -861,6 +881,9 @@ public class ConversationContextServiceImpl implements ConversationContextServic
 
     @Override
     public String buildPromptContext(Long conversationId, Long userId, String question) {
+        if (userId == null || !conversationLifecycle.isActive(conversationId, userId)) {
+            return "";
+        }
         StringBuilder context = new StringBuilder();
 
         String summary = getConversationSummaryIfPresent(conversationId);
@@ -875,7 +898,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             }
             context.append(recall);
         }
-        return context.toString();
+        return conversationLifecycle.isActive(conversationId, userId) ? context.toString() : "";
     }
 
     /**
@@ -925,6 +948,9 @@ public class ConversationContextServiceImpl implements ConversationContextServic
 
     @Override
     public int getContextWindowSize(Long conversationId) {
+        if (!conversationLifecycle.isActive(conversationId, null)) {
+            return DEFAULT_WINDOW_SIZE;
+        }
         ConversationContext context = conversationContextMapper.selectOne(
                 new LambdaQueryWrapper<ConversationContext>()
                         .eq(ConversationContext::getConversationId, conversationId)
@@ -939,21 +965,21 @@ public class ConversationContextServiceImpl implements ConversationContextServic
 
     @Override
     public void adjustContextWindowSize(Long conversationId, int windowSize) {
-        // 确保窗口大小在合理范围内
         int adjustedSize = Math.min(Math.max(windowSize, MIN_WINDOW_SIZE), MAX_WINDOW_SIZE);
-
-        ConversationContext context = getOrCreateContext(conversationId);
-        context.setWindowSize(adjustedSize);
-        context.setUpdateTime(LocalDateTime.now());
-
-        if (context.getId() == null) {
-            conversationContextMapper.insert(context);
-        } else {
-            conversationContextMapper.updateById(context);
-        }
-
-        log.debug("Adjusted context window size - conversationId: {}, windowSize: {}",
-                conversationId, adjustedSize);
+        conversationLifecycle.whileActive(conversationId, null, false, row -> {
+            ConversationContext context = getOrCreateContext(conversationId, row.getUserId());
+            if (context.getId() == null) {
+                context.setWindowSize(adjustedSize);
+                conversationContextMapper.insert(context);
+            } else {
+                conversationContextMapper.update(null, new LambdaUpdateWrapper<ConversationContext>()
+                        .eq(ConversationContext::getId, context.getId())
+                        .set(ConversationContext::getUserId, row.getUserId())
+                        .set(ConversationContext::getWindowSize, adjustedSize)
+                        .set(ConversationContext::getUpdateTime, LocalDateTime.now()));
+            }
+            return true;
+        });
     }
 
     @Override
@@ -1040,7 +1066,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
         return messages.subList(messages.size() - maxMessages, messages.size());
     }
 
-    private ConversationContext getOrCreateContext(Long conversationId) {
+    private ConversationContext getOrCreateContext(Long conversationId, Long owner) {
         ConversationContext context = conversationContextMapper.selectOne(
                 new LambdaQueryWrapper<ConversationContext>()
                         .eq(ConversationContext::getConversationId, conversationId)
@@ -1054,6 +1080,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
             context.setUpdateTime(LocalDateTime.now());
         }
 
+        context.setUserId(owner);
         return context;
     }
 

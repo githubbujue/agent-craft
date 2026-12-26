@@ -288,9 +288,9 @@ class UserMemoryClient:
             conn.close()  # 归还到连接池
 
     def update_user_memory(self, user_id: str, key: str, value: Dict[str, Any],
-                           source: str = "agent", confidence: float = 1.0):
-        """更新用户记忆（upsert）"""
-        conn = self._get_connection()
+                           source: str = "agent", confidence: float = 1.0, connection=None):
+        """Update an independent preference, optionally in a held conversation transaction."""
+        conn = connection if connection is not None else self._get_connection()
         try:
             cursor = conn.cursor()
             cursor.execute("""
@@ -301,10 +301,12 @@ class UserMemoryClient:
                     source = VALUES(source),
                     confidence = VALUES(confidence)
             """, (user_id, key, json.dumps(value, ensure_ascii=False), source, confidence))
-            conn.commit()
+            if connection is None:
+                conn.commit()
             cursor.close()
         finally:
-            conn.close()  # 归还到连接池
+            if connection is None:
+                conn.close()  # 归还到连接池
 
     def batch_get_user_memories(self, user_ids: list) -> Dict[str, Dict]:
         """批量获取多个用户的记忆（减少连接获取次数）"""

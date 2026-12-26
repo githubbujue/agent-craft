@@ -5,6 +5,8 @@ import com.demo.aiknowledge.entity.Message;
 import com.demo.aiknowledge.mapper.ConversationContextMapper;
 import com.demo.aiknowledge.service.ConversationContextService;
 import com.demo.aiknowledge.service.SummaryGenerator;
+import com.demo.aiknowledge.service.EmbeddingClient;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
 import com.demo.aiknowledge.support.RequiresLocalInfra;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import org.junit.jupiter.api.AfterEach;
@@ -38,8 +40,10 @@ import static org.mockito.Mockito.*;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
 class SummaryTaskIntegrationTest {
 
-    private static final long CID = 999_888_001L;
-    private static final String CACHE_KEY = "conv:summary:" + CID;
+    // Allocate a real synthetic parent row; never assume a fixed id is unused.
+    private static final long OWNER_ID = 999_888_002L;
+    private long cid;
+    private String cacheKey;
 
     @Autowired
     private ConversationContextService service;
@@ -52,36 +56,50 @@ class SummaryTaskIntegrationTest {
     /** 不真的去调 Python：LLM 路径由单测覆盖，这里只关心"拿到摘要后怎么落库" */
     @MockBean
     private SummaryGenerator summaryGenerator;
+    @MockBean
+    private EmbeddingClient embeddingClient;
 
     @BeforeEach
-    void cleanUp() {
-        // 默认 LLM 可用；降级场景在具体用例里覆盖这个 stub
+    void createFixture() {
         when(summaryGenerator.summarize(anyLong(), any(), anyList()))
                 .thenReturn(Optional.of("用户希望用 Docker 部署项目，监控方案尚未确定。"));
-        jdbcTemplate.update("DELETE FROM message WHERE conversation_id = ?", CID);
-        jdbcTemplate.update("DELETE FROM conversation_context WHERE conversation_id = ?", CID);
-        stringRedisTemplate.delete(CACHE_KEY);
-        // updateConversationContext 会写会话上下文缓存（conv:ctx:），一并清掉
-        stringRedisTemplate.delete("conv:ctx:" + CID);
+        GeneratedKeyHolder holder = new GeneratedKeyHolder();
+        jdbcTemplate.update(connection -> {
+            var ps = connection.prepareStatement(
+                    "INSERT INTO conversation (user_id, title, create_time) VALUES (?, ?, NOW())",
+                    java.sql.Statement.RETURN_GENERATED_KEYS);
+            ps.setLong(1, OWNER_ID);
+            ps.setString(2, "synthetic-summary-lifecycle-test");
+            return ps;
+        }, holder);
+        cid = java.util.Objects.requireNonNull(holder.getKey()).longValue();
+        cacheKey = "conv:summary:" + cid;
     }
 
     @AfterEach
     void tearDown() {
-        cleanUp();
+        if (cid > 0) {
+            jdbcTemplate.update("DELETE FROM message WHERE conversation_id = ?", cid);
+            jdbcTemplate.update("DELETE FROM conversation_context WHERE conversation_id = ?", cid);
+            jdbcTemplate.update("DELETE FROM conversation WHERE id = ? AND user_id = ? AND title = ?",
+                    cid, OWNER_ID, "synthetic-summary-lifecycle-test");
+            stringRedisTemplate.delete(cacheKey);
+            stringRedisTemplate.delete("conv:ctx:" + cid);
+        }
     }
 
     private void insertMessages(int count, String contentPrefix) {
         for (int i = 0; i < count; i++) {
             jdbcTemplate.update(
                     "INSERT INTO message (conversation_id, role, content, create_time) VALUES (?, ?, ?, NOW())",
-                    CID, i % 2 == 0 ? "user" : "assistant",
+                    cid, i % 2 == 0 ? "user" : "assistant",
                     contentPrefix + " 第" + i + "条 项目 部署 方案 测试");
         }
     }
 
     private long lastMessageId() {
         Long id = jdbcTemplate.queryForObject(
-                "SELECT MAX(id) FROM message WHERE conversation_id = ?", Long.class, CID);
+                "SELECT MAX(id) FROM message WHERE conversation_id = ?", Long.class, cid);
         return id == null ? 0L : id;
     }
 
@@ -90,7 +108,7 @@ class SummaryTaskIntegrationTest {
         ConversationContext ctx = null;
         while (System.currentTimeMillis() < deadline) {
             ctx = contextMapper.selectOne(new LambdaQueryWrapper<ConversationContext>()
-                    .eq(ConversationContext::getConversationId, CID));
+                    .eq(ConversationContext::getConversationId, cid));
             if (ctx != null && "ready".equals(ctx.getSummaryStatus())
                     && ctx.getSummaryVersion() != null && ctx.getSummaryVersion() == expectedVersion) {
                 return ctx;
@@ -109,7 +127,7 @@ class SummaryTaskIntegrationTest {
         ConversationContext ctx = null;
         while (System.currentTimeMillis() < deadline) {
             ctx = contextMapper.selectOne(new LambdaQueryWrapper<ConversationContext>()
-                    .eq(ConversationContext::getConversationId, CID));
+                    .eq(ConversationContext::getConversationId, cid));
             if (ctx != null && ctx.getSummaryVersion() != null && ctx.getSummaryVersion() == expectedVersion) {
                 return ctx;
             }
@@ -124,7 +142,7 @@ class SummaryTaskIntegrationTest {
         insertMessages(6, "第一批");
         long expectedCursor = lastMessageId();
 
-        service.triggerSummaryIfNeeded(CID);
+        service.triggerSummaryIfNeeded(cid);
         ConversationContext ctx = awaitReady(1);
 
         assertNotNull(ctx, "异步任务应在 10s 内完成");
@@ -133,7 +151,7 @@ class SummaryTaskIntegrationTest {
         assertEquals(expectedCursor, ctx.getSummaryMsgId(), "游标应指向已覆盖的最后一条消息");
         assertNotNull(ctx.getSummary());
         assertTrue(ctx.getSummary().contains("Docker"), "应写入 LLM 返回的摘要，实际: " + ctx.getSummary());
-        assertFalse(Boolean.TRUE.equals(stringRedisTemplate.hasKey(CACHE_KEY)),
+        assertFalse(Boolean.TRUE.equals(stringRedisTemplate.hasKey(cacheKey)),
                 "生成后应失效摘要缓存，避免读到旧内容");
     }
 
@@ -141,7 +159,7 @@ class SummaryTaskIntegrationTest {
     @DisplayName("增量触发：第二次只处理新消息，并把上一版摘要传给生成器")
     void secondRunMergesPreviousSummary() throws InterruptedException {
         insertMessages(6, "第一批");
-        service.triggerSummaryIfNeeded(CID);
+        service.triggerSummaryIfNeeded(cid);
         ConversationContext first = awaitReady(1);
         assertNotNull(first);
         String firstSummary = first.getSummary();
@@ -149,7 +167,7 @@ class SummaryTaskIntegrationTest {
         insertMessages(5, "第二批");
         long expectedCursor = lastMessageId();
 
-        service.triggerSummaryIfNeeded(CID);
+        service.triggerSummaryIfNeeded(cid);
         ConversationContext second = awaitReady(2);
 
         assertNotNull(second);
@@ -158,7 +176,7 @@ class SummaryTaskIntegrationTest {
 
         // 合并发生在 LLM 侧：这里验证"上一版摘要确实被传进去了"，否则增量会丢历史
         ArgumentCaptor<String> oldSummary = ArgumentCaptor.forClass(String.class);
-        verify(summaryGenerator, times(2)).summarize(eq(CID), oldSummary.capture(), anyList());
+        verify(summaryGenerator, times(2)).summarize(eq(cid), oldSummary.capture(), anyList());
         assertEquals(firstSummary, oldSummary.getAllValues().get(1),
                 "第二次生成必须带上上一版摘要");
     }
@@ -169,7 +187,7 @@ class SummaryTaskIntegrationTest {
         when(summaryGenerator.summarize(anyLong(), any(), anyList())).thenReturn(Optional.empty());
         insertMessages(6, "降级");
 
-        service.triggerSummaryIfNeeded(CID);
+        service.triggerSummaryIfNeeded(cid);
         ConversationContext ctx = awaitVersion(1);
 
         assertNotNull(ctx, "降级也必须完成，不能卡在 generating");
@@ -188,13 +206,13 @@ class SummaryTaskIntegrationTest {
 
         Message msg = new Message();
         msg.setId(lastId);
-        msg.setConversationId(CID);
+        msg.setConversationId(cid);
         msg.setRole("assistant");
         msg.setContent("最后一条消息");
         msg.setCreateTime(LocalDateTime.now());
 
         // 该方法带 @Transactional：若摘要触发写在事务内，异步线程会读不到刚插入的消息
-        service.updateConversationContext(CID, 1L, msg);
+        service.updateConversationContext(cid, OWNER_ID, msg);
 
         ConversationContext ctx = awaitReady(1);
         assertNotNull(ctx, "事务提交后应触发摘要");
@@ -205,18 +223,18 @@ class SummaryTaskIntegrationTest {
     @DisplayName("删掉 Redis 摘要缓存后仍能读到（回源 MySQL 并回填）")
     void readsFromDbAfterCacheRemoved() throws InterruptedException {
         insertMessages(6, "缓存路径");
-        service.triggerSummaryIfNeeded(CID);
+        service.triggerSummaryIfNeeded(cid);
         ConversationContext ctx = awaitReady(1);
         String expected = ctx.getSummary();
 
         // 第一次读取会回填缓存
-        assertEquals(expected, service.getConversationSummaryIfPresent(CID));
-        assertTrue(Boolean.TRUE.equals(stringRedisTemplate.hasKey(CACHE_KEY)), "首次读取应回填缓存");
+        assertEquals(expected, service.getConversationSummaryIfPresent(cid));
+        assertTrue(Boolean.TRUE.equals(stringRedisTemplate.hasKey(cacheKey)), "首次读取应回填缓存");
 
         // 模拟缓存丢失：Redis 只是缓存，删掉必须仍然正确
-        stringRedisTemplate.delete(CACHE_KEY);
-        assertEquals(expected, service.getConversationSummaryIfPresent(CID));
-        assertTrue(Boolean.TRUE.equals(stringRedisTemplate.hasKey(CACHE_KEY)), "回源后应重新回填");
+        stringRedisTemplate.delete(cacheKey);
+        assertEquals(expected, service.getConversationSummaryIfPresent(cid));
+        assertTrue(Boolean.TRUE.equals(stringRedisTemplate.hasKey(cacheKey)), "回源后应重新回填");
     }
 
     @Test
@@ -224,11 +242,11 @@ class SummaryTaskIntegrationTest {
     void doesNotTriggerBelowThreshold() throws InterruptedException {
         insertMessages(3, "少量");
 
-        service.triggerSummaryIfNeeded(CID);
+        service.triggerSummaryIfNeeded(cid);
         Thread.sleep(500);
 
         List<Map<String, Object>> rows = jdbcTemplate.queryForList(
-                "SELECT summary FROM conversation_context WHERE conversation_id = ?", CID);
+                "SELECT summary FROM conversation_context WHERE conversation_id = ?", cid);
         assertTrue(rows.isEmpty() || rows.get(0).get("summary") == null,
                 "未达阈值不应写入摘要");
     }

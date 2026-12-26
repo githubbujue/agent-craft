@@ -2,6 +2,7 @@ from typing import Dict, Any
 from tools.base import Tool, ToolSchema, SchemaProperty, ToolMetadata
 from core.config import config
 from core.redis_client import redis_client
+from core.conversation_lifecycle import canonical_id, locked_conversation
 
 # 超过该轮数只返回最近几轮原文；更早的内容由 Java 侧的对话摘要承接
 TRIM_THRESHOLD = 10
@@ -19,6 +20,7 @@ class ConversationMemoryReadTool(Tool):
                     description="对话ID",
                     required=True
                 ),
+                "user_id": SchemaProperty(type="string", description="会话所属用户ID", required=True),
                 "limit": SchemaProperty(
                     type="number",
                     description="返回消息数量限制",
@@ -75,9 +77,17 @@ class ConversationMemoryReadTool(Tool):
 
     def execute(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
         """执行对话记忆读取（含上下文压缩）"""
-        conversation_id = parameters.get("conversation_id")
+        conversation_id = canonical_id(parameters.get("conversation_id"))
+        user_id = canonical_id(parameters.get("user_id"))
         limit = int(parameters.get("limit", 10))
 
+        with locked_conversation(conversation_id, user_id) as connection:
+            if connection is None:
+                return {"messages": [], "conversation_id": conversation_id, "total_count": 0,
+                        "compressed": False, "skipped": "conversation_inactive_or_unavailable"}
+            return self._read_active(conversation_id, limit)
+
+    def _read_active(self, conversation_id: str, limit: int) -> Dict[str, Any]:
         config.logger.info(f"Reading conversation memory for ID: {conversation_id}")
 
         # 获取消息总数

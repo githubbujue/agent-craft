@@ -2,6 +2,7 @@ from typing import Dict, Any
 from tools.base import Tool, ToolSchema, SchemaProperty, ToolMetadata
 from core.config import config
 from core.redis_client import redis_client
+from core.conversation_lifecycle import canonical_id, locked_conversation
 import uuid
 
 
@@ -16,6 +17,7 @@ class ConversationMemoryWriteTool(Tool):
                     description="对话ID",
                     required=True
                 ),
+                "user_id": SchemaProperty(type="string", description="会话所属用户ID", required=True),
                 "role": SchemaProperty(
                     type="string",
                     description="角色 (user 或 assistant)",
@@ -53,7 +55,7 @@ class ConversationMemoryWriteTool(Tool):
 
         metadata = ToolMetadata(
             timeout_ms=5000,
-            max_retries=1,
+            max_retries=0,
             permission="user",
             description="写入对话记忆"
         )
@@ -68,7 +70,8 @@ class ConversationMemoryWriteTool(Tool):
 
     def execute(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
         """执行对话记忆写入（真实存储到Redis）"""
-        conversation_id = parameters.get("conversation_id")
+        conversation_id = canonical_id(parameters.get("conversation_id"))
+        user_id = canonical_id(parameters.get("user_id"))
         role = parameters.get("role")
         content = parameters.get("content")
 
@@ -81,8 +84,14 @@ class ConversationMemoryWriteTool(Tool):
 
         config.logger.info(f"Writing message to conversation {conversation_id}: role={role}")
 
-        # 写入Redis
-        redis_client.add_message(conversation_id, role, content)
+        # Keep the active-row lock across the short Redis append: either it
+        # finishes before deletion (and cleanup removes it), or deletion wins
+        # and this late write never touches Redis.
+        with locked_conversation(conversation_id, user_id) as connection:
+            if connection is None:
+                return {"success": False, "message_id": "", "conversation_id": conversation_id,
+                        "skipped": "conversation_inactive_or_unavailable"}
+            redis_client.add_message(conversation_id, role, content)
 
         # 注：这里曾有"超过 10 轮清除旧摘要"的逻辑，已移除。
         # 摘要的事实源在 MySQL，缓存的失效由 Java 侧在摘要写入后主动删除；

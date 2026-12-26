@@ -6,6 +6,7 @@ import com.demo.aiknowledge.mapper.MessageMapper;
 import com.demo.aiknowledge.mapper.QaLogMapper;
 import com.demo.aiknowledge.service.ChatPersistenceService;
 import com.demo.aiknowledge.service.ConversationContextService;
+import com.demo.aiknowledge.service.ConversationLifecycle;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -26,10 +27,12 @@ public class ChatPersistenceServiceImpl implements ChatPersistenceService {
     private final MessageMapper messageMapper;
     private final QaLogMapper qaLogMapper;
     private final ConversationContextService conversationContextService;
+    private final ConversationLifecycle conversationLifecycle;
 
     @Override
     @Transactional
     public Message saveUserMessage(Long conversationId, Long userId, String content) {
+        conversationLifecycle.requireOwnedForUpdate(conversationId, userId);
         Message userMsg = new Message();
         userMsg.setConversationId(conversationId);
         userMsg.setRole("user");
@@ -47,6 +50,7 @@ public class ChatPersistenceServiceImpl implements ChatPersistenceService {
     @Transactional
     public Message saveAssistantMessage(Long conversationId, Long userId, String question,
                                         String answer, String sourcesJson, String taskType) {
+        conversationLifecycle.requireOwnedForUpdate(conversationId, userId);
         Message aiMsg = new Message();
         aiMsg.setConversationId(conversationId);
         aiMsg.setRole("assistant");

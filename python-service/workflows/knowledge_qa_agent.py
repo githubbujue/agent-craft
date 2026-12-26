@@ -93,12 +93,12 @@ class KnowledgeQAAgent:
             logger.info(f"[KnowledgeQAAgent] Complexity: {complexity}")
 
             if complexity == "medium":
-                result = self._ask_l2(question, conversation_id, full_context)
+                result = self._ask_l2(question, conversation_id, full_context, user_id)
             else:
-                result = self._ask_l1(question, conversation_id, full_context)
+                result = self._ask_l1(question, conversation_id, full_context, user_id)
 
             # 2.5 从用户问题中抽取长期偏好（仅显式/强规则，失败静默，不影响回答）
-            self._maybe_remember(user_id, question)
+            self._maybe_remember(user_id, question, conversation_id)
             return result
 
         except Exception as e:
@@ -217,7 +217,7 @@ class KnowledgeQAAgent:
         return ""
 
     def _ask_l1(self, question: str, conversation_id: Optional[str],
-                full_context: str) -> Dict[str, Any]:
+                full_context: str, user_id: Optional[str] = None) -> Dict[str, Any]:
         """L1 简化链路：直接检索+生成"""
         docs, sufficiency, used_web, enable_search = self._prepare_retrieval(
             question, full_context, chain="L1",
@@ -234,7 +234,7 @@ class KnowledgeQAAgent:
             gen_ms = (time.time() - _g0) * 1000
             if deepseek_search_mode() and explicit_web_search(question):
                 answer = self._answer_notice(question, docs, sufficiency, used_web) + answer
-            self._save_to_memory(conversation_id, question, answer)
+            self._save_to_memory(conversation_id, question, answer, user_id)
             return {"answer": answer, "sources": [], "has_sources": False,
                     "task_type": "knowledge_qa",
                     "evaluation": self._evaluation_meta(
@@ -256,7 +256,7 @@ class KnowledgeQAAgent:
                                          chain="L1", gen_ms=gen_ms)
         # 后台忠实度评判(非阻塞): 只派发 daemon 线程, 不影响响应耗时与轨迹时序
         trigger_faithfulness_judge(question, answer, docs, chain="L1")
-        self._save_to_memory(conversation_id, question, answer)
+        self._save_to_memory(conversation_id, question, answer, user_id)
 
         return {
             "answer": answer, "sources": sources,
@@ -265,7 +265,7 @@ class KnowledgeQAAgent:
         }
 
     def _ask_l2(self, question: str, conversation_id: Optional[str],
-                full_context: str) -> Dict[str, Any]:
+                full_context: str, user_id: Optional[str] = None) -> Dict[str, Any]:
         """L2 标准链路：问题改写+检索+重排序+生成"""
         docs, sufficiency, used_web, enable_search = self._prepare_retrieval(
             question, full_context, chain="L2",
@@ -280,7 +280,7 @@ class KnowledgeQAAgent:
             gen_ms = (time.time() - _g0) * 1000
             if deepseek_search_mode() and explicit_web_search(question):
                 answer = self._answer_notice(question, docs, sufficiency, used_web) + answer
-            self._save_to_memory(conversation_id, question, answer)
+            self._save_to_memory(conversation_id, question, answer, user_id)
             return {"answer": answer, "sources": [], "has_sources": False,
                     "task_type": "knowledge_qa",
                     "evaluation": self._evaluation_meta(
@@ -304,7 +304,7 @@ class KnowledgeQAAgent:
                                          chain="L2", gen_ms=gen_ms)
         # 后台忠实度评判(非阻塞): 只派发 daemon 线程, 不影响响应耗时与轨迹时序
         trigger_faithfulness_judge(question, answer, docs, chain="L2")
-        self._save_to_memory(conversation_id, question, answer)
+        self._save_to_memory(conversation_id, question, answer, user_id)
 
         return {
             "answer": answer, "sources": sources,
@@ -470,20 +470,26 @@ class KnowledgeQAAgent:
         content = event.get("content")
         return content if isinstance(content, str) else ""
 
-    def _save_to_memory(self, conversation_id: str, question: str, answer: str):
+    def _save_to_memory(self, conversation_id: str, question: str, answer: str,
+                        user_id: Optional[str] = None):
         """保存对话到会话记忆"""
-        if not conversation_id or not tool_registry.has_tool("conversation_memory_write"):
+        if not conversation_id or not user_id or not tool_registry.has_tool("conversation_memory_write"):
             return
         _wt0 = time.time()
         try:
-            tool_registry.invoke_tool(
-                "conversation_memory_write",
-                {"conversation_id": conversation_id, "role": "user", "content": question}
-            )
-            tool_registry.invoke_tool(
-                "conversation_memory_write",
-                {"conversation_id": conversation_id, "role": "assistant", "content": answer}
-            )
+            # Both writes revalidate owner and lifecycle. An inactive first write
+            # must not be followed by an assistant write or be logged as success.
+            for role, text in (("user", question), ("assistant", answer)):
+                result = tool_registry.invoke_tool(
+                    "conversation_memory_write",
+                    {"conversation_id": str(conversation_id), "user_id": str(user_id),
+                     "role": role, "content": text}
+                )
+                if isinstance(result, dict) and result.get("success") is False:
+                    publish_step("memory_write", {"written": "skipped",
+                                 "reason": "conversation_inactive_or_unavailable"},
+                                 duration_ms=(time.time() - _wt0) * 1000, status="SKIPPED")
+                    return
             publish_step("memory_write", {
                 "written": "user + assistant",
             }, duration_ms=(time.time() - _wt0) * 1000)
@@ -491,7 +497,7 @@ class KnowledgeQAAgent:
         except Exception as e:
             logger.warning(f"[KnowledgeQAAgent] Failed to write conversation memory: {e}")
 
-    def _maybe_remember(self, user_id: Optional[str], question: str):
+    def _maybe_remember(self, user_id: Optional[str], question: str, conversation_id=None):
         """异步抽取用户长期偏好并写入 user_memory（MySQL）。
 
         交给后台线程：抽取可能要走一次 LLM，绝不能拖慢答案返回。
@@ -500,16 +506,24 @@ class KnowledgeQAAgent:
         if not user_id or not question or not question.strip():
             return
         try:
-            _pref_executor.submit(self._remember_task, str(user_id), question.strip())
+            # Preserve the independent preference path when there is no chat ID;
+            # chat-derived preferences must still belong to an active conversation.
+            _pref_executor.submit(self._remember_task, str(user_id), question.strip(), conversation_id)
         except Exception as e:
             # 长期记忆只是锦上添花，连提交失败都不能影响本次回答
             logger.debug(f"[KnowledgeQAAgent] Skip preference extraction: {e}")
 
-    def _remember_task(self, user_id: str, question: str):
+    def _remember_task(self, user_id: str, question: str, conversation_id=None):
         """先走 LLM 抽取，没结果再用正则兜底；任何异常只记日志。"""
         try:
             from core.preference_extractor import extract_preferences
+            from core.conversation_lifecycle import locked_conversation
 
+            if conversation_id is not None:
+                with locked_conversation(conversation_id, user_id) as connection:
+                    if connection is None:
+                        return
+            # Do not keep a database lock while extracting preferences via LLM.
             items = extract_preferences(question)
             via = "llm"
             if not items:
@@ -519,14 +533,25 @@ class KnowledgeQAAgent:
                 return
 
             from core.mysql_client import user_memory_client
-            for item in items:
-                user_memory_client.update_user_memory(
-                    user_id,
-                    item["key"],
-                    {"value": item["value"], "quote": question[:120]},
-                    source=item["source"],
-                    confidence=item["confidence"],
-                )
+
+            def persist(connection=None):
+                for item in items:
+                    options = {"source": item["source"], "confidence": item["confidence"]}
+                    if connection is not None:
+                        options["connection"] = connection
+                    user_memory_client.update_user_memory(
+                        user_id, item["key"], {"value": item["value"], "quote": question[:120]}, **options
+                    )
+
+            if conversation_id is not None:
+                # Recheck after remote extraction; DB writes share the row lock
+                # and commit before deletion, or are skipped when already deleted.
+                with locked_conversation(conversation_id, user_id) as connection:
+                    if connection is None:
+                        return
+                    persist(connection)
+            else:
+                persist()
             logger.info(
                 "[KnowledgeQAAgent] Remembered user preference keys: %s (via %s)",
                 [i["key"] for i in items], via,
@@ -556,26 +581,28 @@ class KnowledgeQAAgent:
             })
         return hits
 
-    def _read_conversation_history(self, conversation_id: Optional[str]) -> str:
+    def _read_conversation_history(self, conversation_id: Optional[str],
+                                   user_id: Optional[str] = None) -> str:
         """读最近 5 条原文。
 
         只取最近 5 条：更早的历史由 Java 侧以摘要形式放进 context，
         两边都传原文会让同一批对话在 Prompt 里重复（见 docs/记忆改造计划.md 阶段 1）。
         """
-        if not conversation_id or not tool_registry.has_tool("conversation_memory_read"):
+        if not conversation_id or not user_id or not tool_registry.has_tool("conversation_memory_read"):
             return ""
 
         _mt0 = time.time()
         try:
             history = tool_registry.invoke_tool(
                 "conversation_memory_read",
-                {"conversation_id": conversation_id, "limit": 5}
+                {"conversation_id": str(conversation_id), "user_id": str(user_id), "limit": 5}
             )
             messages = history.get("messages", [])
             publish_step("memory_read", {
                 "message_count": len(messages) if messages else 0,
                 "compressed": history.get("compressed", False),
-            }, duration_ms=(time.time() - _mt0) * 1000)
+            }, duration_ms=(time.time() - _mt0) * 1000,
+                         status="SKIPPED" if history.get("skipped") else None)
             if messages:
                 logger.info(f"[KnowledgeQAAgent] Loaded {len(messages)} messages from memory"
                             f" (compressed: {history.get('compressed', False)})")
@@ -596,7 +623,7 @@ class KnowledgeQAAgent:
         用户实际用的聊天页因此既读不到最近 5 条原文、也拿不到长期偏好，
         而这一切是静默的 —— 只在回答质量上表现为"像失忆"。
         """
-        conversation_history = self._read_conversation_history(conversation_id)
+        conversation_history = self._read_conversation_history(conversation_id, user_id)
         user_memory_text = self._read_user_memory(user_id)
 
         full_context = context
@@ -699,8 +726,8 @@ class KnowledgeQAAgent:
             # 成功收尾仅一次；在发出 end 前完成评估和记忆写入，避免断开后重复或遗漏。
             evaluate_answer(question, answer, sources, chain=chain, gen_ms=gen_ms)
             trigger_faithfulness_judge(question, answer, docs, chain=chain)
-            self._save_to_memory(conversation_id, question, answer)
-            self._maybe_remember(user_id, question)
+            self._save_to_memory(conversation_id, question, answer, user_id)
+            self._maybe_remember(user_id, question, conversation_id)
 
             final_event["content"] = answer
             yield json.dumps(final_event, ensure_ascii=False)

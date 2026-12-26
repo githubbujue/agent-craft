@@ -17,7 +17,9 @@ class RedisClient:
             password=config.REDIS_PASSWORD if config.REDIS_PASSWORD else None,
             db=config.REDIS_DB,
             decode_responses=True,
-            max_connections=20
+            max_connections=20,
+            socket_connect_timeout=2,
+            socket_timeout=2
         )
         self.client = redis.Redis(connection_pool=self.pool)
         logger.info(f"Redis client initialized: {config.REDIS_HOST}:{config.REDIS_PORT}")
@@ -30,8 +32,11 @@ class RedisClient:
             "content": content,
             "timestamp": time.time()
         }, ensure_ascii=False)
-        self.client.rpush(key, message)
-        self.client.expire(key, 86400)  # 24小时过期
+        # Atomic append + expiry; callers hold the DB conversation row lock.
+        with self.client.pipeline(transaction=True) as pipe:
+            pipe.rpush(key, message)
+            pipe.expire(key, 86400)
+            pipe.execute()
         logger.debug(f"Added message to conversation {conversation_id}: {role}")
 
     def get_messages(self, conversation_id: str, limit: int = 10) -> list:

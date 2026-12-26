@@ -6,10 +6,12 @@ import com.demo.aiknowledge.common.SecurityUtils;
 import com.demo.aiknowledge.config.CacheConfig;
 import com.demo.aiknowledge.dto.AiResponse;
 import com.demo.aiknowledge.entity.Conversation;
+import com.demo.aiknowledge.entity.ConversationContext;
 import com.demo.aiknowledge.entity.Message;
 import com.demo.aiknowledge.entity.QaLog;
 import com.demo.aiknowledge.exception.BusinessException;
 import com.demo.aiknowledge.mapper.ConversationMapper;
+import com.demo.aiknowledge.mapper.ConversationContextMapper;
 import com.demo.aiknowledge.mapper.MessageMapper;
 import com.demo.aiknowledge.mapper.QaLogMapper;
 import com.demo.aiknowledge.service.AiService;
@@ -17,6 +19,7 @@ import com.demo.aiknowledge.service.CacheService;
 import com.demo.aiknowledge.service.ChatPersistenceService;
 import com.demo.aiknowledge.service.ChatService;
 import com.demo.aiknowledge.service.ConversationContextService;
+import com.demo.aiknowledge.service.ConversationLifecycle;
 import com.demo.aiknowledge.service.QaUnansweredService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -42,6 +45,8 @@ public class ChatServiceImpl implements ChatService {
     private final CacheService cacheService;
     /** 短事务持久化服务（拆分事务边界, 详见其接口文档） */
     private final ChatPersistenceService chatPersistenceService;
+    private final ConversationContextMapper conversationContextMapper;
+    private final ConversationLifecycle conversationLifecycle;
 
     @Override
     public Conversation createConversation(Long userId, String title) {
@@ -110,6 +115,9 @@ public class ChatServiceImpl implements ChatService {
         String conversationContext = conversationContextService.buildPromptContext(
                 conversationId, userId, content);
         log.debug("对话上下文构建完成，长度: {}", conversationContext.length());
+        if (!conversationLifecycle.isActive(conversationId, userId)) {
+            throw new BusinessException(ErrorCode.INVALID_PARAMS, "会话已删除");
+        }
 
         // 4. 调用 AI 服务获取回答 —— 在事务之外执行
         //    此处是 HTTP + LLM 调用(5-15秒), 不再占用数据库连接与行锁;
@@ -132,16 +140,16 @@ public class ChatServiceImpl implements ChatService {
             } catch (Exception e) {
                 log.error("Failed to serialize sources", e);
             }
-        } else {
-            // 如果没有 sources 或者 answer 看起来像不知道，记录到 unanswered
-            if (answer.contains("抱歉") || answer.contains("无法回答")) {
-                 qaUnansweredService.recordUnansweredQuestion(content);
-            }
         }
 
-        // 5. 短事务②: 保存 AI 回答 + 更新上下文 + QA 日志
-        return chatPersistenceService.saveAssistantMessage(
+        // 5. 短事务②: 再锁会话并确认仍存在，禁止晚到回答重建已删除会话。
+        Message saved = chatPersistenceService.saveAssistantMessage(
                 conversationId, userId, content, answer, sourcesJson, taskType);
+        if ((aiResponse.getSources() == null || aiResponse.getSources().isEmpty())
+                && answer != null && (answer.contains("抱歉") || answer.contains("无法回答"))) {
+            qaUnansweredService.recordUnansweredQuestion(content);
+        }
+        return saved;
     }
 
     @Override
@@ -160,17 +168,19 @@ public class ChatServiceImpl implements ChatService {
     @Override
     @Transactional
     public void deleteConversation(Long conversationId) {
-        // 归属校验: 只能删除自己的会话
-        Conversation conversation = conversationMapper.selectById(conversationId);
-        if (conversation == null) {
+        Long owner = SecurityUtils.getCurrentUserId();
+        // Row lock serializes deletion with all message, summary and cache writes.
+        conversationLifecycle.requireOwnedForUpdate(conversationId, owner);
+        messageMapper.delete(new LambdaQueryWrapper<Message>().eq(Message::getConversationId, conversationId));
+        // Summary and its recall vector are in the same context row.
+        conversationContextMapper.delete(new LambdaQueryWrapper<ConversationContext>()
+                .eq(ConversationContext::getConversationId, conversationId));
+        int deleted = conversationMapper.delete(new LambdaQueryWrapper<Conversation>()
+                .eq(Conversation::getId, conversationId).eq(Conversation::getUserId, owner));
+        if (deleted != 1) {
             throw new BusinessException(ErrorCode.INVALID_PARAMS, "会话不存在");
         }
-        SecurityUtils.checkOwnership(conversation.getUserId());
-
-        // 删除会话相关的消息
-        messageMapper.delete(new LambdaQueryWrapper<Message>().eq(Message::getConversationId, conversationId));
-        // 删除会话本身
-        conversationMapper.deleteById(conversationId);
+        conversationLifecycle.clearAfterCommit(conversationId);
     }
 
     @Override
