@@ -4,6 +4,7 @@ from fastapi.responses import StreamingResponse
 from starlette.concurrency import iterate_in_threadpool
 from pydantic import BaseModel
 from core.parser import DocumentParser
+from core.upload_contract import document_extension, usable_documents, UnsupportedDocument, EmptyDocument
 from core.vector_store import vector_store
 from core.llm import LLMService
 from core.mysql_client import mysql_client
@@ -189,6 +190,7 @@ async def parse_document(request: ParseRequest):
     """
     start_time = time.time()
     try:
+        document_extension(request.file_path)
         # 判断 file_path 是 URL 还是本地路径
         is_url = request.file_path.startswith('http://') or request.file_path.startswith('https://')
         
@@ -198,7 +200,7 @@ async def parse_document(request: ParseRequest):
 
         logger.info(f"Parsing document: {request.file_path}")
         # Parse the document
-        chunks = parser.parse(request.file_path)
+        chunks = usable_documents(parser.parse(request.file_path))
         
         # Add metadata
         for chunk in chunks:
@@ -228,6 +230,10 @@ async def parse_document(request: ParseRequest):
             })
         )
         return {"status": "success", "chunks_count": len(chunks)}
+    except UnsupportedDocument:
+        raise HTTPException(status_code=415, detail="不支持的文档格式") from None
+    except EmptyDocument:
+        raise HTTPException(status_code=422, detail="文件无可索引文本或 OCR 失败") from None
     except HTTPException as e:
         process_time = time.time() - start_time
         logger.info(

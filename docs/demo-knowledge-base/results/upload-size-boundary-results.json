@@ -1,0 +1,9 @@
+{
+  "http": 413,
+  "response_body_complete": false,
+  "safe_json_message": false,
+  "no_doc_or_chunk_created": true,
+  "max_file_size": "50MB",
+  "max_swallow_size": "64MB",
+  "payload": "51MiB"
+}

@@ -22,7 +22,6 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * 聊天流式回答服务实现
@@ -81,14 +80,8 @@ public class ChatStreamServiceImpl implements ChatStreamService {
      * 转发 Python 事件流并在结束后落库。
      */
     private void doStream(SseEmitter emitter, Long userId, Long conversationId, String content) {
-        // 累积区: token 拼接 / 完整回答(end 事件, 更可靠) / 引用 / 任务类型
-        StringBuilder answerBuffer = new StringBuilder();
-        AtomicReference<String> sourcesJsonRef = new AtomicReference<>(null);
-        AtomicReference<String> taskTypeRef = new AtomicReference<>("unknown");
-        // 客户端是否已断开（用户点"停止"或关页面）: 断开后停止转发, 但保留已生成内容用于落库
+        SseAnswerCompletion completion = new SseAnswerCompletion(objectMapper, "unknown");
         AtomicBoolean clientGone = new AtomicBoolean(false);
-        AtomicBoolean persisted = new AtomicBoolean(false);
-
         try {
             if (!conversationLifecycle.isActive(conversationId, userId)) {
                 throw new BusinessException(ErrorCode.INVALID_PARAMS, "会话已删除");
@@ -99,107 +92,58 @@ public class ChatStreamServiceImpl implements ChatStreamService {
                 throw new BusinessException(ErrorCode.INVALID_PARAMS, "会话已删除");
             }
             aiService.askStream(content, conversationContext, userId, conversationId, event -> {
-                if (clientGone.get()) {
-                    return; // 客户端已断开, 无需再转发（但仍继续累积, 供断线保存）
-                }
-                String type = String.valueOf(event.get("type"));
-
-                // ---- 1) 累积: 供流结束后落库 / 断线保存 ----
-                switch (type) {
-                    case "routed":
-                        // 记录路由结果: 部分链路(如闲聊)不发 sources 事件,
-                        // 若只靠 sources 取 task_type, 落库会一直是默认值"unknown"
-                        if (event.get("task_type") != null) {
-                            taskTypeRef.set(String.valueOf(event.get("task_type")));
-                        }
-                        break;
-                    case "token":
-                        answerBuffer.append(event.getOrDefault("content", ""));
-                        break;
-                    case "end":
-                        // end 事件携带完整回答, 以其为准（比逐 token 拼接更可靠）。
-                        // 注意 content 有两种形态: 字符串(多数链路) 或 对象
-                        // {answer, sources, task_type}(闲聊等链路)—— 直接当字符串拼接会把
-                        // Map.toString() 落库（历史 bug: 库里存成 "{answer=..., sources=[]}"）
-                        answerBuffer.setLength(0);
-                        Object endContent = event.get("content");
-                        if (endContent instanceof java.util.Map<?, ?> endMap) {
-                            Object endAnswer = endMap.get("answer");
-                            answerBuffer.append(endAnswer == null ? "" : String.valueOf(endAnswer));
-                            if (endMap.get("sources") != null) {
-                                try {
-                                    sourcesJsonRef.set(objectMapper.writeValueAsString(endMap.get("sources")));
-                                } catch (Exception e) {
-                                    log.warn("序列化 end.sources 失败: {}", e.getMessage());
-                                }
-                            }
-                            if (endMap.get("task_type") != null) {
-                                taskTypeRef.set(String.valueOf(endMap.get("task_type")));
-                            }
-                        } else if (endContent != null) {
-                            answerBuffer.append(endContent);
-                        }
-                        break;
-                    case "sources":
-                        try {
-                            if (event.get("sources") != null) {
-                                sourcesJsonRef.set(objectMapper.writeValueAsString(event.get("sources")));
-                            }
-                        } catch (Exception e) {
-                            log.warn("序列化 sources 失败: {}", e.getMessage());
-                        }
-                        if (event.get("task_type") != null) {
-                            taskTypeRef.set(String.valueOf(event.get("task_type")));
-                        }
-                        break;
-                    default:
-                        break; // routed / start 等仅转发
-                }
-
-                // ---- 2) 实时转发给浏览器 ----
-                try {
-                    emitter.send(SseEmitter.event()
-                            .data(objectMapper.writeValueAsString(event)));
-                } catch (Exception sendEx) {
-                    // 发送失败通常意味着客户端断开（IO 异常）: 标记后停止转发
-                    log.info("SSE 客户端已断开, 停止转发 - conversationId: {}", conversationId);
-                    clientGone.set(true);
+                // Continue validating upstream even after the client disconnects.
+                boolean forward = completion.accept(event);
+                if (forward && !clientGone.get()) {
+                    try {
+                        Map<String, Object> outward = "error".equals(event.get("type"))
+                                ? Map.of("type", "error", "content", "流式回答未完整结束") : event;
+                        emitter.send(SseEmitter.event().data(objectMapper.writeValueAsString(outward)));
+                    } catch (Exception sendEx) {
+                        clientGone.set(true);
+                        log.info("SSE 客户端已断开 - conversationId: {}", conversationId);
+                    }
                 }
             });
 
-            // ---- 3) 流结束: 落库（完整回答或已生成的部分内容）----
-            Message saved = persistAnswer(userId, conversationId, content,
-                    answerBuffer.toString(), sourcesJsonRef.get(), taskTypeRef.get());
-            persisted.set(true);
-
-            // ---- 4) 通知前端"已保存"（携带真实 messageId, 供前端替换临时 id）并关闭 ----
-            if (!clientGone.get()) {
-                try {
-                    if (saved.getId() != null && saved.getId() > 0) {
+            if (!completion.isComplete()) {
+                if (!clientGone.get()) {
+                    if (!completion.hasUpstreamError()) {
                         emitter.send(SseEmitter.event().data(objectMapper.writeValueAsString(
-                                Map.of("type", "saved",
-                                       "messageId", saved.getId(),
-                                       "persistedMessageId", saved.getPersistedMessageId()))));
+                                Map.of("type", "error", "content", "流式回答未完整结束"))));
                     }
                     emitter.complete();
-                } catch (Exception e) {
-                    log.info("SSE 收尾发送失败（客户端可能已断开）: {}", e.getMessage());
                 }
+                return;
+            }
+
+            Message saved = persistAnswer(userId, conversationId, content,
+                    completion.answer(), completion.sourcesJson(), completion.taskType());
+            if (!clientGone.get()) {
+                if (saved.getId() != null && saved.getId() > 0) {
+                    emitter.send(SseEmitter.event().data(objectMapper.writeValueAsString(
+                            Map.of("type", "saved", "messageId", saved.getId(),
+                                    "persistedMessageId", saved.getPersistedMessageId()))));
+                }
+                emitter.complete();
             }
         } catch (Exception e) {
-            log.error("流式回答失败 - conversationId: {}, error: {}", conversationId, e.getMessage(), e);
-            // 异常时仍保存已生成内容: 用户已经在屏幕上看到的内容, 不应因异常在刷新后消失
-            if (!persisted.get()) {
+            // Never persist a partial answer or retry an uncertain transaction.
+            log.error("流式回答失败 - conversationId: {}, error: {}", conversationId, e.getClass().getSimpleName());
+            if (!clientGone.get()) {
                 try {
-                    persistAnswer(userId, conversationId, content,
-                            answerBuffer.toString(), sourcesJsonRef.get(), taskTypeRef.get());
-                } catch (Exception saveEx) {
-                    log.error("异常路径保存部分回答失败: {}", saveEx.getMessage());
+                    if (!completion.hasUpstreamError()) {
+                        emitter.send(SseEmitter.event().data(objectMapper.writeValueAsString(
+                                Map.of("type", "error", "content", "流式回答未完整结束"))));
+                    }
+                    emitter.complete();
+                } catch (Exception ignored) {
+                    // Client may have disconnected during terminal error delivery.
                 }
             }
-            emitter.completeWithError(e);
         }
     }
+
 
     /**
      * 落库回答（tx2）。空内容不落库（避免产生空白消息）。

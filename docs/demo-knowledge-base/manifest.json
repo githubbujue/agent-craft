@@ -1,0 +1,395 @@
+{
+  "files": {
+    "01_employee_policy.md": {
+      "title": "云岬智造 员工制度 CC-HR-2026.2",
+      "format": "Markdown",
+      "blocks": [
+        "虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。",
+        "正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。",
+        "新员工试用期 90 天；入职后 7 个自然日内完成安全培训。",
+        "标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。"
+      ],
+      "bytes": 482,
+      "sha256": "6984ee0173de4ec584cc6131da950ff5a17d49e292c51e77c672d8146fcf003d",
+      "ingestion_expectation": "supported_positive",
+      "unique_facts": [
+        "虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。",
+        "正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。",
+        "新员工试用期 90 天；入职后 7 个自然日内完成安全培训。",
+        "标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。"
+      ]
+    },
+    "02_travel_expense.docx": {
+      "title": "云岬智造 差旅报销规范 FIN-2026.3",
+      "format": "DOCX",
+      "blocks": [
+        "虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。",
+        "国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。",
+        "差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。",
+        "差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。"
+      ],
+      "bytes": 37053,
+      "sha256": "6bf612635c60faa2f0857b6e4844d403515e850d9bc143a1fd0a22e55a3a5811",
+      "ingestion_expectation": "supported_positive",
+      "unique_facts": [
+        "虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。",
+        "国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。",
+        "差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。",
+        "差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。"
+      ]
+    },
+    "03_support_sla.pdf": {
+      "title": "CloudCape Demo Customer Support SLA v3.2",
+      "format": "PDF",
+      "blocks": [
+        "FICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.",
+        "Gold support: P1 initial response 15 minutes; service restoration target 2 hours. P2 initial response 2 hours; restoration target 8 hours.",
+        "Silver support: P1 initial response 45 minutes; service restoration target 6 hours. P2 initial response 4 hours; restoration target 16 hours.",
+        "Support coverage: Gold 24x7; Silver 09:00-18:00 on business days. P1 means total production outage; P2 means major feature degradation. Follow incident runbook CC-OPS-7."
+      ],
+      "bytes": 1273,
+      "sha256": "55234a799e62ff3387d31349bc52b822a64691d8bd7609321942176dbefbe538",
+      "ingestion_expectation": "supported_positive",
+      "unique_facts": [
+        "FICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.",
+        "Gold support: P1 initial response 15 minutes; service restoration target 2 hours. P2 initial response 2 hours; restoration target 8 hours.",
+        "Silver support: P1 initial response 45 minutes; service restoration target 6 hours. P2 initial response 4 hours; restoration target 16 hours.",
+        "Support coverage: Gold 24x7; Silver 09:00-18:00 on business days. P1 means total production outage; P2 means major feature degradation. Follow incident runbook CC-OPS-7."
+      ]
+    },
+    "04_it_faq.txt": {
+      "title": "云岬智造 IT 运维 FAQ IT-2026.4",
+      "format": "TXT",
+      "blocks": [
+        "虚构企业演示数据。版本 IT-2026.4。",
+        "VPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。",
+        "错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。",
+        "备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。",
+        "密码重置请求需通过双因素身份核验。禁止在工单中附上传统密码或令牌；SLA 级别参见 03_support_sla.pdf。"
+      ],
+      "bytes": 631,
+      "sha256": "9a447043d2073f51c92c5f097cec60efea61b4b8bacc280df6a80c557505512e",
+      "ingestion_expectation": "supported_positive",
+      "unique_facts": [
+        "虚构企业演示数据。版本 IT-2026.4。",
+        "VPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。",
+        "错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。",
+        "备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。",
+        "密码重置请求需通过双因素身份核验。禁止在工单中附上传统密码或令牌；SLA 级别参见 03_support_sla.pdf。"
+      ]
+    },
+    "05_incident_runbook.pptx": {
+      "title": "云岬智造 重大故障处置 CC-OPS-7",
+      "format": "PPTX",
+      "blocks": [
+        "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+        "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+        "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+        "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。"
+      ],
+      "bytes": 31341,
+      "sha256": "10b5d563b2e425b7391ca831c8e79c10184bbb8157171f36f316357b04711eed",
+      "ingestion_expectation": "unsupported_negative",
+      "unique_facts": [
+        "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+        "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+        "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+        "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。"
+      ]
+    },
+    "06_product_specs.xlsx": {
+      "title": "云岬智造 产品规格 CAT-2026.5",
+      "format": "XLSX",
+      "headers": [
+        "型号",
+        "名称",
+        "最大节点数",
+        "标准功耗_W",
+        "工作温度_C",
+        "支持等级"
+      ],
+      "rows": [
+        [
+          "CC-GW110",
+          "云岬网关轻量版",
+          32,
+          18,
+          "0~40",
+          "Silver"
+        ],
+        [
+          "CC-GW240",
+          "云岬网关专业版",
+          128,
+          42,
+          "-10~50",
+          "Gold"
+        ],
+        [
+          "CC-GW520",
+          "云岬网关集群版",
+          512,
+          96,
+          "-20~60",
+          "Gold"
+        ]
+      ],
+      "blocks": [
+        "虚构企业演示数据。产品规格 CAT-2026.5。支持等级对应 03_support_sla.pdf。型号尺寸、质保期不在本文件中。"
+      ],
+      "bytes": 6519,
+      "sha256": "d48603f1e2830cfea377838e42174c7364029f1dcd884aaf7030cfad851a80da",
+      "ingestion_expectation": "unsupported_negative",
+      "unique_facts": [
+        "虚构企业演示数据。产品规格 CAT-2026.5。支持等级对应 03_support_sla.pdf。型号尺寸、质保期不在本文件中。",
+        [
+          "型号",
+          "名称",
+          "最大节点数",
+          "标准功耗_W",
+          "工作温度_C",
+          "支持等级"
+        ],
+        [
+          "CC-GW110",
+          "云岬网关轻量版",
+          32,
+          18,
+          "0~40",
+          "Silver"
+        ],
+        [
+          "CC-GW240",
+          "云岬网关专业版",
+          128,
+          42,
+          "-10~50",
+          "Gold"
+        ],
+        [
+          "CC-GW520",
+          "云岬网关集群版",
+          512,
+          96,
+          "-20~60",
+          "Gold"
+        ]
+      ]
+    },
+    "07_inventory.csv": {
+      "title": "云岬智造 仓储快照 INV-2026.12.20",
+      "format": "CSV",
+      "headers": [
+        "型号",
+        "仓库",
+        "现货数量",
+        "补货周期_工作日"
+      ],
+      "rows": [
+        [
+          "CC-GW110",
+          "东区演示仓",
+          37,
+          5
+        ],
+        [
+          "CC-GW240",
+          "东区演示仓",
+          12,
+          8
+        ],
+        [
+          "CC-GW520",
+          "东区演示仓",
+          3,
+          13
+        ],
+        [
+          "CC-GW110",
+          "西区演示仓",
+          20,
+          6
+        ],
+        [
+          "CC-GW240",
+          "西区演示仓",
+          8,
+          9
+        ],
+        [
+          "CC-GW520",
+          "西区演示仓",
+          1,
+          15
+        ]
+      ],
+      "blocks": [
+        "虚构企业演示库存快照，2026-12-20。数量为台，周期为工作日。"
+      ],
+      "bytes": 239,
+      "sha256": "25f695fc796bb35128ca6ab5b6ad3e21a3a39ec549f111708d345069afb25089",
+      "ingestion_expectation": "unsupported_negative",
+      "unique_facts": [
+        "虚构企业演示库存快照，2026-12-20。数量为台，周期为工作日。",
+        [
+          "型号",
+          "仓库",
+          "现货数量",
+          "补货周期_工作日"
+        ],
+        [
+          "CC-GW110",
+          "东区演示仓",
+          37,
+          5
+        ],
+        [
+          "CC-GW240",
+          "东区演示仓",
+          12,
+          8
+        ],
+        [
+          "CC-GW520",
+          "东区演示仓",
+          3,
+          13
+        ],
+        [
+          "CC-GW110",
+          "西区演示仓",
+          20,
+          6
+        ],
+        [
+          "CC-GW240",
+          "西区演示仓",
+          8,
+          9
+        ],
+        [
+          "CC-GW520",
+          "西区演示仓",
+          1,
+          15
+        ]
+      ]
+    },
+    "08_release_notes.md": {
+      "title": "云岬智造 网关软件版本说明 REL-2026.12",
+      "format": "Markdown",
+      "blocks": [
+        "虚构企业演示数据；发布说明 REL-2026.12。",
+        "稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。",
+        "轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。",
+        "升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NET-OPS 工单。"
+      ],
+      "bytes": 521,
+      "sha256": "1a8a21832d3c6a87fc5daa12454df1c479400424151c111d5bb3e742cfa312d0",
+      "ingestion_expectation": "supported_positive",
+      "unique_facts": [
+        "虚构企业演示数据；发布说明 REL-2026.12。",
+        "稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。",
+        "轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。",
+        "升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NET-OPS 工单。"
+      ]
+    },
+    "09_archived_expense.txt": {
+      "title": "云岬智造 历史差旅规范 FIN-2025.1",
+      "format": "TXT",
+      "blocks": [
+        "虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。",
+        "FIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。",
+        "此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。"
+      ],
+      "bytes": 360,
+      "sha256": "1fb1b2fa13e96efb913a5c2f123adab036584a458a4ae59ab17157cd7cc05dd8",
+      "ingestion_expectation": "supported_positive",
+      "unique_facts": [
+        "虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。",
+        "FIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。",
+        "此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。"
+      ]
+    },
+    "10_operations_reference.md": {
+      "title": "云岬智造 运维与产品表格参考（可检索副本）",
+      "format": "Markdown",
+      "blocks": [
+        "虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。",
+        "## 重大故障处置 CC-OPS-7",
+        "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+        "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+        "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+        "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。",
+        "## 产品规格 CAT-2026.5\n| 型号 | 名称 | 最大节点数 | 标准功耗_W | 工作温度_C | 支持等级 |\n|---|---|---|---|---|---|\n| CC-GW110 | 云岬网关轻量版 | 32 | 18 | 0~40 | Silver |\n| CC-GW240 | 云岬网关专业版 | 128 | 42 | -10~50 | Gold |\n| CC-GW520 | 云岬网关集群版 | 512 | 96 | -20~60 | Gold |",
+        "## 仓储快照 INV-2026.12.20\n| 型号 | 仓库 | 现货数量 | 补货周期_工作日 |\n|---|---|---|---|\n| CC-GW110 | 东区演示仓 | 37 | 5 |\n| CC-GW240 | 东区演示仓 | 12 | 8 |\n| CC-GW520 | 东区演示仓 | 3 | 13 |\n| CC-GW110 | 西区演示仓 | 20 | 6 |\n| CC-GW240 | 西区演示仓 | 8 | 9 |\n| CC-GW520 | 西区演示仓 | 1 | 15 |",
+        "产品规格中的支持等级对应 03_support_sla.pdf；库存数量单位台，周期单位工作日。"
+      ],
+      "bytes": 1538,
+      "sha256": "869ef7a1e00e4aa2bb2444278f0062962d2125160018469e6f39ebc0760cc557",
+      "ingestion_expectation": "supported_positive",
+      "unique_facts": [
+        "虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。",
+        "## 重大故障处置 CC-OPS-7",
+        "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+        "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+        "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+        "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。",
+        "## 产品规格 CAT-2026.5\n| 型号 | 名称 | 最大节点数 | 标准功耗_W | 工作温度_C | 支持等级 |\n|---|---|---|---|---|---|\n| CC-GW110 | 云岬网关轻量版 | 32 | 18 | 0~40 | Silver |\n| CC-GW240 | 云岬网关专业版 | 128 | 42 | -10~50 | Gold |\n| CC-GW520 | 云岬网关集群版 | 512 | 96 | -20~60 | Gold |",
+        "## 仓储快照 INV-2026.12.20\n| 型号 | 仓库 | 现货数量 | 补货周期_工作日 |\n|---|---|---|---|\n| CC-GW110 | 东区演示仓 | 37 | 5 |\n| CC-GW240 | 东区演示仓 | 12 | 8 |\n| CC-GW520 | 东区演示仓 | 3 | 13 |\n| CC-GW110 | 西区演示仓 | 20 | 6 |\n| CC-GW240 | 西区演示仓 | 8 | 9 |\n| CC-GW520 | 西区演示仓 | 1 | 15 |",
+        "产品规格中的支持等级对应 03_support_sla.pdf；库存数量单位台，周期单位工作日。"
+      ]
+    },
+    "11_ocr_notice.png": {
+      "title": "CloudCape Demo OCR Notice",
+      "format": "PNG",
+      "blocks": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-71",
+        "INSPECTION INTERVAL: 23 DAYS",
+        "REPORT QUEUE: FIELD-VERIFY"
+      ],
+      "bytes": 41632,
+      "sha256": "674d8a38aeaa80e3fd82061e6f68b11d6ba847c53fbd173642614bbb5f16ded9",
+      "ingestion_expectation": "conditional_OCR",
+      "unique_facts": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-71",
+        "INSPECTION INTERVAL: 23 DAYS",
+        "REPORT QUEUE: FIELD-VERIFY"
+      ]
+    },
+    "12_ocr_notice.jpg": {
+      "title": "CloudCape Demo OCR JPG Notice",
+      "format": "JPG",
+      "blocks": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-72",
+        "INSPECTION INTERVAL: 31 DAYS",
+        "REPORT QUEUE: QA-VERIFY"
+      ],
+      "bytes": 99309,
+      "sha256": "7730fbef29dcb88a03dabc76011e94491ed10b35b24b35fdb8766db9a96955c1",
+      "ingestion_expectation": "conditional_OCR",
+      "unique_facts": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-72",
+        "INSPECTION INTERVAL: 31 DAYS",
+        "REPORT QUEUE: QA-VERIFY"
+      ]
+    }
+  },
+  "ocr_probe": {
+    "question": "CC-OCR-71 的检测间隔是几天？",
+    "expected_answer": "23 days",
+    "expected_source": "11_ocr_notice.png",
+    "conditional": true
+  },
+  "ocr_jpg_probe": {
+    "question": "CC-OCR-72 的检测间隔是几天？",
+    "expected_answer": "31 days",
+    "expected_source": "12_ocr_notice.jpg",
+    "conditional": true
+  },
+  "questions_count": 24
+}

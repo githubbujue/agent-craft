@@ -231,3 +231,19 @@ def test_memory_admin_stamp_revoked_without_affecting_colliding_user(private_cli
     user = sign_jwt(7, "USER")
     assert client.get("/api/memory/7", headers={"Authorization": "Bearer " + user}).status_code == 200
     assert client.get("/api/memory/8", headers={"Authorization": "Bearer " + user}).status_code == 403
+
+@pytest.mark.parametrize("name,status", [("synthetic.doc", 415), ("synthetic.txt", 422), ("synthetic.png", 422)])
+def test_parse_prevents_unsupported_empty_and_ocr_placeholders(private_client, tmp_path, name, status):
+    from types import SimpleNamespace
+    client, _, parser, store, _ = private_client
+    path = tmp_path / name
+    path.write_bytes(b"synthetic")
+    parser.parse.return_value = [] if name.endswith(".txt") else [
+        SimpleNamespace(page_content="图片中未识别到文字", metadata={"file_type": "image"})
+    ]
+    result = client.post("/api/parse", json={"file_path": str(path), "doc_id": 99},
+                         headers={"X-Internal-Token": TOKEN})
+    assert result.status_code == status
+    store.add_documents.assert_not_called()
+    if status == 415:
+        parser.parse.assert_not_called()

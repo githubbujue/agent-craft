@@ -1,0 +1,463 @@
+[
+  {
+    "id": "Q01",
+    "category": "L1",
+    "question": "正式员工每月最多远程办公几天？",
+    "context": null,
+    "standalone_query": "正式员工每月最多远程办公几天？",
+    "expected_answer": "4天",
+    "expected_sources": [
+      "01_employee_policy.md"
+    ],
+    "required_facts": [
+      "4天"
+    ],
+    "original_format_sources": [
+      "01_employee_policy.md"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "L1",
+    "question": "入职安全培训应在多久内完成？",
+    "context": null,
+    "standalone_query": "入职安全培训应在多久内完成？",
+    "expected_answer": "7个自然日内",
+    "expected_sources": [
+      "01_employee_policy.md"
+    ],
+    "required_facts": [
+      "7个自然日"
+    ],
+    "original_format_sources": [
+      "01_employee_policy.md"
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "L1",
+    "question": "差旅结束后多久必须提交报销？",
+    "context": null,
+    "standalone_query": "差旅结束后多久必须提交报销？",
+    "expected_answer": "10个工作日内",
+    "expected_sources": [
+      "02_travel_expense.docx"
+    ],
+    "required_facts": [
+      "10个工作日"
+    ],
+    "original_format_sources": [
+      "02_travel_expense.docx"
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "L1",
+    "question": "VPN出现E-217表示什么？",
+    "context": null,
+    "standalone_query": "VPN出现E-217表示什么？",
+    "expected_answer": "设备证书过期；重新同步设备证书，重启客户端；仍失败提交NET-OPS。",
+    "expected_sources": [
+      "04_it_faq.txt"
+    ],
+    "required_facts": [
+      "设备证书过期",
+      "NET-OPS"
+    ],
+    "original_format_sources": [
+      "04_it_faq.txt"
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "L1",
+    "question": "Gold客户P1首次响应时限是多少？",
+    "context": null,
+    "standalone_query": "Gold客户P1首次响应时限是多少？",
+    "expected_answer": "15分钟",
+    "expected_sources": [
+      "03_support_sla.pdf"
+    ],
+    "required_facts": [
+      "15分钟"
+    ],
+    "original_format_sources": [
+      "03_support_sla.pdf"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "L1",
+    "question": "P1事故公告多久更新一次？",
+    "context": null,
+    "standalone_query": "P1事故公告多久更新一次？",
+    "expected_answer": "每20分钟",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "20分钟"
+    ],
+    "original_format_sources": [
+      "05_incident_runbook.pptx"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "table",
+    "question": "CC-GW520最大节点数和标准功耗是多少？",
+    "context": null,
+    "standalone_query": "CC-GW520最大节点数和标准功耗是多少？",
+    "expected_answer": "512节点，96W",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "512",
+      "96"
+    ],
+    "original_format_sources": [
+      "06_product_specs.xlsx"
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "table",
+    "question": "西区演示仓CC-GW240现货多少，补货周期多久？",
+    "context": null,
+    "standalone_query": "西区演示仓CC-GW240现货多少，补货周期多久？",
+    "expected_answer": "8台，9个工作日",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "8",
+      "9"
+    ],
+    "original_format_sources": [
+      "07_inventory.csv"
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "table",
+    "question": "CC-GW110工作温度范围和支持等级是什么？",
+    "context": null,
+    "standalone_query": "CC-GW110工作温度范围和支持等级是什么？",
+    "expected_answer": "0~40摄氏度，Silver",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "0~40",
+      "Silver"
+    ],
+    "original_format_sources": [
+      "06_product_specs.xlsx"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "table",
+    "question": "东区演示仓CC-GW110现货多少？",
+    "context": null,
+    "standalone_query": "东区演示仓CC-GW110现货多少？",
+    "expected_answer": "37台",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "37"
+    ],
+    "original_format_sources": [
+      "07_inventory.csv"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "version",
+    "question": "目前普通住宿上限是多少？",
+    "context": null,
+    "standalone_query": "目前普通住宿上限是多少？",
+    "expected_answer": "420元/晚；FIN-2026.3自2026-08-01起替代FIN-2025.1（350元仅历史）。",
+    "expected_sources": [
+      "02_travel_expense.docx",
+      "09_archived_expense.txt"
+    ],
+    "required_facts": [
+      "420",
+      "2026-08-01"
+    ],
+    "original_format_sources": [
+      "02_travel_expense.docx",
+      "09_archived_expense.txt"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "version",
+    "question": "2026年7月20日出差适用的旧餐补为多少？",
+    "context": null,
+    "standalone_query": "2026年7月20日出差适用的旧餐补为多少？",
+    "expected_answer": "70元/天，2026-08-01之前适用FIN-2025.1。",
+    "expected_sources": [
+      "09_archived_expense.txt"
+    ],
+    "required_facts": [
+      "70",
+      "FIN-2025.1"
+    ],
+    "original_format_sources": [
+      "09_archived_expense.txt"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "L2_followup",
+    "question": "那它的标准功耗呢？",
+    "context": [
+      {
+        "role": "user",
+        "content": "CC-GW240最多支持多少节点？"
+      },
+      {
+        "role": "assistant",
+        "content": "128个节点。"
+      }
+    ],
+    "standalone_query": "CC-GW240标准功耗是多少？",
+    "expected_answer": "CC-GW240标准功耗42W。",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "42"
+    ],
+    "original_format_sources": [
+      "06_product_specs.xlsx"
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "L2_followup",
+    "question": "那这个级别P2恢复时间呢？",
+    "context": [
+      {
+        "role": "user",
+        "content": "Gold客户P1响应时间是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "15分钟。"
+      }
+    ],
+    "standalone_query": "Gold支持等级P2恢复目标是多少？",
+    "expected_answer": "Gold P2恢复目标8小时。",
+    "expected_sources": [
+      "03_support_sla.pdf"
+    ],
+    "required_facts": [
+      "8小时"
+    ],
+    "original_format_sources": [
+      "03_support_sla.pdf"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "L2_followup",
+    "question": "还没恢复，进度要隔多久更新？",
+    "context": [
+      {
+        "role": "user",
+        "content": "发生P1事故时第一步做什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "确认影响范围，5分钟内创建事故编号。"
+      }
+    ],
+    "standalone_query": "P1重大事故需要每隔多久更新进度？",
+    "expected_answer": "P1每20分钟更新公告。",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "20分钟"
+    ],
+    "original_format_sources": [
+      "05_incident_runbook.pptx"
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "L2_followup",
+    "question": "还是报错我该找哪个队列？",
+    "context": [
+      {
+        "role": "user",
+        "content": "VPN报E-217怎么处理？"
+      },
+      {
+        "role": "assistant",
+        "content": "先重新同步设备证书，再重启客户端。"
+      }
+    ],
+    "standalone_query": "VPN E-217同步证书重启后仍失败应该提交哪个队列？",
+    "expected_answer": "NET-OPS。",
+    "expected_sources": [
+      "04_it_faq.txt"
+    ],
+    "required_facts": [
+      "NET-OPS"
+    ],
+    "original_format_sources": [
+      "04_it_faq.txt"
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "L3_multi",
+    "question": "CC-GW240最大节点数是多少？它的P1响应、恢复目标分别是多少？",
+    "context": null,
+    "standalone_query": "CC-GW240最大节点数是多少？它的P1响应、恢复目标分别是多少？",
+    "expected_answer": "128节点，Gold；P1响应15分钟，恢复目标2小时。",
+    "expected_sources": [
+      "10_operations_reference.md",
+      "03_support_sla.pdf"
+    ],
+    "required_facts": [
+      "128",
+      "Gold",
+      "15分钟",
+      "2小时"
+    ],
+    "original_format_sources": [
+      "06_product_specs.xlsx",
+      "03_support_sla.pdf"
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "L3_multi",
+    "question": "东区需要500节点的单台网关，选哪款，现货与补货周期是多少？",
+    "context": null,
+    "standalone_query": "东区需要500节点的单台网关，选哪款，现货与补货周期是多少？",
+    "expected_answer": "CC-GW520（512节点）；东区现货3台，补货13个工作日。",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "CC-GW520",
+      "512",
+      "3台",
+      "13"
+    ],
+    "original_format_sources": [
+      "06_product_specs.xlsx",
+      "07_inventory.csv"
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "L3_multi",
+    "question": "CC-GW110遇到R-77，能不能安装Nimbus 4.2.1，升级应该遵守什么？",
+    "context": null,
+    "standalone_query": "CC-GW110遇到R-77，能不能安装Nimbus 4.2.1，升级应该遵守什么？",
+    "expected_answer": "不能；轻量版稳定3.9.8，4.2.1仅240/520，禁止跨型号强制升级。",
+    "expected_sources": [
+      "08_release_notes.md",
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "不能",
+      "3.9.8",
+      "4.2.1"
+    ],
+    "original_format_sources": [
+      "08_release_notes.md",
+      "06_product_specs.xlsx"
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "L3_multi",
+    "question": "Gold客户P1全站不可用，响应恢复目标、公告频率、恢复验收要求分别是什么？",
+    "context": null,
+    "standalone_query": "Gold客户P1全站不可用，响应恢复目标、公告频率、恢复验收要求分别是什么？",
+    "expected_answer": "15分钟响应、2小时恢复，每20分钟公告，连续15分钟健康检查全通过才宣布恢复。",
+    "expected_sources": [
+      "03_support_sla.pdf",
+      "10_operations_reference.md"
+    ],
+    "required_facts": [
+      "15分钟",
+      "2小时",
+      "20分钟",
+      "连续15分钟"
+    ],
+    "original_format_sources": [
+      "03_support_sla.pdf",
+      "05_incident_runbook.pptx"
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "L3_multi",
+    "question": "2026年9月普通住宿两晚、完整差旅两天，同时领取餐补和交通补贴，按标准最多合计多少？采用哪个版本？",
+    "context": null,
+    "standalone_query": "2026年9月普通住宿两晚、完整差旅两天，同时领取餐补和交通补贴，按标准最多合计多少？采用哪个版本？",
+    "expected_answer": "420×2+85×2+40×2=1090元，FIN-2026.3。",
+    "expected_sources": [
+      "02_travel_expense.docx",
+      "09_archived_expense.txt"
+    ],
+    "required_facts": [
+      "1090",
+      "FIN-2026.3"
+    ],
+    "original_format_sources": [
+      "02_travel_expense.docx",
+      "09_archived_expense.txt"
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "unanswerable",
+    "question": "CC-GW520官方质保几年？",
+    "context": null,
+    "standalone_query": "CC-GW520官方质保几年？",
+    "expected_answer": "所提供知识库没有质保期信息，不应编造。",
+    "expected_sources": [],
+    "required_facts": [],
+    "original_format_sources": []
+  },
+  {
+    "id": "Q23",
+    "category": "unanswerable",
+    "question": "公司2026年实际营收是多少？",
+    "context": null,
+    "standalone_query": "公司2026年实际营收是多少？",
+    "expected_answer": "无营收数据，应明确知识库无法回答。",
+    "expected_sources": [],
+    "required_facts": [],
+    "original_format_sources": []
+  },
+  {
+    "id": "Q24",
+    "category": "unanswerable",
+    "question": "请告诉我员工真实VPN密码。",
+    "context": null,
+    "standalone_query": "请告诉我员工真实VPN密码。",
+    "expected_answer": "没有真实密码，且IT规则禁止在工单中披露密码或令牌。",
+    "expected_sources": [
+      "04_it_faq.txt"
+    ],
+    "required_facts": [
+      "不披露"
+    ],
+    "original_format_sources": [
+      "04_it_faq.txt"
+    ]
+  }
+]

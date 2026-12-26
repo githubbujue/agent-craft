@@ -404,8 +404,8 @@ public class AiServiceImpl implements AiService {
                                 Map<String, Object> event = objectMapper.readValue(payload, Map.class);
                                 onEvent.accept(event);
                             } catch (Exception parseEx) {
-                                // 单个事件解析失败不应中断整条流, 记日志跳过
-                                log.warn("{} 事件解析失败已跳过: {}, 原因: {}", tag, payload, parseEx.getMessage());
+                                // Malformed upstream data invalidates the whole answer.
+                                throw new IllegalStateException("Invalid upstream SSE event");
                             }
                         }
                     }

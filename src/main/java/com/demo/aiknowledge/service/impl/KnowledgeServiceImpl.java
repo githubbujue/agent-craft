@@ -7,6 +7,7 @@ import com.demo.aiknowledge.mapper.DocViewLogMapper;
 import com.demo.aiknowledge.mapper.KnowledgeDocMapper;
 import com.demo.aiknowledge.service.AiService;
 import com.demo.aiknowledge.service.KnowledgeService;
+import com.demo.aiknowledge.service.KnowledgeUploadPolicy;
 import com.qiniu.common.QiniuException;
 import com.qiniu.http.Response;
 import com.qiniu.storage.Configuration;
@@ -52,8 +53,7 @@ public class KnowledgeServiceImpl implements KnowledgeService {
 
     @Override
     public KnowledgeDoc uploadDoc(MultipartFile file, Long categoryId) {
-        String fileName = file.getOriginalFilename();
-        if (fileName == null) fileName = "unknown";
+        String fileName = KnowledgeUploadPolicy.validate(file);
         String uuid = UUID.randomUUID().toString();
         String savedFileName = uuid + "_" + fileName;
         String filePath;

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { knowledgeManagementAPI } from '../../api/admin';
 import './AdminDashboard.css';
+import { KNOWLEDGE_UPLOAD_ACCEPT, uploadErrorMessage } from '../../utils/knowledgeUpload.js';
 
 export default function KnowledgeManagement() {
   const [documents, setDocuments] = useState([]);
@@ -59,9 +60,8 @@ export default function KnowledgeManagement() {
       setMessageModalContent('上传成功');
       setShowMessageModal(true);
     } catch (err) {
-      console.error('上传文档失败:', err);
       setMessageModalTitle('错误');
-      setMessageModalContent('上传失败: ' + (err.message || '未知错误'));
+      setMessageModalContent(uploadErrorMessage(err));
       setShowMessageModal(true);
     } finally {
       setUploading(false);
@@ -148,7 +148,7 @@ export default function KnowledgeManagement() {
               id="admin-file-input"
               type="file"
               onChange={handleFileSelect}
-              accept=".txt,.pdf,.doc,.docx,.md"
+              accept={KNOWLEDGE_UPLOAD_ACCEPT}
             />
           </div>
           <div className="form-group" style={{ display: 'flex', alignItems: 'flex-end' }}>
@@ -164,7 +164,7 @@ export default function KnowledgeManagement() {
         </div>
 
         <p style={{ fontSize: '12px', color: '#999', margin: '8px 0 0 0' }}>
-          支持格式: .txt, .pdf, .doc, .docx, .md
+          支持格式: TXT、MD、PDF、DOCX、PNG、JPG、JPEG（图片需启用 OCR 且包含可识别文字）
         </p>
       </div>
 

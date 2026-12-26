@@ -1,0 +1,358 @@
+[
+  {
+    "file": "04_it_faq.txt",
+    "format": "TXT",
+    "ingestion_expectation": "supported_positive",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|COMPLETED",
+    "elapsed_ms": 770,
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 1,
+    "matched_fact_count": 5,
+    "expected_fact_count": 5,
+    "matched_facts": [
+      "虚构企业演示数据。版本 IT-2026.4。",
+      "VPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。",
+      "错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。",
+      "备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。",
+      "密码重置请求需通过双因素身份核验。禁止在工单中附上传统密码或令牌；SLA 级别参见 03_support_sla.pdf。"
+    ],
+    "ocr_probe_pass": null,
+    "outcome": "parsed_indexed",
+    "error_class": "",
+    "doc_id": 1,
+    "sha256": "9a447043d2073f51c92c5f097cec60efea61b4b8bacc280df6a80c557505512e",
+    "sql_excerpt": "云岬智造 IT 运维 FAQ IT-2026.4\n\n虚构企业演示数据。版本 IT-2026.4。\n\nVPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。\n\n错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。\n\n备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。\n\n密码重置请求需通过双因素身份核验。禁止在工单中附",
+    "vector_metadata": [
+      {
+        "doc_id": "1",
+        "page": null,
+        "chunk_index": 0
+      }
+    ]
+  },
+  {
+    "file": "01_employee_policy.md",
+    "format": "Markdown",
+    "ingestion_expectation": "supported_positive",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|COMPLETED",
+    "elapsed_ms": 504,
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 2,
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "matched_facts": [
+      "虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。",
+      "正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。",
+      "新员工试用期 90 天；入职后 7 个自然日内完成安全培训。",
+      "标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。"
+    ],
+    "ocr_probe_pass": null,
+    "outcome": "parsed_indexed",
+    "error_class": "",
+    "doc_id": 2,
+    "sha256": "6984ee0173de4ec584cc6131da950ff5a17d49e292c51e77c672d8146fcf003d",
+    "sql_excerpt": "# 云岬智造 员工制度 CC-HR-2026.2\n\n虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。\n\n正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。\n\n新员工试用期 90 天；入职后 7 个自然日内完成安全培训。\n\n标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。",
+    "vector_metadata": [
+      {
+        "doc_id": "2",
+        "page": null,
+        "chunk_index": 0
+      }
+    ]
+  },
+  {
+    "file": "02_travel_expense.docx",
+    "format": "DOCX",
+    "ingestion_expectation": "supported_positive",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|COMPLETED",
+    "elapsed_ms": 498,
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 3,
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "matched_facts": [
+      "虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。",
+      "国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。",
+      "差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。",
+      "差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。"
+    ],
+    "ocr_probe_pass": null,
+    "outcome": "parsed_indexed",
+    "error_class": "",
+    "doc_id": 3,
+    "sha256": "6bf612635c60faa2f0857b6e4844d403515e850d9bc143a1fd0a22e55a3a5811",
+    "sql_excerpt": "云岬智造 差旅报销规范 FIN-2026.3\n\n虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。\n\n国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。\n\n差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。\n\n差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。",
+    "vector_metadata": [
+      {
+        "doc_id": "3",
+        "page": null,
+        "chunk_index": 0
+      }
+    ]
+  },
+  {
+    "file": "03_support_sla.pdf",
+    "format": "PDF",
+    "ingestion_expectation": "supported_positive",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|COMPLETED",
+    "elapsed_ms": 500,
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 5,
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "matched_facts": [
+      "FICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.",
+      "Gold support: P1 initial response 15 minutes; service restoration target 2 hours. P2 initial response 2 hours; restoration target 8 hours.",
+      "Silver support: P1 initial response 45 minutes; service restoration target 6 hours. P2 initial response 4 hours; restoration target 16 hours.",
+      "Support coverage: Gold 24x7; Silver 09:00-18:00 on business days. P1 means total production outage; P2 means major feature degradation. Follow incident runbook CC-OPS-7."
+    ],
+    "ocr_probe_pass": null,
+    "outcome": "parsed_indexed",
+    "error_class": "",
+    "doc_id": 4,
+    "sha256": "55234a799e62ff3387d31349bc52b822a64691d8bd7609321942176dbefbe538",
+    "sql_excerpt": "CloudCape Demo Customer Support SLA v3.2\n\nFICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.\n\nGold support: P1 initial response 15 minutes; service restoration target 2 hours. P2\n\ninitial response 2 hours; restoration targ",
+    "vector_metadata": [
+      {
+        "doc_id": "4",
+        "page": 0,
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "4",
+        "page": 0,
+        "chunk_index": 1
+      }
+    ]
+  },
+  {
+    "file": "05_incident_runbook.pptx",
+    "format": "PPTX",
+    "ingestion_expectation": "unsupported_negative",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "FAILED",
+    "status_sequence": "PENDING|FAILED",
+    "elapsed_ms": 514,
+    "sql_chunks": 0,
+    "vector_chunks": 0,
+    "vector_total": 5,
+    "matched_fact_count": 0,
+    "expected_fact_count": 4,
+    "matched_facts": [],
+    "ocr_probe_pass": null,
+    "outcome": "unsupported_confirmed",
+    "error_class": "parse_or_provider_error",
+    "doc_id": 5,
+    "sha256": "10b5d563b2e425b7391ca831c8e79c10184bbb8157171f36f316357b04711eed",
+    "sql_excerpt": "",
+    "vector_metadata": []
+  },
+  {
+    "file": "06_product_specs.xlsx",
+    "format": "XLSX",
+    "ingestion_expectation": "unsupported_negative",
+    "http": 200,
+    "initial_status": "RESUMED",
+    "terminal_status": "FAILED",
+    "status_sequence": "FAILED",
+    "elapsed_ms": null,
+    "sql_chunks": 0,
+    "vector_chunks": 0,
+    "vector_total": 5,
+    "matched_fact_count": 0,
+    "expected_fact_count": 5,
+    "matched_facts": [],
+    "ocr_probe_pass": null,
+    "outcome": "unsupported_confirmed",
+    "error_class": "parse_or_provider_error",
+    "doc_id": 6,
+    "sha256": "d48603f1e2830cfea377838e42174c7364029f1dcd884aaf7030cfad851a80da",
+    "sql_excerpt": "",
+    "vector_metadata": []
+  },
+  {
+    "file": "07_inventory.csv",
+    "format": "CSV",
+    "ingestion_expectation": "unsupported_negative",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "FAILED",
+    "status_sequence": "PENDING|FAILED",
+    "elapsed_ms": 502,
+    "sql_chunks": 0,
+    "vector_chunks": 0,
+    "vector_total": 5,
+    "matched_fact_count": 0,
+    "expected_fact_count": 8,
+    "matched_facts": [],
+    "ocr_probe_pass": null,
+    "outcome": "unsupported_confirmed",
+    "error_class": "parse_or_provider_error",
+    "doc_id": 7,
+    "sha256": "25f695fc796bb35128ca6ab5b6ad3e21a3a39ec549f111708d345069afb25089",
+    "sql_excerpt": "",
+    "vector_metadata": []
+  },
+  {
+    "file": "08_release_notes.md",
+    "format": "Markdown",
+    "ingestion_expectation": "supported_positive",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|COMPLETED",
+    "elapsed_ms": 497,
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 6,
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "matched_facts": [
+      "虚构企业演示数据；发布说明 REL-2026.12。",
+      "稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。",
+      "轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。",
+      "升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NET-OPS 工单。"
+    ],
+    "ocr_probe_pass": null,
+    "outcome": "parsed_indexed",
+    "error_class": "",
+    "doc_id": 8,
+    "sha256": "1a8a21832d3c6a87fc5daa12454df1c479400424151c111d5bb3e742cfa312d0",
+    "sql_excerpt": "# 云岬智造 网关软件版本说明 REL-2026.12\n\n虚构企业演示数据；发布说明 REL-2026.12。\n\n稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。\n\n轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。\n\n升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NE",
+    "vector_metadata": [
+      {
+        "doc_id": "8",
+        "page": null,
+        "chunk_index": 0
+      }
+    ]
+  },
+  {
+    "file": "09_archived_expense.txt",
+    "format": "TXT",
+    "ingestion_expectation": "supported_positive",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|COMPLETED",
+    "elapsed_ms": 507,
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 7,
+    "matched_fact_count": 3,
+    "expected_fact_count": 3,
+    "matched_facts": [
+      "虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。",
+      "FIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。",
+      "此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。"
+    ],
+    "ocr_probe_pass": null,
+    "outcome": "parsed_indexed",
+    "error_class": "",
+    "doc_id": 9,
+    "sha256": "1fb1b2fa13e96efb913a5c2f123adab036584a458a4ae59ab17157cd7cc05dd8",
+    "sql_excerpt": "云岬智造 历史差旅规范 FIN-2025.1\n\n虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。\n\nFIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。\n\n此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。",
+    "vector_metadata": [
+      {
+        "doc_id": "9",
+        "page": null,
+        "chunk_index": 0
+      }
+    ]
+  },
+  {
+    "file": "10_operations_reference.md",
+    "format": "Markdown",
+    "ingestion_expectation": "supported_positive",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|COMPLETED",
+    "elapsed_ms": 524,
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 9,
+    "matched_fact_count": 9,
+    "expected_fact_count": 9,
+    "matched_facts": [
+      "虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。",
+      "## 重大故障处置 CC-OPS-7",
+      "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+      "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+      "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+      "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。",
+      "## 产品规格 CAT-2026.5\n| 型号 | 名称 | 最大节点数 | 标准功耗_W | 工作温度_C | 支持等级 |\n|---|---|---|---|---|---|\n| CC-GW110 | 云岬网关轻量版 | 32 | 18 | 0~40 | Silver |\n| CC-GW240 | 云岬网关专业版 | 128 | 42 | -10~50 | Gold |\n| CC-GW520 | 云岬网关集群版 | 512 | 96 | -20~60 | Gold |",
+      "## 仓储快照 INV-2026.12.20\n| 型号 | 仓库 | 现货数量 | 补货周期_工作日 |\n|---|---|---|---|\n| CC-GW110 | 东区演示仓 | 37 | 5 |\n| CC-GW240 | 东区演示仓 | 12 | 8 |\n| CC-GW520 | 东区演示仓 | 3 | 13 |\n| CC-GW110 | 西区演示仓 | 20 | 6 |\n| CC-GW240 | 西区演示仓 | 8 | 9 |\n| CC-GW520 | 西区演示仓 | 1 | 15 |",
+      "产品规格中的支持等级对应 03_support_sla.pdf；库存数量单位台，周期单位工作日。"
+    ],
+    "ocr_probe_pass": null,
+    "outcome": "parsed_indexed",
+    "error_class": "",
+    "doc_id": 10,
+    "sha256": "869ef7a1e00e4aa2bb2444278f0062962d2125160018469e6f39ebc0760cc557",
+    "sql_excerpt": "# 云岬智造 运维与产品表格参考（可检索副本）\n\n虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。\n\n## 重大故障处置 CC-OPS-7\n\n虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。\n\nP1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。\n\nP2 处置：创建支持工单",
+    "vector_metadata": [
+      {
+        "doc_id": "10",
+        "page": null,
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "10",
+        "page": null,
+        "chunk_index": 1
+      }
+    ]
+  },
+  {
+    "file": "11_ocr_notice.png",
+    "format": "PNG",
+    "ingestion_expectation": "conditional_OCR",
+    "http": 200,
+    "initial_status": "PENDING",
+    "terminal_status": "COMPLETED",
+    "status_sequence": "PENDING|PROCESSING|COMPLETED",
+    "elapsed_ms": 1457,
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 10,
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "matched_facts": [
+      "FICTIONAL DEMO DATA",
+      "DEVICE CHECKPOINT: CC-OCR-71",
+      "INSPECTION INTERVAL: 23 DAYS",
+      "REPORT QUEUE: FIELD-VERIFY"
+    ],
+    "ocr_probe_pass": true,
+    "outcome": "ocr_verified",
+    "error_class": "",
+    "doc_id": 11,
+    "sha256": "674d8a38aeaa80e3fd82061e6f68b11d6ba847c53fbd173642614bbb5f16ded9",
+    "sql_excerpt": "FICTIONAL DEMO DATA\n\nDEVICE CHECKPOINT: CC-OCR-71\nINSPECTION INTERVAL: 23 DAYS\nREPORT QUEUE: FIELD-VERIFY",
+    "vector_metadata": [
+      {
+        "doc_id": "11",
+        "page": 1,
+        "chunk_index": null
+      }
+    ]
+  }
+]

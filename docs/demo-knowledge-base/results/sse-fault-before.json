@@ -1,0 +1,220 @@
+[
+  {
+    "phase": "before",
+    "role": "user",
+    "case": "EXPLICIT",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "error",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": 1
+    },
+    "saved": 1,
+    "end": 0,
+    "error": 1,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "user",
+    "case": "EOF",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": 1
+    },
+    "saved": 1,
+    "end": 0,
+    "error": 0,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "user",
+    "case": "BROKEN",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token"
+    ],
+    "transport_error": "ChunkedEncodingError",
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": 1
+    },
+    "saved": 0,
+    "end": 0,
+    "error": 0,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "user",
+    "case": "DUPLICATE",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "end",
+      "end",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": 1
+    },
+    "saved": 1,
+    "end": 2,
+    "error": 0,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "user",
+    "case": "RECOVER",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "token",
+      "end",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": 1
+    },
+    "saved": 1,
+    "end": 1,
+    "error": 0,
+    "expected_pass": true
+  },
+  {
+    "phase": "before",
+    "role": "admin",
+    "case": "EXPLICIT",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "error",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": null
+    },
+    "saved": 1,
+    "end": 0,
+    "error": 1,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "admin",
+    "case": "EOF",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": null
+    },
+    "saved": 1,
+    "end": 0,
+    "error": 0,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "admin",
+    "case": "BROKEN",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token"
+    ],
+    "transport_error": "ChunkedEncodingError",
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": null
+    },
+    "saved": 0,
+    "end": 0,
+    "error": 0,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "admin",
+    "case": "DUPLICATE",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "end",
+      "end",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": null
+    },
+    "saved": 1,
+    "end": 2,
+    "error": 0,
+    "expected_pass": false
+  },
+  {
+    "phase": "before",
+    "role": "admin",
+    "case": "RECOVER",
+    "http": 200,
+    "event_types": [
+      "routed",
+      "token",
+      "token",
+      "end",
+      "saved"
+    ],
+    "transport_error": null,
+    "persistence": {
+      "user": 1,
+      "assistant": 1,
+      "qa": null
+    },
+    "saved": 1,
+    "end": 1,
+    "error": 0,
+    "expected_pass": true
+  }
+]

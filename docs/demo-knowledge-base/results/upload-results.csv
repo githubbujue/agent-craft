@@ -1,0 +1,12 @@
+﻿file,format,ingestion_expectation,http,initial_status,terminal_status,status_sequence,elapsed_ms,sql_chunks,vector_chunks,vector_total,matched_fact_count,expected_fact_count,ocr_probe_pass,outcome,error_class,doc_id,sha256
+04_it_faq.txt,TXT,supported_positive,200,PENDING,COMPLETED,PENDING|COMPLETED,770,1,1,1,5,5,,parsed_indexed,,1,9a447043d2073f51c92c5f097cec60efea61b4b8bacc280df6a80c557505512e
+01_employee_policy.md,Markdown,supported_positive,200,PENDING,COMPLETED,PENDING|COMPLETED,504,1,1,2,4,4,,parsed_indexed,,2,6984ee0173de4ec584cc6131da950ff5a17d49e292c51e77c672d8146fcf003d
+02_travel_expense.docx,DOCX,supported_positive,200,PENDING,COMPLETED,PENDING|COMPLETED,498,1,1,3,4,4,,parsed_indexed,,3,6bf612635c60faa2f0857b6e4844d403515e850d9bc143a1fd0a22e55a3a5811
+03_support_sla.pdf,PDF,supported_positive,200,PENDING,COMPLETED,PENDING|COMPLETED,500,2,2,5,4,4,,parsed_indexed,,4,55234a799e62ff3387d31349bc52b822a64691d8bd7609321942176dbefbe538
+05_incident_runbook.pptx,PPTX,unsupported_negative,200,PENDING,FAILED,PENDING|FAILED,514,0,0,5,0,4,,unsupported_confirmed,parse_or_provider_error,5,10b5d563b2e425b7391ca831c8e79c10184bbb8157171f36f316357b04711eed
+06_product_specs.xlsx,XLSX,unsupported_negative,200,RESUMED,FAILED,FAILED,,0,0,5,0,5,,unsupported_confirmed,parse_or_provider_error,6,d48603f1e2830cfea377838e42174c7364029f1dcd884aaf7030cfad851a80da
+07_inventory.csv,CSV,unsupported_negative,200,PENDING,FAILED,PENDING|FAILED,502,0,0,5,0,8,,unsupported_confirmed,parse_or_provider_error,7,25f695fc796bb35128ca6ab5b6ad3e21a3a39ec549f111708d345069afb25089
+08_release_notes.md,Markdown,supported_positive,200,PENDING,COMPLETED,PENDING|COMPLETED,497,1,1,6,4,4,,parsed_indexed,,8,1a8a21832d3c6a87fc5daa12454df1c479400424151c111d5bb3e742cfa312d0
+09_archived_expense.txt,TXT,supported_positive,200,PENDING,COMPLETED,PENDING|COMPLETED,507,1,1,7,3,3,,parsed_indexed,,9,1fb1b2fa13e96efb913a5c2f123adab036584a458a4ae59ab17157cd7cc05dd8
+10_operations_reference.md,Markdown,supported_positive,200,PENDING,COMPLETED,PENDING|COMPLETED,524,2,2,9,9,9,,parsed_indexed,,10,869ef7a1e00e4aa2bb2444278f0062962d2125160018469e6f39ebc0760cc557
+11_ocr_notice.png,PNG,conditional_OCR,200,PENDING,COMPLETED,PENDING|PROCESSING|COMPLETED,1457,1,1,10,4,4,True,ocr_verified,,11,674d8a38aeaa80e3fd82061e6f68b11d6ba847c53fbd173642614bbb5f16ded9

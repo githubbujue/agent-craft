@@ -192,6 +192,9 @@ class RouterAgent:
                 result = self.reasoning_agent.reason(
                     input_text, context, conversation_id, user_id
                 )
+                if result.get("error"):
+                    yield json.dumps({"type": "error", "content": "抱歉，推理失败，请稍后重试。"}, ensure_ascii=False)
+                    return
                 answer = result.get("answer", "")
                 if answer:
                     yield json.dumps({"type": "token", "content": answer}, ensure_ascii=False)

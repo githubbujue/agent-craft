@@ -235,12 +235,14 @@ class ChitChatAgent:
                 # LLM 真流式: 边生成边下发, 首字延迟 = 首个 token 时间（而非整段生成时间）
                 for chunk in llm.generate_stream(
                     self._build_chitchat_prompt(question, conversation_history),
-                    temperature=0.7, max_tokens=300
+                    temperature=0.7, max_tokens=300, strict=True
                 ):
                     if not chunk:
                         continue
                     full_response += chunk
                     yield json.dumps({"type": "token", "content": chunk})
+            if not full_response.strip():
+                raise RuntimeError("Empty chitchat response")
             gen_ms = (time.time() - _g0) * 1000
             publish_step("answer_generated", {
                 "chain": "chitchat",
@@ -259,10 +261,10 @@ class ChitChatAgent:
                 }
             })
         except Exception as e:
-            logger.error(f"[ChitChatAgent] Stream error: {str(e)}")
+            logger.warning("[ChitChatAgent] Stream failed")
             yield json.dumps({
                 "type": "error",
-                "content": str(e)
+                "content": "抱歉，回复生成失败，请稍后重试。"
             })
 
     def _generate_chitchat_response(self, question: str, conversation_history: str = "") -> str:

@@ -172,3 +172,14 @@ React 18 / Vite · MySQL / Redis · 通义千问 / DeepSeek（百炼 OpenAI 兼�
 | [AgentCraft学习指南.md](AgentCraft学习指南.md) | 详细学习：概念扫盲 → 架构 → 代码解读 → 动手实践 → 面试问答 |
 | [简历与面试.md](简历与面试.md) | **写简历前必读**：简历条目、亮点表述、技术边界、追问应对 |
 | [踩坑笔记.md](踩坑笔记.md) | 项目迭代中的真实问题与决策依据 |
+
+## 架构、RAG 实验及面试演示
+
+- [系统架构与安全运行边界](docs/stage6-architecture.md)
+- [实习面试介绍、简历表述与高频问答](docs/stage6-interview.md)
+- [安全原生启动](docs/native-start-safe.md) · [启动脚本](start-native-safe.ps1)
+- [合成知识库、ground truth、原始结果与复验脚本](docs/demo-knowledge-base/) · [基准实验报告](docs/demo-knowledge-base/benchmark-report.md)
+
+合成知识库使用独立数据环境，不混入正式 FAISS；实验指标以实际报告为准。
+
+第六阶段实测：14道端到端题完成，12道有标准答案题为7完全正确/3部分正确/2缺金标准依据，2道无答案题适当处理。同6题配对 Hit@5 由1/6到3/6（改写+简单关键词重排，不是 cross-encoder 证据）；0.35仅候选诊断，不改正式0.45阈值。8/8 SSE故障无错误assistant/QA落库，2个恢复通过。最终回归 Java138、Python289、Node9，前端构建成功。

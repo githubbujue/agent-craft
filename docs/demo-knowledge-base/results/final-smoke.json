@@ -1,0 +1,420 @@
+[
+  {
+    "id": "Q01",
+    "category": "L1",
+    "question_original": "正式员工每月最多远程办公几天？",
+    "question_actual": "正式员工每月最多远程办公几天？",
+    "expected_answer": "4天",
+    "expected_sources": [
+      "01_employee_policy.md"
+    ],
+    "required_facts": [
+      "4天"
+    ],
+    "required_facts_hit": 1,
+    "required_facts_total": 1,
+    "fact_check": "all",
+    "source_precision": 1.0,
+    "source_recall": 1.0,
+    "context_priming": [],
+    "conversation_id": 38,
+    "http": 200,
+    "success": true,
+    "routed": [
+      "knowledge_qa"
+    ],
+    "actual_chain": "L1",
+    "first_token_ms": 1906.3,
+    "end_ms": 2560.9,
+    "elapsed_ms": 2589.2,
+    "delta_events": 62,
+    "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n根据《云岬智造 员工制度 CC-HR-2026.2》，正式员工每个自然月最多可申请远程办公 **4 天**。\n\n补充两点小提醒：需在前一工作日 17:00 前提交申请；如果是紧急情况，则由直属主管审批。",
+    "answer_chars": 124,
+    "source_files": [
+      "01_employee_policy.md"
+    ],
+    "source_doc_ids": [
+      "2"
+    ],
+    "end_count": 1,
+    "saved_count": 1,
+    "error_count": 0,
+    "persisted_id": 102,
+    "qa_log_id": 30,
+    "persisted_matches_end": true,
+    "trace": {
+      "run_id": "816bdac9-dd4d-4983-a051-955a38db702e",
+      "status": "COMPLETED",
+      "steps": [
+        {
+          "step_type": "intent_recognized",
+          "status": "COMPLETED",
+          "duration_ms": 619,
+          "input": "正式员工每月最多远程办公几天？",
+          "output": {
+            "intent": "knowledge_qa"
+          }
+        },
+        {
+          "step_type": "sufficiency_evaluated",
+          "status": "COMPLETED",
+          "duration_ms": 0,
+          "input": "正式员工每月最多远程办公几天？",
+          "output": {
+            "chain": "L1",
+            "chunk_count": 1,
+            "avg_score": 0.678,
+            "is_sufficient": false,
+            "confidence": 0.7,
+            "reasoning": "检索结果覆盖度较低（0.30）"
+          }
+        },
+        {
+          "step_type": "memory_read",
+          "status": "COMPLETED",
+          "duration_ms": 74,
+          "input": "",
+          "output": {
+            "message_count": 0,
+            "compressed": false
+          }
+        },
+        {
+          "step_type": "retrieval_completed",
+          "status": "COMPLETED",
+          "duration_ms": 278,
+          "input": "正式员工每月最多远程办公几天？",
+          "output": {
+            "chunk_count": 1,
+            "avg_score": 0.678
+          }
+        },
+        {
+          "step_type": "memory_write",
+          "status": "COMPLETED",
+          "duration_ms": 3,
+          "input": "",
+          "output": {
+            "written": "user + assistant"
+          }
+        },
+        {
+          "step_type": "answer_generated",
+          "status": "COMPLETED",
+          "duration_ms": 637,
+          "input": "正式员工每月最多远程办公几天？",
+          "output": {
+            "chain": "L1",
+            "answer_length": 124,
+            "has_sources": true,
+            "source_count": 1,
+            "is_fallback": false,
+            "quality_score": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q14",
+    "category": "L2_followup",
+    "question_original": "那这个级别P2恢复时间呢？",
+    "question_actual": "那这个级别P2恢复时间呢？",
+    "expected_answer": "Gold P2恢复目标8小时。",
+    "expected_sources": [
+      "03_support_sla.pdf"
+    ],
+    "required_facts": [
+      "8小时"
+    ],
+    "required_facts_hit": 1,
+    "required_facts_total": 1,
+    "fact_check": "all",
+    "source_precision": null,
+    "source_recall": 0.0,
+    "context_priming": [
+      {
+        "question": "Gold客户P1响应时间是多少？",
+        "answer": "📊 系统统计信息\n\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📚 知识库：\n- 文档数量：13\n- 知识片段：11\n\n💬 问答系统：\n- 总问答次数：24\n- 未命中问题：1\n\n👥 用户管理：\n- 注册用户：4\n\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n💡 提示：\n- 说\"知识缺口分析\"可以查看知识缺口（P4-3功能）\n- 说\"完整运营报告\"可以获取完整分析（P4-3功能）\n\n\n## 🤖 智能解读\n\n## 核心结论\n\n- 知识库文档13份但仅切出11个知识片段，切片产出低于文档数，说明部分文档可能未被有效解析或切片配置过粗。\n- 24次问答仅1次未命中，命中率表现良好，但样本量过小，尚不足以证明知识覆盖充分。\n- 注册用户仅4人，问答24次，人均约6次，属小范围试用阶段，数据代表性有限。\n\n## 风险与异常\n\n- **切片数少于文档数**：13份文档对应11个片段，存在文档未被索引或切片失败的可能，需核查。\n- **样本量过小**：4用户、24次问答，命中率与未命中数均易受单次波动影响，不宜据此下结论。\n- **未命中仅1次但基数低**：绝对数小不代表知识无缺口，需结合知识缺口分析功能进一步验证。\n\n## 行动建议\n\n1. 核查13份文档的解析与切片状态，确认是否存在未入库或切片异常的文档。\n2. 使用系统提示的“知识缺口分析”功能，定位那1次未命中及潜在覆盖盲区。\n3. 扩大试用用户与问答样本后再评估命中率，避免以当前小样本做运营决策。",
+        "success": true,
+        "chain": "non-RAG:admin_copilot",
+        "source_files": [],
+        "elapsed_ms": 2961.4
+      }
+    ],
+    "conversation_id": 39,
+    "http": 200,
+    "success": true,
+    "routed": [
+      "knowledge_qa"
+    ],
+    "actual_chain": "L2",
+    "first_token_ms": 1845.2,
+    "end_ms": 3304.7,
+    "elapsed_ms": 3322.5,
+    "delta_events": 211,
+    "answer": "您好！关于P2级别的恢复时间，知识库中未找到相关信息，以下是我的理解：\n\n（以下为通用知识补充）\n\n在常见的IT事件分级体系中，P2通常指**高风险/较高优先级**事件，影响范围较大但不及P1（紧急/灾难级）。恢复时间目标（RTO）因组织而异，但业界常见的参考范围是：\n\n- **响应时间**：通常在15–30分钟内启动处理\n- **恢复时间目标（RTO）**：一般设定为**4–8小时**内恢复服务\n- 部分企业会将P2的RTO定为**2–4小时**，具体取决于业务关键性和SLA约定\n\n需要注意的是：\n- 实际恢复时间还取决于故障复杂度、团队响应能力和是否有应急预案\n- 建议以您所在组织的**SLA/SLO文档**或**事件管理规范**中的定义为准\n\n如果您能告诉我您参考的是哪套分级标准（如ITIL、公司内部规范等），我可以帮您进一步细化说明。",
+    "answer_chars": 376,
+    "source_files": [],
+    "source_doc_ids": [],
+    "end_count": 1,
+    "saved_count": 1,
+    "error_count": 0,
+    "persisted_id": 106,
+    "qa_log_id": 32,
+    "persisted_matches_end": true,
+    "trace": {
+      "run_id": "896351d2-3937-43a0-9bd7-a46af78b9d8e",
+      "status": "COMPLETED",
+      "steps": [
+        {
+          "step_type": "memory_read",
+          "status": "COMPLETED",
+          "duration_ms": 3,
+          "input": "",
+          "output": {
+            "message_count": 0,
+            "compressed": false
+          }
+        },
+        {
+          "step_type": "sufficiency_evaluated",
+          "status": "COMPLETED",
+          "duration_ms": 0,
+          "input": "那这个级别P2恢复时间呢？",
+          "output": {
+            "chain": "L2",
+            "chunk_count": 0,
+            "avg_score": 0.0,
+            "is_sufficient": false,
+            "confidence": 1.0,
+            "reasoning": "未检索到任何相关文档"
+          }
+        },
+        {
+          "step_type": "question_rewritten",
+          "status": "COMPLETED",
+          "duration_ms": 400,
+          "input": "那这个级别P2恢复时间呢？",
+          "output": {
+            "rewritten": "P2级别故障的恢复时间要求是什么？"
+          }
+        },
+        {
+          "step_type": "intent_recognized",
+          "status": "COMPLETED",
+          "duration_ms": 698,
+          "input": "那这个级别P2恢复时间呢？",
+          "output": {
+            "intent": "knowledge_qa"
+          }
+        },
+        {
+          "step_type": "retrieval_completed",
+          "status": "COMPLETED",
+          "duration_ms": 172,
+          "input": "P2级别故障的恢复时间要求是什么？",
+          "output": {
+            "chunk_count": 0,
+            "avg_score": 0.0
+          }
+        },
+        {
+          "step_type": "memory_write",
+          "status": "COMPLETED",
+          "duration_ms": 3,
+          "input": "",
+          "output": {
+            "written": "user + assistant"
+          }
+        },
+        {
+          "step_type": "answer_generated",
+          "status": "COMPLETED",
+          "duration_ms": 1897,
+          "input": "那这个级别P2恢复时间呢？",
+          "output": {
+            "chain": "L2",
+            "answer_length": 376,
+            "has_sources": false,
+            "source_count": 0,
+            "is_fallback": true,
+            "quality_score": 20
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q21",
+    "category": "L3_multi",
+    "question_original": "2026年9月普通住宿两晚、完整差旅两天，同时领取餐补和交通补贴，按标准最多合计多少？采用哪个版本？",
+    "question_actual": "请分析2026年9月普通住宿两晚、完整差旅两天，同时领取餐补和交通补贴，按标准最多合计多少？采用哪个版本？",
+    "expected_answer": "420×2+85×2+40×2=1090元，FIN-2026.3。",
+    "expected_sources": [
+      "02_travel_expense.docx",
+      "09_archived_expense.txt"
+    ],
+    "required_facts": [
+      "1090",
+      "FIN-2026.3"
+    ],
+    "required_facts_hit": 1,
+    "required_facts_total": 2,
+    "fact_check": "partial",
+    "source_precision": 0.5,
+    "source_recall": 1.0,
+    "context_priming": [],
+    "conversation_id": 40,
+    "http": 200,
+    "success": true,
+    "routed": [
+      "reasoning"
+    ],
+    "actual_chain": "L3",
+    "first_token_ms": 5756.2,
+    "end_ms": 5756.4,
+    "elapsed_ms": 5784.6,
+    "delta_events": 1,
+    "answer": "## 结论\n\n2026年9月，普通住宿两晚 + 完整差旅两天，同时领取餐补和交通补贴，按标准**最多合计 1,090 元**，执行版本为 **FIN-2026.3**。\n\n## 分项计算\n\n| 项目 | 标准 | 数量 | 金额 |\n|---|---|---:|---:|\n| 餐补 | 85 元/天 | 2 天 | 170 元 |\n| 交通补贴（含市内交通） | 40 元/天 | 2 天 | 80 元 |\n| 普通住宿 | 420 元/晚（上限） | 2 晚 | 840 元 |\n| **合计** |  |  | **1,090 元** |\n\n计算式：85×2 + 40×2 + 420×2 = 170 + 80 + 840 = **1,090 元**。\n\n## 适用版本\n\n- 规范名称：《云岬智造 差旅报销规范》\n- 文号：**FIN-2026.3**\n- 生效日期：2026-08-01（替代旧版 FIN-2025.1）\n- 因此 2026 年 9 月执行 FIN-2026.3。\n\n## 说明与提示\n\n1. 餐补、交通补贴按完整差旅日核算，**不需餐饮发票**。\n2. 住宿 840 元为两晚**上限**；如超标，须财务负责人书面批准，超标部分不纳入上述“按标准最多合计”。\n3. 知识库对“住店期间补贴是否全额发放”未另作区分或扣减规定，也未列明其他领取条件；上述合计按规范未作扣减的口径计算，建议以财务部门实际解释为准。",
+    "answer_chars": 618,
+    "source_files": [
+      "02_travel_expense.docx",
+      "09_archived_expense.txt",
+      "01_employee_policy.md",
+      "10_operations_reference.md"
+    ],
+    "source_doc_ids": [
+      "3",
+      "9",
+      "2",
+      "10"
+    ],
+    "end_count": 1,
+    "saved_count": 1,
+    "error_count": 0,
+    "persisted_id": 108,
+    "qa_log_id": 33,
+    "persisted_matches_end": true,
+    "trace": {
+      "run_id": "a2e0773f-45dc-404e-9c3b-bc0da82e77bb",
+      "status": "COMPLETED",
+      "steps": [
+        {
+          "step_type": "intent_recognized",
+          "status": "COMPLETED",
+          "duration_ms": 749,
+          "input": "请分析2026年9月普通住宿两晚、完整差旅两天，同时领取餐补和交通补贴，按标准最多合计多少？采用哪个版本？",
+          "output": {
+            "intent": "reasoning"
+          }
+        },
+        {
+          "step_type": "memory_read",
+          "status": "COMPLETED",
+          "duration_ms": 1,
+          "input": "",
+          "output": {
+            "message_count": 0,
+            "compressed": false
+          }
+        },
+        {
+          "step_type": "sufficiency_evaluated",
+          "status": "COMPLETED",
+          "duration_ms": 0,
+          "input": "差旅费报销标准中，完整差旅两天和普通住宿两晚的标准如何规定？",
+          "output": {
+            "chain": "L3",
+            "chunk_count": 3,
+            "avg_score": 0.536,
+            "is_sufficient": true,
+            "confidence": 0.85,
+            "reasoning": "检索到3个相关结果，置信度良好"
+          }
+        },
+        {
+          "step_type": "retrieval_completed",
+          "status": "COMPLETED",
+          "duration_ms": 175,
+          "input": "差旅费报销标准中，完整差旅两天和普通住宿两晚的标准如何规定？",
+          "output": {
+            "chunk_count": 3,
+            "avg_score": 0.536
+          }
+        },
+        {
+          "step_type": "sufficiency_evaluated",
+          "status": "COMPLETED",
+          "duration_ms": 0,
+          "input": "餐补和交通补贴（含市内交通）的领取条件、日标准及住店期间是否全额发放如何规定？",
+          "output": {
+            "chain": "L3",
+            "chunk_count": 3,
+            "avg_score": 0.382,
+            "is_sufficient": false,
+            "confidence": 0.8,
+            "reasoning": "大部分检索结果相似度较低（2/3低于阈值）"
+          }
+        },
+        {
+          "step_type": "retrieval_completed",
+          "status": "COMPLETED",
+          "duration_ms": 157,
+          "input": "餐补和交通补贴（含市内交通）的领取条件、日标准及住店期间是否全额发放如何规定？",
+          "output": {
+            "chunk_count": 3,
+            "avg_score": 0.382
+          }
+        },
+        {
+          "step_type": "retrieval_completed",
+          "status": "COMPLETED",
+          "duration_ms": 165,
+          "input": "2026年9月执行的差旅费标准是哪个版本（文号/发布日期）？",
+          "output": {
+            "chunk_count": 3,
+            "avg_score": 0.372
+          }
+        },
+        {
+          "step_type": "sufficiency_evaluated",
+          "status": "COMPLETED",
+          "duration_ms": 0,
+          "input": "2026年9月执行的差旅费标准是哪个版本（文号/发布日期）？",
+          "output": {
+            "chain": "L3",
+            "chunk_count": 3,
+            "avg_score": 0.372,
+            "is_sufficient": false,
+            "confidence": 0.8,
+            "reasoning": "大部分检索结果相似度较低（2/3低于阈值）"
+          }
+        },
+        {
+          "step_type": "memory_write",
+          "status": "COMPLETED",
+          "duration_ms": 4,
+          "input": "",
+          "output": {
+            "written": "user + assistant"
+          }
+        },
+        {
+          "step_type": "answer_generated",
+          "status": "COMPLETED",
+          "duration_ms": 1691,
+          "input": "请分析2026年9月普通住宿两晚、完整差旅两天，同时领取餐补和交通补贴，按标准最多合计多少？采用哪个版本？",
+          "output": {
+            "chain": "L3",
+            "answer_length": 618,
+            "has_sources": true,
+            "source_count": 4,
+            "is_fallback": false,
+            "quality_score": 100
+          }
+        }
+      ]
+    }
+  }
+]

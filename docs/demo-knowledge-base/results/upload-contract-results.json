@@ -1,0 +1,115 @@
+[
+  {
+    "case": "05_incident_runbook.pptx",
+    "http": 415,
+    "before": {
+      "docs": 11,
+      "chunks": 10,
+      "vectors": 10
+    },
+    "after": {
+      "docs": 11,
+      "chunks": 10,
+      "vectors": 10
+    },
+    "no_doc_or_vector_created": true
+  },
+  {
+    "case": "06_product_specs.xlsx",
+    "http": 415,
+    "before": {
+      "docs": 11,
+      "chunks": 10,
+      "vectors": 10
+    },
+    "after": {
+      "docs": 11,
+      "chunks": 10,
+      "vectors": 10
+    },
+    "no_doc_or_vector_created": true
+  },
+  {
+    "case": "07_inventory.csv",
+    "http": 415,
+    "before": {
+      "docs": 11,
+      "chunks": 10,
+      "vectors": 10
+    },
+    "after": {
+      "docs": 11,
+      "chunks": 10,
+      "vectors": 10
+    },
+    "no_doc_or_vector_created": true
+  },
+  {
+    "case": "extension-probe.doc",
+    "http": 415,
+    "not_claimed_real_legacy_doc": true,
+    "no_doc_or_vector_created": true
+  },
+  {
+    "case": "empty.txt",
+    "http": 400,
+    "not_claimed_real_legacy_doc": false,
+    "no_doc_or_vector_created": true
+  },
+  {
+    "case": "../unsafe.txt",
+    "http": 400,
+    "not_claimed_real_legacy_doc": false,
+    "no_doc_or_vector_created": true
+  },
+  {
+    "case": "blocked",
+    "error_type": "ChunkedEncodingError",
+    "line": 939
+  },
+  {
+    "case": "multipart_51_MiB_stream_headers",
+    "http": 413,
+    "response_body_completed": false,
+    "no_doc_or_vector_created": true,
+    "applied_config_limit": "50MB default"
+  },
+  {
+    "case": "python_private_unsupported",
+    "http": 415,
+    "no_doc_or_vector_created": true
+  },
+  {
+    "case": "valid_uppercase_JPG",
+    "status": "COMPLETED",
+    "doc_id": 12,
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "ocr_fact_verified": true,
+    "after": {
+      "docs": 12,
+      "chunks": 11,
+      "vectors": 11
+    }
+  },
+  {
+    "case": "blank_OCR",
+    "status": "FAILED",
+    "python_http": 422,
+    "no_error_placeholder_vector": true
+  },
+  {
+    "case": "complete",
+    "passed": true,
+    "initial": {
+      "docs": 11,
+      "chunks": 10,
+      "vectors": 10
+    },
+    "final": {
+      "docs": 13,
+      "chunks": 11,
+      "vectors": 11
+    }
+  }
+]

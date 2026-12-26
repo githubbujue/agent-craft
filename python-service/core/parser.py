@@ -10,6 +10,7 @@ from PIL import Image
 import pytesseract
 from core.text_splitter import AdaptiveChunker, create_chunker
 from core.config import config
+from core.upload_contract import document_extension, usable_documents, EmptyDocument
 
 # 配置日志
 logger = config.logger
@@ -100,6 +101,7 @@ class DocumentParser:
         根据文件扩展名选择合适的加载器解析文档，并切分文本。
         支持本地路径和 HTTP/HTTPS URL。
         """
+        ext = document_extension(file_path)
         # 检测是否为 URL(支持带或不带协议头)
         is_url = file_path.startswith(('http://', 'https://')) or \
                  (not os.path.exists(file_path) and 
@@ -117,48 +119,18 @@ class DocumentParser:
                     if not download_url.startswith(('http://', 'https://')):
                         download_url = 'https://' + download_url
                     
-                    response = requests.get(download_url, stream=True, timeout=30)
-                    response.raise_for_status()
-                    
-                    # 推断扩展名，优先从 URL 获取，如果没有则尝试从 Content-Type 或 Content-Disposition 获取
-                    # 简单起见，这里假设 URL 包含扩展名
-                    ext = os.path.splitext(file_path)[1].lower()
-                    if not ext:
-                        # 尝试从 Content-Type 推断
-                        content_type = response.headers.get('Content-Type', '').lower()
-                        if 'pdf' in content_type:
-                            ext = '.pdf'
-                        elif 'word' in content_type:
-                            ext = '.docx'
-                        elif 'markdown' in content_type:
-                            ext = '.md'
-                        elif 'image' in content_type:
-                            # 图片类型
-                            if 'png' in content_type:
-                                ext = '.png'
-                            elif 'jpeg' in content_type or 'jpg' in content_type:
-                                ext = '.jpg'
-                            elif 'gif' in content_type:
-                                ext = '.gif'
-                            elif 'bmp' in content_type:
-                                ext = '.bmp'
-                            else:
-                                ext = '.png'  # 默认使用png
-                        else:
-                            ext = '.txt'
-
-                    temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=ext)
-                    for chunk in response.iter_content(chunk_size=8192):
-                        temp_file.write(chunk)
-                    temp_file.close()
-                    target_path = temp_file.name
+                    with requests.get(download_url, stream=True, timeout=30) as response:
+                        response.raise_for_status()
+                        with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as temp_file:
+                            target_path = temp_file.name
+                            for chunk in response.iter_content(chunk_size=8192):
+                                temp_file.write(chunk)
                 except Exception as e:
                     raise Exception(f"Failed to download file from URL: {e}")
             else:
                 if not os.path.exists(file_path):
                     raise FileNotFoundError(f"File not found: {file_path}")
 
-            ext = os.path.splitext(target_path)[1].lower()
             
             if ext == '.pdf':
                 loader = PyPDFLoader(target_path)
@@ -180,16 +152,7 @@ class DocumentParser:
                     # 检查Tesseract是否可用
                     if not tesseract_available:
                         logger.warning("Tesseract OCR is not available. Image OCR functionality is disabled.")
-                        # 返回一个包含错误信息的文档
-                        documents = [Document(
-                            page_content="图片OCR处理失败: Tesseract OCR未安装或不可用",
-                            metadata={
-                                "source": target_path,
-                                "page": 1,
-                                "file_type": "image",
-                                "error": "Tesseract OCR is not available"
-                            }
-                        )]
+                        raise EmptyDocument('OCR unavailable')
                     else:
                         image = Image.open(target_path)
 
@@ -251,8 +214,7 @@ class DocumentParser:
 
                         # 最终检查
                         if not ocr_text or not ocr_text.strip():
-                            ocr_text = "图片中未识别到文字"
-                            logger.warning("No text detected in image")
+                            raise EmptyDocument('OCR detected no text')
                         else:
                             logger.info(f"OCR completed successfully. Text length: {len(ocr_text)}")
 
@@ -266,24 +228,17 @@ class DocumentParser:
                                 "ocr_errors": ocr_errors if ocr_errors else None
                             }
                         )]
-                except Exception as e:
-                    logger.error(f"Failed to OCR image {target_path}: {e}")
-                    # 返回一个包含错误信息的文档，而不是抛出异常
-                    documents = [Document(
-                        page_content=f"图片OCR处理失败: {str(e)}",
-                        metadata={
-                            "source": target_path,
-                            "page": 1,
-                            "file_type": "image",
-                            "error": str(e)
-                        }
-                    )]
+                except EmptyDocument:
+                    raise
+                except Exception:
+                    logger.warning("Image OCR failed")
+                    raise EmptyDocument('OCR failed') from None
             else:
                 raise ValueError(f"Unsupported file type: {ext}")
 
             # 使用自适应切分器进行文档切分
-            chunks = self.chunker.split_documents(documents)
-            return chunks
+            chunks = self.chunker.split_documents(usable_documents(documents))
+            return usable_documents(chunks)
 
         finally:
             # 清理临时文件

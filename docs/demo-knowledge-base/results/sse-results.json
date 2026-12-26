@@ -1,0 +1,243 @@
+{
+  "scope": {
+    "schema": "agentcraft_demo",
+    "mysql_port": 33319,
+    "redis_port": 36380,
+    "base": "http://127.0.0.1:13000",
+    "java_url": "http://127.0.0.1:18081",
+    "python_url": "http://127.0.0.1:18001"
+  },
+  "mode": "real_isolated_sse",
+  "concurrency": 4,
+  "question": "你好！",
+  "cases": [
+    {
+      "case": "parallel-1",
+      "conversation_id": 15,
+      "http": 200,
+      "ttft_ms": 1345.39,
+      "total_ms": 1382.51,
+      "token_events": 1,
+      "end_count": 1,
+      "saved_ids": [
+        40
+      ],
+      "error_count": 0,
+      "route": "chitchat",
+      "disconnect_requested": null,
+      "disconnect_observed": false,
+      "content_type_sse": true,
+      "persistence": {
+        "user_count": 1,
+        "assistant_count": 1,
+        "assistant_ids": [
+          40
+        ],
+        "qa_count": 1,
+        "qa_message_ids": [
+          40
+        ],
+        "message_answer_match": true
+      },
+      "passed": true
+    },
+    {
+      "case": "parallel-2",
+      "conversation_id": 16,
+      "http": 200,
+      "ttft_ms": 2344.79,
+      "total_ms": 2373.19,
+      "token_events": 1,
+      "end_count": 1,
+      "saved_ids": [
+        42
+      ],
+      "error_count": 0,
+      "route": "chitchat",
+      "disconnect_requested": null,
+      "disconnect_observed": false,
+      "content_type_sse": true,
+      "persistence": {
+        "user_count": 1,
+        "assistant_count": 1,
+        "assistant_ids": [
+          42
+        ],
+        "qa_count": 1,
+        "qa_message_ids": [
+          42
+        ],
+        "message_answer_match": true
+      },
+      "passed": true
+    },
+    {
+      "case": "parallel-3",
+      "conversation_id": 17,
+      "http": 200,
+      "ttft_ms": 1957.51,
+      "total_ms": 1990.15,
+      "token_events": 1,
+      "end_count": 1,
+      "saved_ids": [
+        41
+      ],
+      "error_count": 0,
+      "route": "chitchat",
+      "disconnect_requested": null,
+      "disconnect_observed": false,
+      "content_type_sse": true,
+      "persistence": {
+        "user_count": 1,
+        "assistant_count": 1,
+        "assistant_ids": [
+          41
+        ],
+        "qa_count": 1,
+        "qa_message_ids": [
+          41
+        ],
+        "message_answer_match": true
+      },
+      "passed": true
+    },
+    {
+      "case": "parallel-4",
+      "conversation_id": 18,
+      "http": 200,
+      "ttft_ms": 893.9,
+      "total_ms": 924.42,
+      "token_events": 1,
+      "end_count": 1,
+      "saved_ids": [
+        39
+      ],
+      "error_count": 0,
+      "route": "chitchat",
+      "disconnect_requested": null,
+      "disconnect_observed": false,
+      "content_type_sse": true,
+      "persistence": {
+        "user_count": 1,
+        "assistant_count": 1,
+        "assistant_ids": [
+          39
+        ],
+        "qa_count": 1,
+        "qa_message_ids": [
+          39
+        ],
+        "message_answer_match": true
+      },
+      "passed": true
+    },
+    {
+      "case": "disconnect",
+      "conversation_id": 19,
+      "http": 200,
+      "ttft_ms": 1027.32,
+      "total_ms": 1027.42,
+      "token_events": 1,
+      "end_count": 0,
+      "saved_ids": [],
+      "error_count": 0,
+      "route": "chitchat",
+      "disconnect_requested": "token",
+      "disconnect_observed": true,
+      "content_type_sse": true,
+      "persistence_after_settle": {
+        "user_count": 1,
+        "assistant_count": 1,
+        "assistant_ids": [
+          44
+        ],
+        "qa_count": 1,
+        "qa_message_ids": [
+          44
+        ],
+        "message_answer_match": true
+      },
+      "passed": true,
+      "disconnect_persistence_interpretation": "completed_server_side"
+    },
+    {
+      "case": "post_disconnect_recovery",
+      "conversation_id": 20,
+      "http": 200,
+      "ttft_ms": 901.21,
+      "total_ms": 941.97,
+      "token_events": 1,
+      "end_count": 1,
+      "saved_ids": [
+        46
+      ],
+      "error_count": 0,
+      "route": "chitchat",
+      "disconnect_requested": null,
+      "disconnect_observed": false,
+      "content_type_sse": true,
+      "persistence": {
+        "user_count": 1,
+        "assistant_count": 1,
+        "assistant_ids": [
+          46
+        ],
+        "qa_count": 1,
+        "qa_message_ids": [
+          46
+        ],
+        "message_answer_match": true
+      },
+      "passed": true
+    },
+    {
+      "case": "missing-token",
+      "http": 403,
+      "conversation_id": 21,
+      "persistence": {
+        "user_count": 0,
+        "assistant_count": 0,
+        "assistant_ids": [],
+        "qa_count": 0,
+        "qa_message_ids": [],
+        "message_answer_match": false
+      },
+      "passed": true
+    },
+    {
+      "case": "malformed-token",
+      "http": 401,
+      "conversation_id": 21,
+      "persistence": {
+        "user_count": 0,
+        "assistant_count": 0,
+        "assistant_ids": [],
+        "qa_count": 0,
+        "qa_message_ids": [],
+        "message_answer_match": false
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "isolation_verified_api_login_migrated_exact_fixture": true,
+  "concurrent_pass": true,
+  "parallel_latency_ms": {
+    "ttft_ms": {
+      "p50": 1651.45,
+      "p95": 2344.79,
+      "n": 4
+    },
+    "total_ms": {
+      "p50": 1686.33,
+      "p95": 2373.19,
+      "n": 4
+    }
+  },
+  "qa_log_scope_integrity": {
+    "orphan_count": 0,
+    "actual_count": 6,
+    "expected_count": 6
+  },
+  "cleanup_verified": true
+}

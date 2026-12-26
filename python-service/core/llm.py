@@ -415,7 +415,7 @@ class LLMService:
 
     def generate_stream(self, prompt: str, temperature: float = 0.7,
                         max_tokens: int = 150,
-                        fallback_text: str = "抱歉，我暂时无法回答这个问题。") -> Generator[str, None, None]:
+                        fallback_text: str = "抱歉，我暂时无法回答这个问题。", *, strict: bool = False) -> Generator[str, None, None]:
         """流式文本生成（闲聊等"直接给 prompt 生成"的场景）
 
         与 get_answer_stream 的区别:
@@ -431,6 +431,8 @@ class LLMService:
 
         if not self.llm:
             config.logger.info(f"LLM generate_stream completed in {time.time() - start_time:.4f}s (no API key)")
+            if strict:
+                raise RuntimeError("LLM stream unavailable")
             if fallback_text:
                 yield fallback_text
             return
@@ -444,17 +446,26 @@ class LLMService:
                 options["extra_body"] = {"enable_thinking": False}
             chain = simple_prompt | self.llm.bind(**options) | StrOutputParser()
             first_token_at = None
+            has_content = False
             for chunk in chain.stream({"input": prompt}):
                 if not chunk:
                     continue
                 if first_token_at is None:
                     first_token_at = time.time() - start_time
+                if strict:
+                    has_content = has_content or bool(chunk.strip())
                 yield chunk
+            if strict and not has_content:
+                raise RuntimeError("LLM stream produced no answer")
             config.logger.info(
                 f"LLM generate_stream completed in {time.time() - start_time:.4f}s "
                 f"(首 token {first_token_at:.4f}s)" if first_token_at is not None
                 else f"LLM generate_stream completed in {time.time() - start_time:.4f}s (无 token)")
         except Exception as e:
+            if strict:
+                # Do not expose provider errors, or turn a partial response into success.
+                config.logger.warning("Strict LLM stream failed")
+                raise RuntimeError("LLM stream failed") from None
             # fallback_text 为空字符串表示"调用方自己兜底": 例如报告解读场景,
             # 报告数据已先行下发, 这里静默跳过即可, 不应把错误话术拼进报告
             config.logger.error(f"LLM generate_stream Error: {e}")

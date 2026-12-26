@@ -1,0 +1,486 @@
+[
+  {
+    "id": "Q04",
+    "variant": "direct",
+    "query": "VPN出现E-217表示什么？",
+    "context": "",
+    "rewritten_query": "VPN出现E-217表示什么？",
+    "expected_sources": [
+      "04_it_faq.txt"
+    ],
+    "candidate_sources": [
+      "04_it_faq.txt"
+    ],
+    "ranked_sources": [
+      "04_it_faq.txt"
+    ],
+    "candidate_chunk_count": 1,
+    "result_chunk_count": 1,
+    "hit_at_5": 1,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "elapsed_ms": 291.2,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.508
+        },
+        "duration_ms": 291.28003120422363,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "variant": "rewrite_rerank",
+    "query": "VPN出现E-217表示什么？",
+    "context": "",
+    "rewritten_query": "VPN错误代码E-217表示什么意思？",
+    "expected_sources": [
+      "04_it_faq.txt"
+    ],
+    "candidate_sources": [
+      "04_it_faq.txt"
+    ],
+    "ranked_sources": [
+      "04_it_faq.txt"
+    ],
+    "candidate_chunk_count": 1,
+    "result_chunk_count": 1,
+    "hit_at_5": 1,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "elapsed_ms": 607.5,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "question_rewritten",
+        "output": {
+          "rewritten": "VPN错误代码E-217表示什么意思？"
+        },
+        "duration_ms": 441.4989948272705,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.534
+        },
+        "duration_ms": 165.78388214111328,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "rerank_completed",
+        "output": {
+          "candidates": 1,
+          "kept": 1
+        },
+        "duration_ms": 0.0,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "variant": "rewrite_rerank",
+    "query": "Gold客户P1首次响应时限是多少？",
+    "context": "",
+    "rewritten_query": "Gold客户P1级别工单的首次响应时限是多少？",
+    "expected_sources": [
+      "03_support_sla.pdf"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 581.6,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "question_rewritten",
+        "output": {
+          "rewritten": "Gold客户P1级别工单的首次响应时限是多少？"
+        },
+        "duration_ms": 419.055700302124,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 163.2401943206787,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "variant": "direct",
+    "query": "Gold客户P1首次响应时限是多少？",
+    "context": "",
+    "rewritten_query": "Gold客户P1首次响应时限是多少？",
+    "expected_sources": [
+      "03_support_sla.pdf"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 165.0,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 165.14158248901367,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "variant": "direct",
+    "query": "那它的标准功耗呢？",
+    "context": "用户: CC-GW240最多支持多少节点？\nAI: 128个节点。",
+    "rewritten_query": "那它的标准功耗呢？",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 165.3,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 164.4587516784668,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "variant": "rewrite_rerank",
+    "query": "那它的标准功耗呢？",
+    "context": "用户: CC-GW240最多支持多少节点？\nAI: 128个节点。",
+    "rewritten_query": "CC-GW240的标准功耗是多少？",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 586.4,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "question_rewritten",
+        "output": {
+          "rewritten": "CC-GW240的标准功耗是多少？"
+        },
+        "duration_ms": 410.3715419769287,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 174.96824264526367,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "variant": "rewrite_rerank",
+    "query": "那这个级别P2恢复时间呢？",
+    "context": "用户: Gold客户P1响应时间是多少？\nAI: 15分钟。",
+    "rewritten_query": "Gold客户P2级别问题的恢复时间是多少？",
+    "expected_sources": [
+      "03_support_sla.pdf"
+    ],
+    "candidate_sources": [
+      "03_support_sla.pdf"
+    ],
+    "ranked_sources": [
+      "03_support_sla.pdf"
+    ],
+    "candidate_chunk_count": 1,
+    "result_chunk_count": 1,
+    "hit_at_5": 1,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "elapsed_ms": 677.8,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "question_rewritten",
+        "output": {
+          "rewritten": "Gold客户P2级别问题的恢复时间是多少？"
+        },
+        "duration_ms": 522.1633911132812,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.473
+        },
+        "duration_ms": 154.60634231567383,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "rerank_completed",
+        "output": {
+          "candidates": 1,
+          "kept": 1
+        },
+        "duration_ms": 1.0044574737548828,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "variant": "direct",
+    "query": "那这个级别P2恢复时间呢？",
+    "context": "用户: Gold客户P1响应时间是多少？\nAI: 15分钟。",
+    "rewritten_query": "那这个级别P2恢复时间呢？",
+    "expected_sources": [
+      "03_support_sla.pdf"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 152.8,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 152.85658836364746,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "variant": "direct",
+    "query": "还没恢复，进度要隔多久更新？",
+    "context": "用户: 发生P1事故时第一步做什么？\nAI: 确认影响范围，5分钟内创建事故编号。",
+    "rewritten_query": "还没恢复，进度要隔多久更新？",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 184.0,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 184.0987205505371,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "variant": "rewrite_rerank",
+    "query": "还没恢复，进度要隔多久更新？",
+    "context": "用户: 发生P1事故时第一步做什么？\nAI: 确认影响范围，5分钟内创建事故编号。",
+    "rewritten_query": "P1事故尚未恢复期间，事故进度应按照什么时间间隔进行更新？",
+    "expected_sources": [
+      "10_operations_reference.md"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 754.4,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "question_rewritten",
+        "output": {
+          "rewritten": "P1事故尚未恢复期间，事故进度应按照什么时间间隔进行更新？"
+        },
+        "duration_ms": 625.6496906280518,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 128.4792423248291,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "variant": "rewrite_rerank",
+    "query": "还是报错我该找哪个队列？",
+    "context": "用户: VPN报E-217怎么处理？\nAI: 先重新同步设备证书，再重启客户端。",
+    "rewritten_query": "VPN报错 E-217 重新同步设备证书并重启客户端后仍然报错，应该联系哪个技术支持队列或部门处理？",
+    "expected_sources": [
+      "04_it_faq.txt"
+    ],
+    "candidate_sources": [
+      "04_it_faq.txt"
+    ],
+    "ranked_sources": [
+      "04_it_faq.txt"
+    ],
+    "candidate_chunk_count": 1,
+    "result_chunk_count": 1,
+    "hit_at_5": 1,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "elapsed_ms": 525.9,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "question_rewritten",
+        "output": {
+          "rewritten": "VPN报错 E-217 重新同步设备证书并重启客户端后仍然报错，应该联系哪个技术支持队列或部门处理？"
+        },
+        "duration_ms": 377.2430419921875,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.739
+        },
+        "duration_ms": 148.43010902404785,
+        "status": "COMPLETED",
+        "error": null
+      },
+      {
+        "step": "rerank_completed",
+        "output": {
+          "candidates": 1,
+          "kept": 1
+        },
+        "duration_ms": 0.0,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "variant": "direct",
+    "query": "还是报错我该找哪个队列？",
+    "context": "用户: VPN报E-217怎么处理？\nAI: 先重新同步设备证书，再重启客户端。",
+    "rewritten_query": "还是报错我该找哪个队列？",
+    "expected_sources": [
+      "04_it_faq.txt"
+    ],
+    "candidate_sources": [],
+    "ranked_sources": [],
+    "candidate_chunk_count": 0,
+    "result_chunk_count": 0,
+    "hit_at_5": 0,
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0,
+    "elapsed_ms": 142.3,
+    "success": true,
+    "fallback": [],
+    "steps": [
+      {
+        "step": "retrieval_completed",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        },
+        "duration_ms": 141.51334762573242,
+        "status": "COMPLETED",
+        "error": null
+      }
+    ]
+  }
+]

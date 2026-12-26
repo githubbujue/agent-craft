@@ -1,0 +1,13 @@
+﻿id,variant,query,rewritten_query,expected_sources,candidate_sources,ranked_sources,candidate_chunk_count,result_chunk_count,hit_at_5,recall_at_5,mrr_at_5,elapsed_ms,success,fallback
+Q04,direct,VPN出现E-217表示什么？,VPN出现E-217表示什么？,['04_it_faq.txt'],['04_it_faq.txt'],['04_it_faq.txt'],1,1,1,1.0,1.0,291.2,True,[]
+Q04,rewrite_rerank,VPN出现E-217表示什么？,VPN错误代码E-217表示什么意思？,['04_it_faq.txt'],['04_it_faq.txt'],['04_it_faq.txt'],1,1,1,1.0,1.0,607.5,True,[]
+Q05,rewrite_rerank,Gold客户P1首次响应时限是多少？,Gold客户P1级别工单的首次响应时限是多少？,['03_support_sla.pdf'],[],[],0,0,0,0.0,0,581.6,True,[]
+Q05,direct,Gold客户P1首次响应时限是多少？,Gold客户P1首次响应时限是多少？,['03_support_sla.pdf'],[],[],0,0,0,0.0,0,165.0,True,[]
+Q13,direct,那它的标准功耗呢？,那它的标准功耗呢？,['10_operations_reference.md'],[],[],0,0,0,0.0,0,165.3,True,[]
+Q13,rewrite_rerank,那它的标准功耗呢？,CC-GW240的标准功耗是多少？,['10_operations_reference.md'],[],[],0,0,0,0.0,0,586.4,True,[]
+Q14,rewrite_rerank,那这个级别P2恢复时间呢？,Gold客户P2级别问题的恢复时间是多少？,['03_support_sla.pdf'],['03_support_sla.pdf'],['03_support_sla.pdf'],1,1,1,1.0,1.0,677.8,True,[]
+Q14,direct,那这个级别P2恢复时间呢？,那这个级别P2恢复时间呢？,['03_support_sla.pdf'],[],[],0,0,0,0.0,0,152.8,True,[]
+Q15,direct,还没恢复，进度要隔多久更新？,还没恢复，进度要隔多久更新？,['10_operations_reference.md'],[],[],0,0,0,0.0,0,184.0,True,[]
+Q15,rewrite_rerank,还没恢复，进度要隔多久更新？,P1事故尚未恢复期间，事故进度应按照什么时间间隔进行更新？,['10_operations_reference.md'],[],[],0,0,0,0.0,0,754.4,True,[]
+Q16,rewrite_rerank,还是报错我该找哪个队列？,VPN报错 E-217 重新同步设备证书并重启客户端后仍然报错，应该联系哪个技术支持队列或部门处理？,['04_it_faq.txt'],['04_it_faq.txt'],['04_it_faq.txt'],1,1,1,1.0,1.0,525.9,True,[]
+Q16,direct,还是报错我该找哪个队列？,还是报错我该找哪个队列？,['04_it_faq.txt'],[],[],0,0,0,0.0,0,142.3,True,[]

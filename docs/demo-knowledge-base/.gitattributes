@@ -1,0 +1,7 @@
+# Keep generated binary fixtures byte-identical to the tested corpus.
+upload/*.pdf binary
+upload/*.docx binary
+upload/*.pptx binary
+upload/*.xlsx binary
+upload/*.png binary
+upload/*.jpg binary
