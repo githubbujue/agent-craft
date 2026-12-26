@@ -3,6 +3,7 @@ package com.demo.aiknowledge.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import java.time.LocalDateTime;
 
@@ -20,4 +21,10 @@ public class Message {
     private String feedbackType; // 反馈类型（like/dislike）
     private LocalDateTime feedbackTime; // 反馈时间
     private LocalDateTime createTime;
+
+    /** Exact decimal id for browser feedback, including values beyond JS safe integer range. */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    public String getPersistedMessageId() {
+        return id == null ? null : id.toString();
+    }
 }

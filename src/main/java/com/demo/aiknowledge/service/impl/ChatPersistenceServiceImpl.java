@@ -58,16 +58,23 @@ public class ChatPersistenceServiceImpl implements ChatPersistenceService {
         aiMsg.setSources(sourcesJson);
         aiMsg.setTaskType(taskType);
         aiMsg.setCreateTime(LocalDateTime.now());
-        messageMapper.insert(aiMsg);
+        if (messageMapper.insert(aiMsg) != 1 || aiMsg.getId() == null || aiMsg.getId() <= 0) {
+            throw new IllegalStateException("Assistant message was not persisted with a generated id");
+        }
 
         conversationContextService.updateConversationContext(conversationId, userId, aiMsg);
 
         QaLog qaLog = new QaLog();
         qaLog.setUserId(userId);
+        qaLog.setMessageId(aiMsg.getId());
         qaLog.setQuestion(question);
         qaLog.setAnswer(answer);
         qaLog.setCreateTime(LocalDateTime.now());
-        qaLogMapper.insert(qaLog);
+        // Both inserts and the conversation update share this transaction.
+        // Never leave a saved assistant message without its exact QA log.
+        if (qaLogMapper.insert(qaLog) != 1) {
+            throw new IllegalStateException("Assistant QA log was not persisted");
+        }
 
         log.debug("Assistant message persisted - conversationId: {}, messageId: {}", conversationId, aiMsg.getId());
         return aiMsg;

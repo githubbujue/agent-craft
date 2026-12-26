@@ -1,6 +1,7 @@
 package com.demo.aiknowledge.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.demo.aiknowledge.common.ErrorCode;
 import com.demo.aiknowledge.common.SecurityUtils;
 import com.demo.aiknowledge.config.CacheConfig;
@@ -26,6 +27,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -186,43 +189,64 @@ public class ChatServiceImpl implements ChatService {
     @Override
     @Transactional
     public Message submitFeedback(Long messageId, String feedbackType) {
-        // 1. 查找消息
+        if (messageId == null || messageId <= 0
+                || (!"like".equals(feedbackType) && !"dislike".equals(feedbackType))) {
+            throw new BusinessException(ErrorCode.INVALID_PARAMS, "无效的消息或反馈类型");
+        }
+
         Message message = messageMapper.selectById(messageId);
         if (message == null) {
-            throw new RuntimeException("消息不存在");
+            throw new BusinessException(ErrorCode.INVALID_PARAMS, "消息不存在");
+        }
+        Long owner = SecurityUtils.getCurrentUserId();
+        // Same parent row lock as deletion and persistence: an owned assistant
+        // message cannot disappear during the two feedback updates.
+        conversationLifecycle.requireOwnedForUpdate(message.getConversationId(), owner);
+        if (!"assistant".equals(message.getRole())) {
+            throw new BusinessException(ErrorCode.INVALID_PARAMS, "只能反馈助手回答");
         }
 
-        // 1.1 归属校验: 消息所属会话必须属于当前登录用户（禁止对他人消息刷反馈）
-        Conversation conversation = conversationMapper.selectById(message.getConversationId());
-        if (conversation == null) {
-            throw new BusinessException(ErrorCode.INVALID_PARAMS, "会话不存在");
+        LocalDateTime now = LocalDateTime.now();
+        int changed = messageMapper.update(null, new LambdaUpdateWrapper<Message>()
+                .eq(Message::getId, messageId)
+                .eq(Message::getConversationId, message.getConversationId())
+                .eq(Message::getRole, "assistant")
+                .set(Message::getFeedbackType, feedbackType)
+                .set(Message::getFeedbackTime, now));
+        if (changed != 1) {
+            throw new BusinessException(ErrorCode.INVALID_PARAMS, "消息不存在或反馈未保存");
         }
-        SecurityUtils.checkOwnership(conversation.getUserId());
 
-        // 2. 更新反馈字段
+        // Match only the persisted assistant id AND its verified owner.
+        // NULL legacy associations intentionally remain NULL and unchanged.
+        int linked = qaLogMapper.update(null, new LambdaUpdateWrapper<QaLog>()
+                .eq(QaLog::getMessageId, messageId)
+                .eq(QaLog::getUserId, owner)
+                .set(QaLog::getFeedbackType, feedbackType)
+                .set(QaLog::getFeedbackTime, now));
+        if (linked > 1) {
+            throw new IllegalStateException("Multiple QA logs linked to one assistant message");
+        }
+        if (linked == 0) {
+            log.debug("No linked QA log changed for assistant messageId={}", messageId);
+        }
+
         message.setFeedbackType(feedbackType);
-        message.setFeedbackTime(LocalDateTime.now());
-        messageMapper.updateById(message);
-
-        // 3. 清除该会话的缓存，确保下次获取时从数据库读取最新数据
-        //    key 只传业务 id：前缀由 CacheService 统一加，必须与读取端拼法一致
+        message.setFeedbackTime(now);
+        // Do not publish an uncommitted feedback snapshot into conversation cache.
         String cacheKey = String.valueOf(message.getConversationId());
-        cacheService.delete(CacheConfig.CacheConstants.CACHE_CONVERSATION_CONTEXT, cacheKey);
-        log.debug("Cleared conversation context cache for conversationId: {}", message.getConversationId());
-
-        // 4. 如果是AI消息，同步更新QA日志的反馈
-        if ("assistant".equals(message.getRole())) {
-            QaLog qaLog = qaLogMapper.selectOne(new LambdaQueryWrapper<QaLog>()
-                    .eq(QaLog::getAnswer, message.getContent())
-                    .orderByDesc(QaLog::getCreateTime)
-                    .last("LIMIT 1"));
-            if (qaLog != null) {
-                qaLog.setFeedbackType(feedbackType);
-                qaLog.setFeedbackTime(LocalDateTime.now());
-                qaLogMapper.updateById(qaLog);
-            }
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    try {
+                        cacheService.delete(CacheConfig.CacheConstants.CACHE_CONVERSATION_CONTEXT, cacheKey);
+                    } catch (Exception e) {
+                        log.warn("Feedback cache invalidation failed - conversationId={}", cacheKey, e);
+                    }
+                }
+            });
         }
-
         return message;
     }
 }

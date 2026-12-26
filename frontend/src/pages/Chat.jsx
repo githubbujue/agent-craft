@@ -3,6 +3,7 @@ import Markdown from '../components/Markdown';
 import { useNavigate } from 'react-router-dom';
 import { chatAPI, knowledgeAPI } from '../api';
 import { TASK_TYPE_COLORS } from '../styles/palette';
+import { idFromHistory, idFromSaved, canSubmitFeedback } from '../utils/persistedMessageId';
 import './Chat.css';
 
 const TASK_TYPE_INFO = {
@@ -301,10 +302,15 @@ export default function Chat() {
     try {
       const response = await chatAPI.getMessages(conversationId);
       const messages = response.data || [];
-      const messagesWithFeedback = messages.map(msg => ({
-        ...msg,
-        feedbackType: msg.feedbackType || msg.feedback || null
-      }));
+      const messagesWithFeedback = messages.map(msg => {
+        const persistedMessageId = idFromHistory(msg);
+        return {
+          ...msg,
+          id: persistedMessageId || msg.id,
+          persistedMessageId,
+          feedbackType: msg.feedbackType || msg.feedback || null
+        };
+      });
       messagesWithFeedback.sort((a, b) => new Date(a.createTime) - new Date(b.createTime));
       setMessages(messagesWithFeedback);
     } catch (err) {
@@ -365,6 +371,7 @@ export default function Chat() {
       role: 'assistant',
       content: '',
       isStreaming: true,
+      persistedMessageId: null,
       processingStep: null,
       taskType: null,
       createTime: new Date().toISOString()
@@ -402,6 +409,7 @@ export default function Chat() {
         {
           onEvent: (evt) => {
             if (abortedRequests.has(requestId)) return;
+            const eventMessageId = liveMessageId;
             switch (evt.type) {
               case 'routed':
                 // 路由确定 → "理解中" 切 "生成中"
@@ -418,7 +426,7 @@ export default function Chat() {
                 if (streamedText.trim().length > 0) {
                   setProcessingStep(null);
                 }
-                setMessages(prev => prev.map(m => m.id === liveMessageId
+                setMessages(prev => prev.map(m => m.id === eventMessageId
                   ? { ...m, content: (m.content || '') + delta, isStreaming: true }
                   : m));
                 break;
@@ -432,7 +440,7 @@ export default function Chat() {
                   : (ec && typeof ec === 'object' ? (ec.answer || '') : '');
                 if (endText && endText.trim().length > 0) {
                   setProcessingStep(null);
-                  setMessages(prev => prev.map(m => m.id === liveMessageId
+                  setMessages(prev => prev.map(m => m.id === eventMessageId
                     ? {
                         ...m,
                         content: endText,
@@ -441,13 +449,13 @@ export default function Chat() {
                     : m));
                 }
                 if (ec && typeof ec === 'object' && Array.isArray(ec.sources)) {
-                  setMessages(prev => prev.map(m => m.id === liveMessageId
+                  setMessages(prev => prev.map(m => m.id === eventMessageId
                     ? { ...m, sources: JSON.stringify(ec.sources) } : m));
                 }
                 break;
               }
               case 'sources':
-                setMessages(prev => prev.map(m => m.id === liveMessageId
+                setMessages(prev => prev.map(m => m.id === eventMessageId
                   ? {
                       ...m,
                       sources: JSON.stringify(evt.sources || []),
@@ -455,16 +463,19 @@ export default function Chat() {
                     }
                   : m));
                 break;
-              case 'saved':
-                // 后端已落库: 用真实 messageId 替换临时 id（反馈/点赞依赖真实 id）
-                if (evt.messageId) {
-                  setMessages(prev => prev.map(m => m.id === liveMessageId
-                    ? { ...m, id: evt.messageId } : m));
-                  liveMessageId = evt.messageId;
+              case 'saved': {
+                // Only this event proves a database commit. Keep the exact decimal id.
+                const persistedMessageId = idFromSaved(evt);
+                if (persistedMessageId) {
+                  const previousId = liveMessageId;
+                  setMessages(prev => prev.map(m => m.id === previousId
+                    ? { ...m, id: persistedMessageId, persistedMessageId } : m));
+                  liveMessageId = persistedMessageId;
                 }
                 break;
+              }
               case 'error':
-                setMessages(prev => prev.map(m => m.id === liveMessageId
+                setMessages(prev => prev.map(m => m.id === eventMessageId
                   ? { ...m, content: evt.content || '抱歉，服务暂时不可用。' } : m));
                 break;
               default:
@@ -545,16 +556,17 @@ export default function Chat() {
   };
 
   const handleFeedback = async (messageId, type) => {
+    const target = messages.find(msg => msg.id === messageId);
+    if (!canSubmitFeedback(target)) return;
+    const persistedMessageId = target.persistedMessageId;
     try {
-      const response = await chatAPI.submitFeedback(messageId, type);
+      await chatAPI.submitFeedback(persistedMessageId, type);
 
       setMessages(prev => prev.map(msg =>
-        msg.id === messageId
+        msg.persistedMessageId === persistedMessageId
           ? { ...msg, feedbackType: type }
           : msg
       ));
-
-      console.log(`Feedback ${type} recorded for message ${messageId}`);
     } catch (err) {
       console.error('提交反馈失败:', err);
     }
@@ -798,7 +810,7 @@ export default function Chat() {
                           </>
                         )}
                       </div>
-                      {msg.role === 'assistant' && !msg.isStreaming && !msg.processingStep && (
+                      {canSubmitFeedback(msg) && (
                         <div className="message-feedback">
                           <button
                             className={`feedback-btn like ${msg.feedbackType === 'like' ? 'active' : ''}`}

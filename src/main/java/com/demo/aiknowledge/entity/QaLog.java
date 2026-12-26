@@ -12,6 +12,8 @@ public class QaLog {
     @TableId(type = IdType.AUTO)
     private Long id;
     private Long userId;
+    /** Exact assistant message association; null for legacy or standalone logs. */
+    private Long messageId;
     private String question;
     private String answer;
     private String feedbackType; // 反馈类型（like/dislike）

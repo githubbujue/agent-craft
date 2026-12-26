@@ -175,9 +175,12 @@ public class ChatStreamServiceImpl implements ChatStreamService {
             // ---- 4) 通知前端"已保存"（携带真实 messageId, 供前端替换临时 id）并关闭 ----
             if (!clientGone.get()) {
                 try {
-                    emitter.send(SseEmitter.event().data(objectMapper.writeValueAsString(
-                            Map.of("type", "saved",
-                                   "messageId", saved.getId() == null ? 0 : saved.getId()))));
+                    if (saved.getId() != null && saved.getId() > 0) {
+                        emitter.send(SseEmitter.event().data(objectMapper.writeValueAsString(
+                                Map.of("type", "saved",
+                                       "messageId", saved.getId(),
+                                       "persistedMessageId", saved.getPersistedMessageId()))));
+                    }
                     emitter.complete();
                 } catch (Exception e) {
                     log.info("SSE 收尾发送失败（客户端可能已断开）: {}", e.getMessage());

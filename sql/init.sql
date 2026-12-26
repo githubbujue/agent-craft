@@ -537,6 +537,11 @@ INSERT INTO `qa_log` VALUES (1,1,'你是谁？','抱歉，发生了一些错误�
 /*!40000 ALTER TABLE `qa_log` ENABLE KEYS */;
 UNLOCK TABLES;
 
+-- Stage 4: historical dump rows remain NULL; add exact assistant link after their INSERT.
+ALTER TABLE `qa_log`
+  ADD COLUMN `message_id` bigint DEFAULT NULL COMMENT '关联的助手消息ID; 历史未确认关联为NULL' AFTER `user_id`,
+  ADD UNIQUE KEY `uk_qa_log_message_id` (`message_id`);
+
 --
 -- Table structure for table `qa_unanswered`
 --
