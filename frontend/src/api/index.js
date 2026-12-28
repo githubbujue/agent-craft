@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { knowledgeForm } from '../utils/knowledgeLibraries.js';
 import { clearOrdinarySession } from '../utils/accountSecurity.js';
 
 const api = axios.create({
@@ -28,6 +29,17 @@ api.interceptors.request.use(
 // 响应拦截器
 api.interceptors.response.use(
   response => {
+    if (response.config.responseType === 'blob') {
+      const blob = response.data;
+      if (blob?.type?.includes('application/json')) {
+        return blob.text().then(text => {
+          let message = '下载失败';
+          try { message = JSON.parse(text).message || message; } catch { /* non-JSON body */ }
+          throw new Error(message);
+        });
+      }
+      return blob;
+    }
     if (response.data.code === 200) {
       // 处理登录和注册响应，存储token到cookie
       if (response.config.url.includes('/auth/login') || response.config.url.includes('/auth/register')) {
@@ -204,26 +216,25 @@ export const chatAPI = {
   // 查看临时图片
   viewImage: (id) => api.get(`/chat/view/image/${id}`),
   // 提交消息反馈
-  submitFeedback: (messageId, feedbackType) => 
+  submitFeedback: (messageId, feedbackType) =>
     api.post('/chat/messages/feedback', { messageId, feedbackType }),
 };
 
 // Knowledge API
 export const knowledgeAPI = {
-  upload: (file, categoryId) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (categoryId) {
-      formData.append('categoryId', categoryId);
-    }
-    return api.post('/knowledge/upload', formData, {
+  bases: () => api.get('/knowledge/bases'),
+  createBase: (data) => api.post('/knowledge/bases', data),
+  renameBase: (id, data) => api.put(`/knowledge/bases/${id}`, data),
+  upload: (file, categoryId, kbId = 1) =>
+    api.post('/knowledge/upload', knowledgeForm(file, categoryId, kbId), {
       headers: { 'Content-Type': 'multipart/form-data' }
-    });
-  },
-  list: (categoryId) =>
-    api.get(`/knowledge/list${categoryId ? `?categoryId=${categoryId}` : ''}`),
+    }),
+  list: (categoryId, kbId = 1) =>
+    api.get('/knowledge/list', { params: { categoryId, kbId } }),
   delete: (id) => api.delete(`/knowledge/${id}`),
-  view: (id, userId) => api.get(`/knowledge/view/${id}?userId=${userId}`),
+  view: (id, userId) => api.get(`/knowledge/view/${id}`, { params: { userId } }),
+  download: (id) => api.get(`/knowledge/download/${id}`, { responseType: 'blob' }),
+  retryParse: (id) => api.post(`/knowledge/${id}/retry-parse`),
 };
 
 export default api;

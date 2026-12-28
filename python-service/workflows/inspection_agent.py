@@ -133,7 +133,9 @@ class InspectionAgent:
                 SELECT d1.id as doc1_id, d1.doc_name as doc1_title,
                        d2.id as doc2_id, d2.doc_name as doc2_title
                 FROM knowledge_doc d1
-                JOIN knowledge_doc d2 ON d1.doc_name = d2.doc_name AND d1.id < d2.id
+                JOIN knowledge_doc d2 ON d1.doc_name = d2.doc_name AND d1.id < d2.id AND d1.kb_id=d2.kb_id
+                JOIN knowledge_base b ON b.id=d1.kb_id
+                WHERE b.visibility='SHARED' AND b.status='ACTIVE'
                 LIMIT 20
             """
             duplicates = mysql_client.fetch_all(query) or []
@@ -193,9 +195,11 @@ class InspectionAgent:
             # 查询可能低质量的片段（内容过短或过长）
             # 真实列名: knowledge_chunk.chunk_text（旧代码写 content + 不存在的 is_deleted）
             query = """
-                SELECT id, doc_id, chunk_text, LENGTH(chunk_text) as content_length
-                FROM knowledge_chunk
-                WHERE LENGTH(chunk_text) < 50 OR LENGTH(chunk_text) > 5000
+                SELECT k.id, k.doc_id, k.chunk_text, LENGTH(k.chunk_text) as content_length
+                FROM knowledge_chunk k JOIN knowledge_doc d ON d.id=k.doc_id
+                JOIN knowledge_base b ON b.id=d.kb_id
+                WHERE b.visibility='SHARED' AND b.status='ACTIVE'
+                  AND (LENGTH(k.chunk_text) < 50 OR LENGTH(k.chunk_text) > 5000)
                 ORDER BY content_length ASC
                 LIMIT 20
             """
@@ -267,10 +271,10 @@ class InspectionAgent:
             # 旧代码查 updated_at（列不存在 → 恒报错 → 恒显示"未发现过期"）。
             # 这里以创建时间近似, 并在文案中如实说明口径。
             query = """
-                SELECT id, doc_name as title, create_time
-                FROM knowledge_doc
-                WHERE create_time < DATE_SUB(NOW(), INTERVAL 30 DAY)
-                ORDER BY create_time ASC
+                SELECT d.id, d.doc_name as title, d.create_time
+                FROM knowledge_doc d JOIN knowledge_base b ON b.id=d.kb_id
+                WHERE b.visibility='SHARED' AND b.status='ACTIVE' AND d.create_time < DATE_SUB(NOW(), INTERVAL 30 DAY)
+                ORDER BY d.create_time ASC
                 LIMIT 20
             """
             stale_docs = mysql_client.fetch_all(query) or []
@@ -331,11 +335,11 @@ class InspectionAgent:
             # 改用真实可得的代理指标: 以"回答中引用过该文档"计为被使用 ——
             # 从 message.sources（JSON 数组, 含 doc_id）统计每篇文档的引用次数。
             docs = mysql_client.fetch_all(
-                "SELECT id, doc_name as title, create_time FROM knowledge_doc "
-                "WHERE create_time < DATE_SUB(NOW(), INTERVAL 7 DAY)"
+                "SELECT d.id, d.doc_name as title, d.create_time FROM knowledge_doc d JOIN knowledge_base b ON b.id=d.kb_id "
+                "WHERE b.visibility='SHARED' AND b.status='ACTIVE' AND d.create_time < DATE_SUB(NOW(), INTERVAL 7 DAY)"
             ) or []
             cited_rows = mysql_client.fetch_all(
-                "SELECT sources FROM message WHERE sources IS NOT NULL AND sources != ''"
+                "SELECT m.sources FROM message m JOIN conversation c ON c.id=m.conversation_id WHERE c.private_context=FALSE AND m.sources IS NOT NULL AND m.sources != ''"
             ) or []
 
             cite_count = {}

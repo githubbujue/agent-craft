@@ -4,6 +4,7 @@ import com.demo.aiknowledge.dto.AiResponse;
 
 public interface AiService {
     void parseDocument(String filePath, Long docId);
+    void parseDocument(String filePath, Long docId, Long kbId, Long actorId, boolean isAdmin);
 
     /**
      * 根据上下文回答问题
@@ -13,6 +14,7 @@ public interface AiService {
      * @return AI回答对象
      */
     AiResponse ask(String question, String context, Long userId, Long conversationId);
+    AiResponse ask(String question, String context, Long userId, Long conversationId, java.util.List<Long> kbIds, String kbMode, boolean privateContext);
 
     /**
      * 流式问答(SSE 转发): 逐事件回调 Python 服务 /api/ask/stream 返回的事件
@@ -30,6 +32,8 @@ public interface AiService {
      */
     void askStream(String question, String context, Long userId, Long conversationId,
                    java.util.function.Consumer<java.util.Map<String, Object>> onEvent);
+    void askStream(String question, String context, Long userId, Long conversationId, java.util.List<Long> kbIds, String kbMode, boolean privateContext,
+                   java.util.function.Consumer<java.util.Map<String, Object>> onEvent);
 
     /**
      * 管理端流式问答（SSE 转发）：与管理端同步链路 askForAdmin 行为一致，
@@ -42,6 +46,8 @@ public interface AiService {
      * @param adminId 管理员ID（取自 JWT）
      * @param onEvent 每收到一个事件即回调（在调用线程上同步执行, 不要做重活）
      */
+    void askStreamForAdmin(String question, String context, Long adminId, java.util.List<Long> kbIds, String kbMode,
+                           java.util.function.Consumer<java.util.Map<String, Object>> onEvent);
     void askStreamForAdmin(String question, String context, Long adminId,
                            java.util.function.Consumer<java.util.Map<String, Object>> onEvent);
 
@@ -56,6 +62,7 @@ public interface AiService {
      * 删除文档向量索引
      */
     void deleteDoc(Long docId);
+    void deleteDoc(Long docId, Long kbId, Long actorId, boolean isAdmin);
 
     /**
      * 管理端AI助手问答
@@ -65,4 +72,5 @@ public interface AiService {
      * @return AI回答对象
      */
     java.util.Map<String, Object> askForAdmin(String question, String context, Long adminId);
+    java.util.Map<String, Object> askForAdmin(String question, String context, Long adminId, java.util.List<Long> kbIds, String kbMode);
 }

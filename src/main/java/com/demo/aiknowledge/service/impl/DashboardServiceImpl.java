@@ -41,10 +41,10 @@ public class DashboardServiceImpl implements DashboardService {
 
         // 1. Basic Counts
         stats.setUserCount(userMapper.selectCount(new QueryWrapper<User>()));
-        stats.setDocCount(docMapper.selectCount(new QueryWrapper<KnowledgeDoc>()));
-        long totalQa = qaLogMapper.selectCount(new QueryWrapper<QaLog>());
+        stats.setDocCount(docMapper.selectCount(new QueryWrapper<KnowledgeDoc>().inSql("kb_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_LIBRARIES)));
+        long totalQa = qaLogMapper.selectCount(new QueryWrapper<QaLog>().apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_QA));
         stats.setQaCount(totalQa);
-        
+
         // Calculate Hit Rate
         // Sum of counts in qa_unanswered because each row has a count
         QueryWrapper<QaUnanswered> unansweredQuery = new QueryWrapper<>();
@@ -67,11 +67,11 @@ public class DashboardServiceImpl implements DashboardService {
         // Select doc_id, count(*) as view_count from doc_view_log group by doc_id order by view_count desc limit 5
         QueryWrapper<DocViewLog> hotDocsWrapper = new QueryWrapper<>();
         hotDocsWrapper.select("doc_id", "count(*) as view_count")
-                .groupBy("doc_id")
+                .inSql("doc_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_DOCUMENTS).groupBy("doc_id")
                 .orderByDesc("view_count")
                 .last("limit 5");
         stats.setHotDocs(docViewLogMapper.selectMaps(hotDocsWrapper));
-        
+
         // Enrich Hot Docs with Titles
         for (Map<String, Object> map : stats.getHotDocs()) {
             Long docId = (Long) map.get("doc_id");
@@ -82,13 +82,13 @@ public class DashboardServiceImpl implements DashboardService {
         }
 
         // 3. Top Questions (from QaUnanswered or QaLog? Prompt says "Top 1 How to apply server")
-        // Let's assume frequently asked questions are stored in qa_unanswered with count, 
-        // OR we aggregate from qa_log. 
+        // Let's assume frequently asked questions are stored in qa_unanswered with count,
+        // OR we aggregate from qa_log.
         // Prompt implies qa_unanswered tracks "Missed" questions, but we also want "Hot" questions.
         // Let's query qa_log for hot questions (exact match might be rare, but let's try)
         QueryWrapper<QaLog> topQaWrapper = new QueryWrapper<>();
         topQaWrapper.select("question", "count(*) as count")
-                .groupBy("question")
+                .apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_QA).groupBy("question")
                 .orderByDesc("count")
                 .last("limit 5");
         stats.setTopQuestions(qaLogMapper.selectMaps(topQaWrapper));
@@ -109,7 +109,7 @@ public class DashboardServiceImpl implements DashboardService {
         // 5. Question Trends (Last 7 days)
         QueryWrapper<QaLog> trendWrapper = new QueryWrapper<>();
         trendWrapper.select("DATE_FORMAT(create_time, '%Y-%m-%d') as date", "count(*) as count")
-                .ge("create_time", LocalDateTime.now().minusDays(7))
+                .apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_QA).ge("create_time", LocalDateTime.now().minusDays(7))
                 .groupBy("date")
                 .orderByAsc("date");
         stats.setQuestionTrends(qaLogMapper.selectMaps(trendWrapper));

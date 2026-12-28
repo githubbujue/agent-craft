@@ -14,5 +14,7 @@ public class Conversation {
     private Long userId;
     private String title;
     private Boolean isPinned;
+    @com.baomidou.mybatisplus.annotation.TableField(updateStrategy = com.baomidou.mybatisplus.annotation.FieldStrategy.NEVER)
+    private Boolean privateContext;
     private LocalDateTime createTime;
 }

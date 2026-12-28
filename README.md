@@ -22,6 +22,7 @@ AgentCraft 是一个**面向企业知识场景的前后端分离智能 Agent 系
 | **多 Agent 协作** | `RouterAgent` 意图分发至 5 个 Agent（知识问答 / 推理 / 闲聊 / 知识巡检 / 管理助手）；知识问答内部委托 `RetrievalAgent`，管理助手内部委托 `OpsAgent` |
 | **评估层** | 检索充分性(规则) / 答案质量(规则，零成本) / 内容忠实度(LLM-as-judge，后台异步不阻塞主链路) |
 | **全链路可观测性** | 自建事件总线埋点，按链路真实路径落 5-9 步毫秒级轨迹，管理端可视化耗时瀑布与失败定位 |
+| **多知识库与自动检索** | 默认 Auto 仅召回已授权共享库与本人个人库，一次问题向量跨物理FAISS分区复用；引用标明库归属，手动指定仅高级选项 |
 | **检索质量治理** | FAISS L2 距离 → 真实余弦相似度，阈值基于实测分布校准 |
 
 **技术边界**（一句话版，避免误读）
@@ -180,6 +181,9 @@ React 18 / Vite · MySQL / Redis · 通义千问 / DeepSeek（百炼 OpenAI 兼�
 - [安全原生启动](docs/native-start-safe.md) · [启动脚本](start-native-safe.ps1)
 - [合成知识库、ground truth、原始结果与复验脚本](docs/demo-knowledge-base/) · [基准实验报告](docs/demo-knowledge-base/benchmark-report.md)
 
-合成知识库使用独立数据环境，不混入正式 FAISS；实验指标以实际报告为准。
+第六/七阶段合成实验使用独立数据环境，不混入当时的正式单一FAISS；实验指标以实际报告为准。第八阶段支持将合成企业演示文档单独放入演示共享库（与历史默认库使用不同物理索引）。
+
+- [第八阶段多知识库、自主检索与第九/十阶段论文/GraphRAG路线](docs/stage8-multi-knowledge-base-roadmap.md) · [隔离验收及正式数据库迁移要求](docs/stage8-validation.md)
+- 既有项目升级应先备份并在维护窗口运行两份专用幂等Stage8 SQL，再同步加载Java、Python及前端；不要用历史 `sql/init.sql` 升级正式库。个人库写入后不得直接退回旧版无库权限的程序。
 
 第六阶段实测：14道端到端题完成，12道有标准答案题为7完全正确/3部分正确/2缺金标准依据，2道无答案题适当处理。同6题配对 Hit@5 由1/6到3/6（改写+简单关键词重排，不是 cross-encoder 证据）；0.35仅候选诊断，不改正式0.45阈值。8/8 SSE故障无错误assistant/QA落库，2个恢复通过。最终回归 Java138、Python289、Node9，前端构建成功。

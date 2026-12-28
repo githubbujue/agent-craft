@@ -7,6 +7,15 @@ import com.demo.aiknowledge.mapper.DocViewLogMapper;
 import com.demo.aiknowledge.mapper.KnowledgeDocMapper;
 import com.demo.aiknowledge.service.AiService;
 import com.demo.aiknowledge.service.KnowledgeService;
+import com.demo.aiknowledge.service.KnowledgeBaseService;
+import com.demo.aiknowledge.entity.KnowledgeBase;
+import com.demo.aiknowledge.exception.KnowledgeUploadException;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import org.springframework.http.*;
+import org.springframework.core.io.*;
+import java.nio.file.*;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import com.demo.aiknowledge.service.KnowledgeUploadPolicy;
 import com.qiniu.common.QiniuException;
 import com.qiniu.http.Response;
@@ -36,6 +45,7 @@ public class KnowledgeServiceImpl implements KnowledgeService {
     private final KnowledgeDocMapper knowledgeDocMapper;
     private final DocViewLogMapper docViewLogMapper;
     private final AiService aiService;
+    private final KnowledgeBaseService bases;
 
     // Qiniu Cloud Kodo 配置
     @Value("${qiniu.accessKey:}")
@@ -52,14 +62,17 @@ public class KnowledgeServiceImpl implements KnowledgeService {
     private String uploadDir;
 
     @Override
-    public KnowledgeDoc uploadDoc(MultipartFile file, Long categoryId) {
+    public KnowledgeDoc uploadDoc(MultipartFile file, Long categoryId, Long kbId, Long actorId, boolean admin) {
         String fileName = KnowledgeUploadPolicy.validate(file);
+        KnowledgeBase kb=bases.requireWrite(kbId,actorId,admin);
+        boolean personal="PERSONAL".equals(kb.getVisibility());
         String uuid = UUID.randomUUID().toString();
         String savedFileName = uuid + "_" + fileName;
         String filePath;
+        Path localSaved = null;
 
         // 判断是否配置了 Qiniu，如果配置了则上传到 Qiniu，否则保存到本地
-        if (qiniuAccessKey != null && !qiniuAccessKey.isEmpty()) {
+        if (!personal && qiniuAccessKey != null && !qiniuAccessKey.isEmpty()) {
             try {
                 uploadToQiniu("documents/" + savedFileName, file.getInputStream());
                 // Qiniu 文件路径 (URL)
@@ -77,14 +90,26 @@ public class KnowledgeServiceImpl implements KnowledgeService {
         } else {
             // 保存到本地
             try {
-                File dir = new File(uploadDir);
-                if (!dir.exists()) {
-                    dir.mkdirs();
+                // Servlet transferTo resolves relative paths under its multipart temp directory.
+                // Resolve the configured upload root first, for both shared and personal files.
+                Path configuredRoot = Paths.get(uploadDir).toAbsolutePath().normalize();
+                Files.createDirectories(configuredRoot);
+                Path root = configuredRoot.toRealPath();
+                Path expectedDir = personal ? root.resolve("private-kb") : root;
+                Files.createDirectories(expectedDir);
+                Path dir = expectedDir.toRealPath();
+                if (!dir.equals(expectedDir) || !dir.startsWith(root)) {
+                    throw new IOException("Upload directory outside configured root");
                 }
-                File savedFile = new File(dir, savedFileName);
-                file.transferTo(savedFile);
-                filePath = savedFile.getAbsolutePath();
+                Path candidate = dir.resolve(savedFileName).normalize();
+                if (!candidate.getParent().equals(dir) || Files.exists(candidate)) {
+                    throw new IOException("Invalid upload destination");
+                }
+                localSaved = candidate;
+                file.transferTo(candidate.toFile());
+                filePath = candidate.toString();
             } catch (IOException e) {
+                cleanupNewUpload(localSaved);
                 log.error("Local file save failed", e);
                 throw new RuntimeException("Local file save failed");
             }
@@ -95,14 +120,23 @@ public class KnowledgeServiceImpl implements KnowledgeService {
         doc.setDocName(fileName);
         doc.setFilePath(filePath);
         doc.setCategoryId(categoryId);
+        doc.setKbId(kbId);
         doc.setStatus("PENDING");
         doc.setCreateTime(LocalDateTime.now());
-        knowledgeDocMapper.insert(doc);
+        try { knowledgeDocMapper.insert(doc); }
+        catch (RuntimeException e) { cleanupNewUpload(localSaved); throw e; }
 
         // 3. 异步调用 AI 服务解析文档
-        aiService.parseDocument(filePath, doc.getId());
+        aiService.parseDocument(filePath,doc.getId(),kbId,actorId,admin);
 
-        return doc;
+        return visible(doc,personal);
+    }
+
+    private void cleanupNewUpload(Path path) {
+        if (path != null) {
+            try { Files.deleteIfExists(path); }
+            catch (IOException e) { log.warn("New upload cleanup failed: {}", e.getClass().getSimpleName()); }
+        }
     }
 
     private void uploadToQiniu(String objectName, InputStream inputStream) {
@@ -126,66 +160,58 @@ public class KnowledgeServiceImpl implements KnowledgeService {
         }
     }
 
-    @Override
-    public List<KnowledgeDoc> listDocs(Long categoryId) {
-        LambdaQueryWrapper<KnowledgeDoc> query = new LambdaQueryWrapper<>();
-        if (categoryId != null) {
-            query.eq(KnowledgeDoc::getCategoryId, categoryId);
-        }
-        query.orderByDesc(KnowledgeDoc::getCreateTime);
-        return knowledgeDocMapper.selectList(query);
+    private KnowledgeDoc visible(KnowledgeDoc doc,boolean personal){
+        if(personal){doc.setFilePath(null);if(doc.getErrorMessage()!=null)doc.setErrorMessage("Document processing failed");}
+        return doc;
     }
-
-    @Override
-    public void deleteDoc(Long docId) {
-        KnowledgeDoc doc = knowledgeDocMapper.selectById(docId);
-        if (doc != null) {
-            log.info("Deleting document: id={}, name={}", docId, doc.getDocName());
-            
-            // 删除 Qiniu 文件
-            if (qiniuAccessKey != null && !qiniuAccessKey.isEmpty() && doc.getFilePath().startsWith("http")) {
-                 try {
-                     // 从 URL 中提取 key
-                     // URL: http://domain/key
-                     String domain = qiniuDomain.endsWith("/") ? qiniuDomain.substring(0, qiniuDomain.length() - 1) : qiniuDomain;
-                     // 确保 domain 和 filePath 中的协议头一致性处理
-                     // 这里为了稳健，直接找到第三个 / 之后的部分作为 Key (http://domain/key)
-                     String filePath = doc.getFilePath();
-                     String key = filePath;
-                     
-                     // 方法1：移除 domain 前缀
-                     // 需要处理 domain 可能没带协议头的情况
-                     String domainNoProtocol = domain.replace("http://", "").replace("https://", "");
-                     if (filePath.contains(domainNoProtocol)) {
-                         int index = filePath.indexOf(domainNoProtocol);
-                         // + domainNoProtocol.length() + 1 (for /)
-                         if (index + domainNoProtocol.length() + 1 < filePath.length()) {
-                             key = filePath.substring(index + domainNoProtocol.length() + 1);
-                         }
-                     }
-                     
-                     deleteFromQiniu(key);
-                     log.info("Deleted file from Qiniu: key={}", key);
-                 } catch (Exception e) {
-                     log.error("Delete from Qiniu failed", e);
-                 }
-            }
-            
-            // 调用 AI 服务删除向量索引
-            try {
-                aiService.deleteDoc(docId);
-                log.info("Deleted vector index for document: id={}", docId);
-            } catch (Exception e) {
-                log.error("Delete vector index failed", e);
-            }
-            
-            knowledgeDocMapper.deleteById(docId);
-            log.info("Document deleted successfully: id={}, name={}", docId, doc.getDocName());
-        } else {
-            log.warn("Attempt to delete non-existent document: id={}", docId);
-        }
+    private KnowledgeUploadException denied(){return new KnowledgeUploadException(HttpStatus.FORBIDDEN,"Document unavailable");}
+    @Override public KnowledgeDoc requireDocument(Long id,Long actorId,boolean admin){
+        if(id==null||id<=0)throw denied();KnowledgeDoc doc=knowledgeDocMapper.selectById(id);
+        if(doc==null)throw denied();bases.requireRead(doc.getKbId(),actorId,admin);return doc;
     }
-
+    @Override public List<KnowledgeDoc> listDocs(Long categoryId,Long kbId,Long actorId,boolean admin){
+        KnowledgeBase kb=bases.requireRead(kbId,actorId,admin);
+        LambdaQueryWrapper<KnowledgeDoc> q=new LambdaQueryWrapper<KnowledgeDoc>().eq(KnowledgeDoc::getKbId,kbId);
+        if(categoryId!=null)q.eq(KnowledgeDoc::getCategoryId,categoryId);
+        List<KnowledgeDoc> docs=knowledgeDocMapper.selectList(q.orderByDesc(KnowledgeDoc::getCreateTime));
+        return docs.stream().map(d->visible(d,"PERSONAL".equals(kb.getVisibility()))).toList();
+    }
+    @Override public void retryParse(Long id,Long actorId,boolean admin){
+        KnowledgeDoc doc=requireDocument(id,actorId,admin);bases.requireWrite(doc.getKbId(),actorId,admin);
+        int changed=knowledgeDocMapper.update(null,new LambdaUpdateWrapper<KnowledgeDoc>().eq(KnowledgeDoc::getId,id).eq(KnowledgeDoc::getKbId,doc.getKbId()).eq(KnowledgeDoc::getStatus,"FAILED").set(KnowledgeDoc::getStatus,"PENDING"));
+        if(changed!=1)throw new KnowledgeUploadException(HttpStatus.CONFLICT,"Document is not retryable");
+        aiService.parseDocument(doc.getFilePath(),id,doc.getKbId(),actorId,admin);
+    }
+    @Override public void deleteDoc(Long id,Long actorId,boolean admin){
+        KnowledgeDoc doc=requireDocument(id,actorId,admin);KnowledgeBase kb=bases.requireWrite(doc.getKbId(),actorId,admin);
+        String original=doc.getStatus();
+        if(!java.util.Set.of("COMPLETED","FAILED").contains(original))throw new KnowledgeUploadException(HttpStatus.CONFLICT,"Document is busy");
+        int changed=knowledgeDocMapper.update(null,new LambdaUpdateWrapper<KnowledgeDoc>().eq(KnowledgeDoc::getId,id).eq(KnowledgeDoc::getKbId,doc.getKbId()).eq(KnowledgeDoc::getStatus,original).set(KnowledgeDoc::getStatus,"DELETING"));
+        if(changed!=1)throw new KnowledgeUploadException(HttpStatus.CONFLICT,"Document is busy");
+        try{aiService.deleteDoc(id,doc.getKbId(),actorId,admin);}catch(Exception e){
+            knowledgeDocMapper.update(null,new LambdaUpdateWrapper<KnowledgeDoc>().eq(KnowledgeDoc::getId,id).eq(KnowledgeDoc::getStatus,"DELETING").set(KnowledgeDoc::getStatus,original));
+            throw new KnowledgeUploadException(HttpStatus.BAD_GATEWAY,"Vector deletion failed; document retained");
+        }
+        // Delete local file only within the approved upload root. Legacy public shared objects are separate.
+        try{
+            if(doc.getFilePath()!=null&&doc.getFilePath().startsWith("http")&&"SHARED".equals(kb.getVisibility())&&qiniuAccessKey!=null&&!qiniuAccessKey.isEmpty()){
+                URI u=URI.create(doc.getFilePath());String key=u.getPath();if(key!=null&&key.startsWith("/documents/"))deleteFromQiniu(key.substring(1));
+            }else if(doc.getFilePath()!=null){boolean personal="PERSONAL".equals(kb.getVisibility());if(Files.exists(Paths.get(doc.getFilePath())))Files.deleteIfExists(localPath(doc,personal));}
+        }catch(Exception e){log.warn("Document file cleanup failed; vector removed, document row retained for retry");knowledgeDocMapper.update(null,new LambdaUpdateWrapper<KnowledgeDoc>().eq(KnowledgeDoc::getId,id).eq(KnowledgeDoc::getStatus,"DELETING").set(KnowledgeDoc::getStatus,"FAILED"));throw new KnowledgeUploadException(HttpStatus.INTERNAL_SERVER_ERROR,"File cleanup failed; document retained");}
+        knowledgeDocMapper.deleteById(id);
+    }
+    private Path localPath(KnowledgeDoc doc,boolean personal) throws IOException{
+        Path root=Paths.get(uploadDir,personal?"private-kb":"").toRealPath();Path file=Paths.get(doc.getFilePath()).toRealPath();
+        if(!file.startsWith(root)||(!personal&&file.startsWith(root.resolve("private-kb")))||!Files.isRegularFile(file))throw denied();return file;
+    }
+    @Override public ResponseEntity<Resource> download(Long id,Long actorId,boolean admin){
+        KnowledgeDoc doc=requireDocument(id,actorId,admin);KnowledgeBase kb=bases.requireRead(doc.getKbId(),actorId,admin);boolean personal="PERSONAL".equals(kb.getVisibility());
+        try{
+            if(!personal&&doc.getFilePath()!=null&&doc.getFilePath().startsWith("http")){URI u=URI.create(doc.getFilePath());if(!java.util.Set.of("http","https").contains(u.getScheme()))throw denied();return ResponseEntity.status(HttpStatus.FOUND).location(u).build();}
+            Resource resource=new FileSystemResource(localPath(doc,personal));
+            return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION,ContentDisposition.attachment().filename(doc.getDocName(),StandardCharsets.UTF_8).build().toString()).header(HttpHeaders.CACHE_CONTROL,"private, no-store").contentType(MediaType.APPLICATION_OCTET_STREAM).body(resource);
+        }catch(IOException|IllegalArgumentException e){throw denied();}
+    }
     private void deleteFromQiniu(String key) {
         Configuration cfg = new Configuration(Region.autoRegion());
         Auth auth = Auth.create(qiniuAccessKey, qiniuSecretKey);
@@ -201,16 +227,9 @@ public class KnowledgeServiceImpl implements KnowledgeService {
         }
     }
 
-    @Override
-    public KnowledgeDoc viewDoc(Long docId, Long userId) {
-        KnowledgeDoc doc = knowledgeDocMapper.selectById(docId);
-        if (doc != null) {
-            DocViewLog log = new DocViewLog();
-            log.setDocId(docId);
-            log.setUserId(userId);
-            log.setCreateTime(LocalDateTime.now());
-            docViewLogMapper.insert(log);
-        }
-        return doc;
+    @Override public KnowledgeDoc viewDoc(Long id,Long actorId,boolean admin){
+        KnowledgeDoc doc=requireDocument(id,actorId,admin);KnowledgeBase kb=bases.requireRead(doc.getKbId(),actorId,admin);
+        if(!admin){DocViewLog log=new DocViewLog();log.setDocId(id);log.setUserId(actorId);log.setCreateTime(LocalDateTime.now());docViewLogMapper.insert(log);}
+        return visible(doc,"PERSONAL".equals(kb.getVisibility()));
     }
 }

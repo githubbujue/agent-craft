@@ -74,7 +74,7 @@ def test_search_errors_not_retried_or_parsed(deepseek_config, monkeypatch, statu
 def test_zero_valid_results(deepseek_config, monkeypatch, payload):
     post = Mock(return_value=response(payload=payload))
     monkeypatch.setattr(requests, "post", post)
-    assert WebSearchTool().execute({"query": PUBLIC_QUERY}) == {"results": [], "count": 0}
+    assert WebSearchTool().execute({"query": PUBLIC_QUERY}) == {"results": [], "count": 0, "raw_count": len(payload["results"])}
     post.assert_called_once()
 
 
@@ -213,7 +213,8 @@ def test_explicit_no_hits_or_error_has_no_invented_web_citations(setup, deepseek
     post = attach_search(s, monkeypatch, payload={"results": []}, status=status)
     events = run_stream(s, PUBLIC_QUERY)
     assert events[-1]["sources"] == []
-    assert "未获得可用的联网来源" in events[-2]["content"]
+    assert "可用联网来源" in events[-2]["content"]
+    s.agent.llm_service.get_answer_stream.assert_not_called()
     trace = event_records(s, "web_search")
     assert len(trace) == 1 and trace[0].data["output"]["hits"] == 0
     assert trace[0].data.get("status") == ("FAILED" if status == 429 else None)
@@ -229,3 +230,6 @@ def test_private_query_skipped_before_invocation(setup, deepseek_config, monkeyp
     assert event_records(s, "web_search")[0].data["status"] == "SKIPPED"
     assert not event_records(s, "web_search")[0].data["input"]
     post.assert_not_called()
+
+
+pytestmark = pytest.mark.usefixtures('mock_default_library_scope')

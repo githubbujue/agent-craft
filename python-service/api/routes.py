@@ -2,10 +2,11 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from api.internal_auth import require_internal_token
 from fastapi.responses import StreamingResponse
 from starlette.concurrency import iterate_in_threadpool
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictInt
 from core.parser import DocumentParser
 from core.upload_contract import document_extension, usable_documents, UnsupportedDocument, EmptyDocument, DocumentLimit
 from core.vector_store import vector_store
+from core.knowledge_scope import authorize_read, use_scope, locked_document, replace_chunks
 from core.llm import LLMService
 from core.mysql_client import mysql_client
 from workflows import RouterAgent
@@ -169,8 +170,14 @@ except Exception as e:
 class ParseRequest(BaseModel):
     file_path: str
     doc_id: int
+    kb_id: StrictInt = 1
+    user_id: str | None = None
+    is_admin: bool = False
 
 class ChatRequest(BaseModel):
+    kb_ids: list[StrictInt] | None = None
+    kb_mode: str = "manual"
+    private_context: bool = False
     question: str
     context: str = "" # Optional, if context is passed directly (not used here)
     conversation_id: str = None # Optional, for conversation memory
@@ -192,35 +199,21 @@ async def parse_document(request: ParseRequest):
     start_time = time.time()
     try:
         document_extension(request.file_path)
-        # 判断 file_path 是 URL 还是本地路径
-        is_url = request.file_path.startswith('http://') or request.file_path.startswith('https://')
-        
-        if not is_url and not os.path.exists(request.file_path):
-            logger.warning(f"File not found: {request.file_path}")
-            raise HTTPException(status_code=404, detail="文件不存在")
+        with locked_document(request.doc_id, request.kb_id, request.user_id, request.is_admin,
+                             parse_path=request.file_path) as (connection, kb, row):
+            path = row["file_path"]
+            is_url = path.startswith("http://") or path.startswith("https://")
+            if kb.visibility == "PERSONAL" and is_url:
+                raise HTTPException(status_code=403, detail="Private document storage must be local")
+            if not is_url and not os.path.exists(path):
+                raise HTTPException(status_code=404, detail="Document file unavailable")
+            chunks = usable_documents(parser.parse(path))
+            for chunk in chunks:
+                chunk.metadata.update(doc_id=request.doc_id, kb_id=kb.id,
+                                      kb_name=kb.name, source=row["doc_name"])
+            vector_store.replace_document(kb.id, request.doc_id, chunks)
+            replace_chunks(connection, request.doc_id, chunks)
 
-        logger.info(f"Parsing document: {request.file_path}")
-        # Parse the document
-        chunks = usable_documents(parser.parse(request.file_path))
-        
-        # Add metadata
-        for chunk in chunks:
-            chunk.metadata["doc_id"] = request.doc_id
-            chunk.metadata["source"] = request.file_path
-
-        logger.info(f"Generated {len(chunks)} chunks. Adding to vector store...")
-        try:
-            vector_store.add_documents(chunks)
-        except Exception as ve:
-            logger.error(f"Vector store add_documents failed: {type(ve).__name__}: {ve}", exc_info=True)
-            raise ve
-        
-        logger.info(f"Saving chunks to MySQL database...")
-        mysql_client.insert_chunks(request.doc_id, [
-            {"page_content": chunk.page_content, "chunk_index": chunk.metadata.get("chunk_index", i)}
-            for i, chunk in enumerate(chunks)
-        ])
-        
         process_time = time.time() - start_time
         logger.info(
             json.dumps({
@@ -267,6 +260,8 @@ async def ask_question(request: ChatRequest):
     """
     问答接口 - 使用 RouterAgent 进行任务路由
     """
+    scope = authorize_read(request.kb_ids, request.user_id, request.is_admin,
+                           request.conversation_id, request.private_context, request.kb_mode)
     run_id = str(uuid.uuid4())
     # 请求级 run_id：链路深处的评估器等遥测点经此获取，事件才能关联到同一次运行
     set_run_id(run_id)
@@ -276,8 +271,10 @@ async def ask_question(request: ChatRequest):
     metrics_started = time.perf_counter()
     metrics_route, metrics_status = "unknown", "FAILED"
     begin_run(run_id)
+    scope_context = use_scope(scope)
+    scope_context.__enter__()
     try:
-        logger.info(f"Received question: {request.question}, username: {request.username}, is_admin: {request.is_admin}")
+        logger.info("Received question (%d chars), is_admin=%s", len(request.question), request.is_admin)
         event_bus.publish(Event(
             event_type="run_started", run_id=run_id,
             data={
@@ -287,6 +284,8 @@ async def ask_question(request: ChatRequest):
                 "conversation_id": request.conversation_id,
                 "user_id": request.user_id,
                 "trace_id": run_id,
+                "private_context": scope.private_context,
+                    "is_admin": request.is_admin,
             },
         ))
 
@@ -294,7 +293,7 @@ async def ask_question(request: ChatRequest):
         lower_question = request.question.lower()
         identity_keywords = ["我是谁", "我叫什么", "我的名字", "我的身份"]
         if any(keyword in lower_question for keyword in identity_keywords) and request.username:
-            logger.info(f"Answering identity question for user: {request.username}")
+            logger.info("Answering identity question")
             answer = f"你是 {request.username}，是本系统的注册用户。"
             response = {"answer": answer, "sources": [], "task_type": "chitchat"}
             metrics_status = "COMPLETED"
@@ -336,13 +335,13 @@ async def ask_question(request: ChatRequest):
         if metrics_status == "COMPLETED":
             event_bus.publish(Event(
                 event_type="run_completed", run_id=run_id,
-                data={"output": response.get("answer", ""),
+                data={"is_admin": request.is_admin, "output": response.get("answer", ""),
                       "task_type": response.get("task_type", "unknown"),
                       "total_ms": process_time},
             ))
         else:
             event_bus.publish(Event(event_type="run_failed", run_id=run_id,
-                                    data={"error": "问答未成功完成", "total_ms": process_time}))
+                                    data={"is_admin": request.is_admin, "error": "问答未成功完成", "total_ms": process_time}))
 
         metrics_route = response.get('task_type', 'unknown')
         return response
@@ -359,7 +358,7 @@ async def ask_question(request: ChatRequest):
         )
         event_bus.publish(Event(
             event_type="run_failed", run_id=run_id,
-            data={"error": str(e)},
+            data={"is_admin": request.is_admin, "error": str(e)},
         ))
         raise
     except Exception as e:
@@ -368,7 +367,7 @@ async def ask_question(request: ChatRequest):
         logger.error(f"Error processing question: {str(e)}")
         event_bus.publish(Event(
             event_type="run_failed", run_id=run_id,
-            data={"error": str(e)},
+            data={"is_admin": request.is_admin, "error": str(e)},
         ))
         logger.info(
             json.dumps({
@@ -381,13 +380,18 @@ async def ask_question(request: ChatRequest):
         # 不返回具体错误信息，避免泄露内部实现细节
         raise HTTPException(status_code=500, detail="问答处理失败")
     finally:
-        finish_run(run_id, metrics_route, False, metrics_status, metrics_started)
+        try:
+            finish_run(run_id, metrics_route, False, metrics_status, metrics_started)
+        finally:
+            scope_context.__exit__(None, None, None)
 
 @router.post("/ask/stream")
 async def ask_question_stream(request: ChatRequest):
     """
     流式问答接口 (Server-Sent Events) - 使用 RouterAgent
     """
+    scope = authorize_read(request.kb_ids, request.user_id, request.is_admin,
+                           request.conversation_id, request.private_context, request.kb_mode)
     start_time = time.time()
     metrics_started = time.perf_counter()
     run_id = str(uuid.uuid4())
@@ -398,8 +402,10 @@ async def ask_question_stream(request: ChatRequest):
         metrics_route, metrics_status = "unknown", "CANCELLED"
         first_token_at, end_count = None, 0
         begin_run(run_id)
+        scope_context = use_scope(scope)
+        scope_context.__enter__()
         try:
-            logger.info(f"Streaming question: {request.question}, username: {request.username}, is_admin: {request.is_admin}")
+            logger.info("Streaming question (%d chars), is_admin=%s", len(request.question), request.is_admin)
 
             event_bus.publish(Event(
                 event_type="run_started", run_id=run_id,
@@ -410,6 +416,8 @@ async def ask_question_stream(request: ChatRequest):
                     "conversation_id": request.conversation_id,
                     "user_id": request.user_id,
                     "trace_id": run_id,
+                "private_context": scope.private_context,
+                    "is_admin": request.is_admin,
                 },
             ))
 
@@ -417,7 +425,7 @@ async def ask_question_stream(request: ChatRequest):
             lower_question = request.question.lower()
             identity_keywords = ["我是谁", "我叫什么", "我的名字", "我的身份"]
             if any(keyword in lower_question for keyword in identity_keywords) and request.username:
-                logger.info(f"Streaming identity answer for user: {request.username}")
+                logger.info("Streaming identity answer")
                 answer = f"你是 {request.username}，是本系统的注册用户。"
                 # 流式返回身份回答
                 metrics_route = "chitchat"
@@ -430,7 +438,7 @@ async def ask_question_stream(request: ChatRequest):
                 # 补 run_completed: 该分支此前直接 return, 会让 agent_run 永远停在 RUNNING
                 event_bus.publish(Event(
                     event_type="run_completed", run_id=run_id,
-                    data={"output": answer, "task_type": "chitchat",
+                    data={"is_admin": request.is_admin, "output": answer, "task_type": "chitchat",
                           "total_ms": time.time() - start_time},
                 ))
                 return
@@ -493,12 +501,12 @@ async def ask_question_stream(request: ChatRequest):
                 # SSE 已发出 error，HTTP 状态无法再改；运行记录不能误标 COMPLETED。
                 event_bus.publish(Event(
                     event_type="run_failed", run_id=run_id,
-                    data={"error": stream_error or "流式问答未完整结束", "total_ms": process_time},
+                    data={"is_admin": request.is_admin, "error": stream_error or "流式问答未完整结束", "total_ms": process_time},
                 ))
             else:
                 event_bus.publish(Event(
                     event_type="run_completed", run_id=run_id,
-                    data={"output": "".join(answer_parts)[:2000], "task_type": "stream",
+                    data={"is_admin": request.is_admin, "output": "".join(answer_parts)[:2000], "task_type": "stream",
                           "total_ms": process_time},
                 ))
 
@@ -508,7 +516,7 @@ async def ask_question_stream(request: ChatRequest):
             logger.error(f"Error in streaming question: {str(e)}")
             event_bus.publish(Event(
                 event_type="run_failed", run_id=run_id,
-                data={"error": str(e)},
+                data={"is_admin": request.is_admin, "error": str(e)},
             ))
             logger.info(
                 json.dumps({
@@ -523,8 +531,11 @@ async def ask_question_stream(request: ChatRequest):
         finally:
             if metrics_status == "CANCELLED":
                 event_bus.publish(Event(event_type="run_failed", run_id=run_id,
-                                        data={"error": "流式问答已中断"}))
-            finish_run(run_id, metrics_route, True, metrics_status, metrics_started, first_token_at, end_count == 1)
+                                        data={"is_admin": request.is_admin, "error": "流式问答已中断"}))
+            try:
+                finish_run(run_id, metrics_route, True, metrics_status, metrics_started, first_token_at, end_count == 1)
+            finally:
+                scope_context.__exit__(None, None, None)
 
     return StreamingResponse(
         event_generator(),
@@ -545,7 +556,9 @@ async def delete_document(request: ParseRequest):
     try:
         if request.doc_id:
             logger.info(f"Deleting document with doc_id: {request.doc_id}")
-            vector_store.delete_document(request.doc_id)
+            with locked_document(request.doc_id, request.kb_id, request.user_id, request.is_admin) as (connection, kb, row):
+                vector_store.delete_scoped_document(kb.id, request.doc_id)
+                replace_chunks(connection, request.doc_id, [])
             
             process_time = time.time() - start_time
             logger.info(

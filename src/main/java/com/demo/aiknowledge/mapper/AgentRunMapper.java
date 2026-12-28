@@ -9,16 +9,16 @@ import java.util.List;
 
 @Mapper
 public interface AgentRunMapper extends BaseMapper<AgentRun> {
-    
-    @Select("SELECT * FROM agent_run WHERE run_id = #{runId}")
+
+    @Select("SELECT * FROM agent_run WHERE run_id = #{runId} AND " + com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN + "")
     AgentRun selectByRunId(String runId);
-    
-    @Select("SELECT * FROM agent_run WHERE conversation_id = #{conversationId} ORDER BY start_time DESC")
+
+    @Select("SELECT * FROM agent_run WHERE conversation_id = #{conversationId} AND " + com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN + " ORDER BY start_time DESC")
     List<AgentRun> selectByConversationId(String conversationId);
-    
-    @Select("SELECT * FROM agent_run WHERE user_id = #{userId} ORDER BY start_time DESC")
+
+    @Select("SELECT * FROM agent_run WHERE user_id = #{userId} AND " + com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN + " ORDER BY start_time DESC")
     List<AgentRun> selectByUserId(String userId);
-    
-    @Select("SELECT * FROM agent_run WHERE status = #{status} ORDER BY start_time DESC")
+
+    @Select("SELECT * FROM agent_run WHERE status = #{status} AND " + com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN + " ORDER BY start_time DESC")
     List<AgentRun> selectByStatus(String status);
 }

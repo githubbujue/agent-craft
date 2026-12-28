@@ -40,10 +40,10 @@ public class AdminChatController {
     @PostMapping("/messages")
     public Result<AdminMessage> sendMessage(
             @RequestParam Long conversationId,
-            @RequestBody Map<String, String> request) {
+            @RequestBody com.demo.aiknowledge.dto.ChatRequest request) {
         Long adminId = SecurityUtils.getCurrentUserId();
-        String content = request.get("content");
-        return Result.success(adminChatService.sendMessage(adminId, conversationId, content));
+        String content = request.getContent();
+        return Result.success(adminChatService.sendMessage(adminId, conversationId, content, request.getKbIds(), request.getKbMode()));
     }
 
     /**
@@ -54,12 +54,12 @@ public class AdminChatController {
      * Authorization 头 —— 前端用 fetch + ReadableStream 读取本端点。
      */
     @PostMapping(value = "/messages/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public SseEmitter streamMessage(@RequestBody Map<String, Object> request) {
+    public SseEmitter streamMessage(@RequestBody com.demo.aiknowledge.dto.ChatRequest request) {
         // 身份取自 JWT（不信任前端传参, 与同步链路一致）
         Long adminId = SecurityUtils.getCurrentUserId();
-        Long conversationId = Long.valueOf(String.valueOf(request.get("conversationId")));
-        String content = String.valueOf(request.get("content"));
-        return adminChatService.streamAnswer(adminId, conversationId, content);
+        Long conversationId = request.getConversationId();
+        String content = request.getContent();
+        return adminChatService.streamAnswer(adminId, conversationId, content, request.getKbIds(), request.getKbMode());
     }
 
     @GetMapping("/messages")

@@ -73,6 +73,17 @@ def private_client(monkeypatch, tmp_path):
                 Event=Mock(), event_bus=event_bus)
     fake_module(monkeypatch, "core.run_context", set_run_id=Mock())
 
+    from contextlib import contextmanager
+    from core import knowledge_scope as ks
+    def authorize(ids, actor, admin, conversation_id=None, private_context=False, mode="manual"):
+        assert not ids or ids == [1]
+        return ks.make_scope(ids, actor, admin, mode)
+    @contextmanager
+    def doc_lock(doc_id, kb_id, actor, admin, *, parse_path=None):
+        yield None, ks.Library(1, "Synthetic shared", "SHARED", None), {"file_path":parse_path,"doc_name":"synthetic"}
+    fake_module(monkeypatch, "core.knowledge_scope", authorize_read=authorize, use_scope=ks.use_scope,
+                locked_document=doc_lock, replace_chunks=Mock())
+
     app = FastAPI()
     for name in ("routes", "agent_routes", "memory_routes", "internal_routes"):
         app.include_router(load_router(name), prefix="/api")
@@ -244,7 +255,7 @@ def test_parse_prevents_unsupported_empty_and_ocr_placeholders(private_client, t
     result = client.post("/api/parse", json={"file_path": str(path), "doc_id": 99},
                          headers={"X-Internal-Token": TOKEN})
     assert result.status_code == status
-    store.add_documents.assert_not_called()
+    store.replace_document.assert_not_called()
     if status == 415:
         parser.parse.assert_not_called()
 
@@ -257,4 +268,4 @@ def test_parse_csv_rejects_before_persistence(private_client,monkeypatch,name,st
     parser.parse.side_effect=lambda path:sp.parse_csv(path)
     result=client.post('/api/parse',json={'file_path':str(fixture),'doc_id':99},headers={'X-Internal-Token':TOKEN})
     assert result.status_code==status
-    store.add_documents.assert_not_called()
+    store.replace_document.assert_not_called()

@@ -26,7 +26,8 @@ class ConversationMemoryReadTool(Tool):
                     description="返回消息数量限制",
                     required=False,
                     default=10
-                )
+                ),
+                "purpose": SchemaProperty(type="string", description="本地读取用途", required=False, default="context")
             },
             type="object"
         )
@@ -81,11 +82,24 @@ class ConversationMemoryReadTool(Tool):
         user_id = canonical_id(parameters.get("user_id"))
         limit = int(parameters.get("limit", 10))
 
-        with locked_conversation(conversation_id, user_id) as connection:
+        public_query = parameters.get("purpose") == "public_query"
+        with locked_conversation(conversation_id, user_id, require_nonprivate=public_query) as connection:
             if connection is None:
                 return {"messages": [], "conversation_id": conversation_id, "total_count": 0,
                         "compressed": False, "skipped": "conversation_inactive_or_unavailable"}
+            if parameters.get("purpose") == "public_query":
+                return self._read_public_user_turns(conversation_id, limit)
             return self._read_active(conversation_id, limit)
+
+    def _read_public_user_turns(self, conversation_id: str, limit: int) -> Dict[str, Any]:
+        """Local bounded slot resolution only; preserve the normal prompt history trim."""
+        limit=max(1,min(int(limit),16))
+        messages=redis_client.get_messages(conversation_id,limit)
+        turns=[{"role":"user","content":m["content"],"timestamp":m.get("timestamp")}
+               for m in messages if isinstance(m,dict) and m.get("role")=="user"
+               and isinstance(m.get("content"),str)][-8:]
+        return {"messages":turns,"conversation_id":conversation_id,
+                "total_count":len(messages),"compressed":False}
 
     def _read_active(self, conversation_id: str, limit: int) -> Dict[str, Any]:
         config.logger.info(f"Reading conversation memory for ID: {conversation_id}")

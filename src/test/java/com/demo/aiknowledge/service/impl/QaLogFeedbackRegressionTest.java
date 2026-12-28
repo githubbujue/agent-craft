@@ -44,7 +44,7 @@ class QaLogFeedbackRegressionTest {
     private final ChatPersistenceServiceImpl persistence=new ChatPersistenceServiceImpl(messages,logs,contexts,lifecycle);
     private final ChatServiceImpl chat=new ChatServiceImpl(mock(ConversationMapper.class),messages,logs,
             mock(AiService.class),mock(QaUnansweredService.class),contexts,new ObjectMapper(),cache,
-            persistence,mock(ConversationContextMapper.class),lifecycle);
+            persistence,mock(ConversationContextMapper.class),lifecycle,mock(com.demo.aiknowledge.service.KnowledgeBaseService.class));
 
     @BeforeAll static void metadata() {
         var assistant=new MapperBuilderAssistant(new MybatisConfiguration(),"");

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { knowledgeForm } from '../utils/knowledgeLibraries.js';
 import { clearAdminSession } from '../utils/accountSecurity.js';
 
 const api = axios.create({
@@ -24,6 +25,17 @@ api.interceptors.request.use(
 // Response interceptor
 api.interceptors.response.use(
   response => {
+    if (response.config.responseType === 'blob') {
+      const blob = response.data;
+      if (blob?.type?.includes('application/json')) {
+        return blob.text().then(text => {
+          let message = '下载失败';
+          try { message = JSON.parse(text).message || message; } catch { /* non-JSON body */ }
+          throw new Error(message);
+        });
+      }
+      return blob;
+    }
     if (response.data.code === 200) {
       return response.data;
     }
@@ -61,21 +73,19 @@ export const userManagementAPI = {
 };
 
 export const knowledgeManagementAPI = {
-  upload: (file, categoryId) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (categoryId) {
-      formData.append('categoryId', categoryId);
-    }
-    return api.post('/knowledge/upload', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' }
-    });
-  },
-  list: (categoryId) =>
-    api.get(`/knowledge/list${categoryId ? `?categoryId=${categoryId}` : ''}`),
-  delete: (id) => api.delete(`/knowledge/${id}`),
-  retryParse: (id, filePath) =>
-    api.post('/knowledge/retry-parse', { id, filePath }),
+  bases: () => api.get('/knowledge/bases', { baseURL: '/api' }),
+  createBase: (data) => api.post('/knowledge/bases', data, { baseURL: '/api' }),
+  renameBase: (id, data) => api.put(`/knowledge/bases/${id}`, data, { baseURL: '/api' }),
+  upload: (file, categoryId, kbId = 1) =>
+    api.post('/knowledge/upload', knowledgeForm(file, categoryId, kbId), {
+      baseURL: '/api', headers: { 'Content-Type': 'multipart/form-data' }
+    }),
+  list: (categoryId, kbId = 1) =>
+    api.get('/knowledge/list', { baseURL: '/api', params: { categoryId, kbId } }),
+  delete: (id) => api.delete(`/knowledge/${id}`, { baseURL: '/api' }),
+  view: (id) => api.get(`/knowledge/view/${id}`, { baseURL: '/api' }),
+  download: (id) => api.get(`/knowledge/download/${id}`, { baseURL: '/api', responseType: 'blob' }),
+  retryParse: (id) => api.post('/knowledge/retry-parse', { id }),
 };
 
 export const qaLogAPI = {

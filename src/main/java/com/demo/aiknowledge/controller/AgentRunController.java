@@ -34,7 +34,7 @@ public class AgentRunController {
             @RequestParam(required = false) LocalDateTime endTime) {
 
         Page<AgentRun> page = new Page<>(pageNum, pageSize);
-        LambdaQueryWrapper<AgentRun> wrapper = new LambdaQueryWrapper<>();
+        LambdaQueryWrapper<AgentRun> wrapper = new LambdaQueryWrapper<AgentRun>().apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN);
 
         if (userId != null) {
             wrapper.eq(AgentRun::getUserId, userId);
@@ -57,7 +57,7 @@ public class AgentRunController {
     @GetMapping("/{runId}")
     public Result<AgentRun> getById(@PathVariable String runId) {
         AgentRun agentRun = agentRunMapper.selectOne(
-                new LambdaQueryWrapper<AgentRun>().eq(AgentRun::getRunId, runId));
+                new LambdaQueryWrapper<AgentRun>().eq(AgentRun::getRunId, runId).apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN));
         if (agentRun == null) {
             return Result.error("AgentRun不存在");
         }
@@ -69,6 +69,7 @@ public class AgentRunController {
         List<AgentStep> steps = agentStepMapper.selectList(
                 new LambdaQueryWrapper<AgentStep>()
                         .eq(AgentStep::getRunId, runId)
+                        .inSql(AgentStep::getRunId, com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN_IDS)
                         .orderByAsc(AgentStep::getCreatedAt));
         return Result.success(steps);
     }
@@ -81,7 +82,7 @@ public class AgentRunController {
     @DeleteMapping("/{runId}")
     public Result<Void> delete(@PathVariable String runId) {
         int deleted = agentRunMapper.delete(
-                new LambdaQueryWrapper<AgentRun>().eq(AgentRun::getRunId, runId));
+                new LambdaQueryWrapper<AgentRun>().eq(AgentRun::getRunId, runId).apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN));
         if (deleted > 0) {
             return Result.success(null);
         }

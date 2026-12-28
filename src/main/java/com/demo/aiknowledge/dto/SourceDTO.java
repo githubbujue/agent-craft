@@ -8,4 +8,6 @@ public class SourceDTO {
     private String docId;
     private String docName;
     private Integer page;
+    private Long kbId;
+    private String kbName;
 }

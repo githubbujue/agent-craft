@@ -41,6 +41,7 @@ public class AdminChatServiceImpl implements AdminChatService {
     private final AdminChatPersistenceService adminChatPersistenceService;
     /** Spring Boot 自动配置的 applicationTaskExecutor: SSE 转发在独立线程执行, 不占用请求线程 */
     private final TaskExecutor taskExecutor;
+    private final com.demo.aiknowledge.service.KnowledgeBaseService knowledgeBaseService;
 
     /** SSE 连接超时: 取 5 分钟（LLM 生成可能十余秒, 默认超时会掐断长回答） */
     private static final long SSE_TIMEOUT_MS = 5 * 60 * 1000L;
@@ -85,12 +86,18 @@ public class AdminChatServiceImpl implements AdminChatService {
 
     @Override
     public AdminMessage sendMessage(Long adminId, Long conversationId, String content) {
+        return sendMessage(adminId, conversationId, content, null, null);
+    }
+
+    @Override
+    public AdminMessage sendMessage(Long adminId, Long conversationId, String content, List<Long> kbIds, String kbMode) {
         AdminConversation conversation = adminConversationMapper.selectById(conversationId);
         if (conversation == null || !conversation.getAdminId().equals(adminId)) {
             throw new RuntimeException("会话不存在或无权访问");
         }
 
         // 1. 短事务①: 管理员消息先落库并立即提交（AI 失败也不丢输入）
+        List<Long> scope = com.demo.aiknowledge.service.ChatKnowledgeScope.select(knowledgeBaseService, kbIds, kbMode, adminId, true);
         adminChatPersistenceService.saveUserMessage(conversationId, content);
 
         String context = buildContext(conversationId);
@@ -98,7 +105,7 @@ public class AdminChatServiceImpl implements AdminChatService {
         // 2. 调用 AI 管理助手 —— 在事务之外执行（HTTP, 数秒）
         AiResponse aiResponse;
         try {
-            aiResponse = callAdminAgent(content, context, adminId);
+            aiResponse = callAdminAgent(content, context, adminId, scope, kbMode);
         } catch (Exception e) {
             log.error("AI 管理助手调用失败, 管理员消息已持久化 - conversationId: {}, error: {}",
                     conversationId, e.getMessage());
@@ -124,6 +131,11 @@ public class AdminChatServiceImpl implements AdminChatService {
 
     @Override
     public SseEmitter streamAnswer(Long adminId, Long conversationId, String content) {
+        return streamAnswer(adminId, conversationId, content, null, null);
+    }
+
+    @Override
+    public SseEmitter streamAnswer(Long adminId, Long conversationId, String content, List<Long> kbIds, String kbMode) {
         // 1. 归属校验: 只能对自己的管理端会话发起流式问答
         AdminConversation conversation = adminConversationMapper.selectById(conversationId);
         if (conversation == null || !conversation.getAdminId().equals(adminId)) {
@@ -131,12 +143,13 @@ public class AdminChatServiceImpl implements AdminChatService {
         }
 
         // 2. tx1: 管理员消息先落库并提交 —— 生成失败/断开也不会丢输入
+        List<Long> scope = com.demo.aiknowledge.service.ChatKnowledgeScope.select(knowledgeBaseService, kbIds, kbMode, adminId, true);
         adminChatPersistenceService.saveUserMessage(conversationId, content);
         String context = buildContext(conversationId);
 
         // 3. 构建 SSE 并交由独立线程转发（请求线程立即释放）
         SseEmitter emitter = new SseEmitter(SSE_TIMEOUT_MS);
-        taskExecutor.execute(() -> doStream(emitter, conversation, content, context));
+        taskExecutor.execute(() -> doStream(emitter, conversation, content, context, scope, kbMode));
         return emitter;
     }
 
@@ -147,11 +160,11 @@ public class AdminChatServiceImpl implements AdminChatService {
      * 仅在完整成功结束后保存答案。
      */
     private void doStream(SseEmitter emitter, AdminConversation conversation,
-                          String question, String context) {
+                          String question, String context, List<Long> scope, String kbMode) {
         SseAnswerCompletion completion = new SseAnswerCompletion(objectMapper, "admin_copilot");
         AtomicBoolean clientGone = new AtomicBoolean(false);
         try {
-            aiService.askStreamForAdmin(question, context, conversation.getAdminId(), event -> {
+            aiService.askStreamForAdmin(question, context, conversation.getAdminId(), scope, kbMode, event -> {
                 boolean forward = completion.accept(event);
                 if (forward && !clientGone.get()) {
                     try {
@@ -276,9 +289,9 @@ public class AdminChatServiceImpl implements AdminChatService {
         return sb.toString();
     }
 
-    private AiResponse callAdminAgent(String question, String context, Long adminId) {
+    private AiResponse callAdminAgent(String question, String context, Long adminId, List<Long> scope, String kbMode) {
         try {
-            Map<String, Object> response = aiService.askForAdmin(question, context, adminId);
+            Map<String, Object> response = aiService.askForAdmin(question, context, adminId, scope, kbMode);
             AiResponse aiResponse = new AiResponse();
             aiResponse.setAnswer((String) response.get("answer"));
             aiResponse.setTaskType((String) response.get("task_type"));

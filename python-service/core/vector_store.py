@@ -130,21 +130,20 @@ class VectorStoreManager:
         初始化 FAISS 向量存储（作为 Milvus 的 fallback）
         """
         config.logger.info("Using FAISS vector store (fallback mode)")
-        if os.path.exists(self.persist_directory):
-            try:
-                self.vector_store = FAISS.load_local(self.persist_directory, self.embeddings, allow_dangerous_deserialization=True)
-                config.logger.info(f"Loaded existing FAISS index from {self.persist_directory}")
-            except Exception as e:
-                config.logger.error(f"Error loading existing FAISS index: {e}")
-                config.logger.info("This may be caused by embedding model change (dimension mismatch). Re-initializing empty FAISS vector store...")
-                # Backup old index just in case
-                if os.path.exists(self.persist_directory + "_backup"):
-                    shutil.rmtree(self.persist_directory + "_backup")
-                shutil.move(self.persist_directory, self.persist_directory + "_backup")
+        if os.path.isfile(os.path.join(self.persist_directory, "kb-manifest.json")):
+            self.vector_store = None  # scoped facade loads authoritative manifest on demand
+        elif os.path.exists(self.persist_directory):
+            if not os.path.isdir(self.persist_directory):
+                raise RuntimeError("invalid FAISS directory")
+            faiss_path = os.path.join(self.persist_directory, "index.faiss")
+            pickle_path = os.path.join(self.persist_directory, "index.pkl")
+            if os.path.exists(faiss_path) or os.path.exists(pickle_path):
+                self.vector_store = FAISS.load_local(self.persist_directory, self.embeddings,
+                                                     allow_dangerous_deserialization=True)
+            else:
                 self.vector_store = None
         else:
             self.vector_store = None
-            config.logger.info("No existing FAISS index found, will create new one when needed")
 
     def add_documents(self, documents: List[Document]):
         """
@@ -239,7 +238,7 @@ class VectorStoreManager:
         """
         import time
         start_time = time.time()
-        
+
         if self.vector_store is None:
             config.logger.info(f"Search completed in {time.time() - start_time:.4f}s, no vector store available")
             return []
@@ -513,7 +512,8 @@ class VectorStoreManager:
 
 
 # 创建单例实例
-vector_store_manager = VectorStoreManager()
+from core.scoped_vector_store import ScopedVectorStore
+vector_store_manager = ScopedVectorStore(VectorStoreManager())
 
 # 导出（保持兼容性，同时保留完整管理器）
 vector_store = vector_store_manager

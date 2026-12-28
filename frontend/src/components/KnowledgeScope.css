@@ -1,0 +1,16 @@
+.kb-chat-scope { display: grid; gap: 5px; padding: 8px 12px; color: var(--text-secondary); font-size: 12px; border-bottom: 1px solid var(--border-light); }
+.kb-chat-label { font-weight: 600; }
+.kb-chat-options { display: flex; gap: 8px 16px; flex-wrap: wrap; max-height: 100px; overflow: auto; }
+.kb-chat-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.kb-chat-hint { color: var(--text-muted); }
+.kb-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px 0; }
+.kb-controls label { display: grid; gap: 5px; }
+.kb-controls input, .kb-controls select, .kb-controls textarea { min-width: 150px; padding: 8px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); }
+.kb-info { font-size: 13px; color: var(--text-secondary); margin: 10px 0; }
+.kb-error { color: var(--danger); margin: 10px 0; white-space: pre-wrap; }
+.kb-document-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.kb-document-table-wrap { overflow-x: auto; }
+.kb-library-card { margin-bottom: 24px; }
+
+.kb-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kb-mode-row button { border: 1px solid var(--border-light); background: var(--bg-primary); color: var(--text-secondary); padding: 3px 8px; border-radius: var(--radius-sm); cursor: pointer; font-size: 12px; }

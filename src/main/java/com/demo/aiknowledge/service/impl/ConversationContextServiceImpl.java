@@ -752,7 +752,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
         // actual parent ownership before exposing a candidate's summary.
         return rows.stream()
                 .filter(row -> Objects.equals(owner, row.getUserId())
-                        && conversationLifecycle.isActive(row.getConversationId(), owner))
+                        && conversationLifecycle.isSharedRecallActive(row.getConversationId(), owner))
                 .collect(Collectors.toList());
     }
 
@@ -826,7 +826,7 @@ public class ConversationContextServiceImpl implements ConversationContextServic
         if (missing.isEmpty()) {
             return;
         }
-        missing = missing.stream().filter(row -> conversationLifecycle.isActive(
+        missing = missing.stream().filter(row -> conversationLifecycle.isSharedRecallActive(
                 row.getConversationId(), row.getUserId())).collect(Collectors.toList());
         if (missing.isEmpty()) {
             return;

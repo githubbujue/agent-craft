@@ -28,7 +28,7 @@ class ReasoningAgent:
             from workflows.verified_reasoning_agent import VerifiedReasoningAgent
             return VerifiedReasoningAgent(self.llm_service, self.vector_store).reason(
                 question, context, conversation_id, user_id)
-        logger.info(f"[ReasoningAgent] Starting reasoning for: {question[:50]}...")
+        logger.info("[ReasoningAgent] Starting reasoning (%d chars)",len(question))
 
         try:
             # 0. 读取会话记忆并入上下文
@@ -91,6 +91,8 @@ class ReasoningAgent:
                     "retrieval_sufficient": sufficiency.is_sufficient,
                     "sources": [
                         {"doc_id": getattr(doc, 'metadata', {}).get("doc_id"),
+                         "kb_id": getattr(doc, 'metadata', {}).get("kb_id"),
+                         "kb_name": getattr(doc, 'metadata', {}).get("kb_name"),
                          "doc": getattr(doc, 'metadata', {}).get("source", "未知文档")}
                         for doc in docs
                     ],

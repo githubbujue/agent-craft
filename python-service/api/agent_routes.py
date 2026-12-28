@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from workflows import RouterAgent
 from core.events import event_bus, Event
 from typing import Optional, List, Dict, Any
+from core.knowledge_scope import authorize_read, use_scope
 from collections import defaultdict
 import time
 import logging
@@ -94,21 +95,23 @@ async def run_agent(request: AgentRunRequest):
     Returns:
         Agent执行结果
     """
+    scope = authorize_read(None, request.user_id, request.is_admin, request.conversation_id)
     start_time = time.time()
 
     try:
         logger.info(f"[Agent API] Received run request: {request.input[:50]}..., is_admin={request.is_admin}")
 
-        result = router_agent.route(
-            input_text=request.input,
-            conversation_id=request.conversation_id,
-            user_id=request.user_id,
-            context=request.context or "",
-            is_admin=request.is_admin,
-            goal=request.goal,
-            run_id=request.run_id,
-            trace_id=request.trace_id
-        )
+        with use_scope(scope):
+            result = router_agent.route(
+                input_text=request.input,
+                conversation_id=request.conversation_id,
+                user_id=request.user_id,
+                context=request.context or "",
+                is_admin=request.is_admin,
+                goal=request.goal,
+                run_id=request.run_id,
+                trace_id=request.trace_id
+            )
 
         run_id = request.run_id or str(uuid.uuid4())
         trace_id = request.trace_id or str(uuid.uuid4())
@@ -175,6 +178,7 @@ async def run_agent_stream(request: AgentRunRequest):
     Returns:
         SSE事件流
     """
+    scope = authorize_read(None, request.user_id, request.is_admin, request.conversation_id)
     async def event_generator():
         start_time = time.time()
         task_type = "unknown"
@@ -182,21 +186,22 @@ async def run_agent_stream(request: AgentRunRequest):
         try:
             logger.info(f"[Agent API] Stream request: {request.input[:50]}..., is_admin={request.is_admin}")
 
-            for event_data in router_agent.route_stream(
-                input_text=request.input,
-                conversation_id=request.conversation_id,
-                user_id=request.user_id,
-                context=request.context or "",
-                is_admin=request.is_admin,
-                goal=request.goal,
-                run_id=request.run_id,
-                trace_id=request.trace_id
-            ):
-                parsed = json.loads(event_data.strip().replace("data: ", "").replace("\n\n", ""))
-                if parsed.get("type") == "routed":
-                    task_type = parsed.get("task_type", "unknown")
+            with use_scope(scope):
+                for event_data in router_agent.route_stream(
+                    input_text=request.input,
+                    conversation_id=request.conversation_id,
+                    user_id=request.user_id,
+                    context=request.context or "",
+                    is_admin=request.is_admin,
+                    goal=request.goal,
+                    run_id=request.run_id,
+                    trace_id=request.trace_id
+                ):
+                    parsed = json.loads(event_data.strip().replace("data: ", "").replace("\n\n", ""))
+                    if parsed.get("type") == "routed":
+                        task_type = parsed.get("task_type", "unknown")
 
-                yield f"data: {event_data}\n\n"
+                    yield f"data: {event_data}\n\n"
 
             duration_ms = (time.time() - start_time) * 1000
             task_stats[task_type]["total"] += 1

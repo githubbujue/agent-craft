@@ -9,6 +9,7 @@ from intent.classifier import IntentClassifier, IntentType
 from core.events import EventBus, Event
 from core.run_context import get_run_id
 from tools.web_search import deepseek_search_mode, explicit_web_search
+from tools.public_web_query import PublicSearchPlan, contextual_candidate, fresh_kind, public_reference_request
 import logging
 import json
 import time
@@ -64,6 +65,15 @@ class RouterAgent:
         except Exception as e:
             logger.warning(f"[RouterAgent] publish intent event failed: {e}")
 
+    def _contextual_web_plan(self, input_text, conversation_id, user_id):
+        if not deepseek_search_mode() or not contextual_candidate(input_text, explicit_web_search(input_text)):
+            return None
+        try:
+            plan = self.knowledge_qa_agent._public_web_plan(input_text, conversation_id, user_id)
+            return plan if isinstance(plan, PublicSearchPlan) else None
+        except Exception:
+            return None
+
     def route(self, input_text: str, conversation_id: Optional[str] = None,
               user_id: Optional[str] = None, context: str = "",
               is_admin: bool = False, **kwargs) -> Dict[str, Any]:
@@ -82,8 +92,12 @@ class RouterAgent:
             执行结果
         """
         _t0 = time.time()
-        task_type = self._enforce_role(self.classify_task(input_text, is_admin), is_admin)
-        logger.info(f"[RouterAgent] Routing to: {task_type.value} for input: {input_text[:50]}...")
+        public_plan = self._contextual_web_plan(input_text, conversation_id, user_id)
+        force_qa = public_plan is not None and public_plan.required and (not is_admin or bool(public_plan.query))
+        task_type = self._enforce_role(TaskType.KNOWLEDGE_QA if force_qa else self.classify_task(input_text, is_admin), is_admin)
+        if public_plan is not None and task_type == TaskType.KNOWLEDGE_QA:
+            kwargs["web_plan"] = public_plan
+        logger.info("[RouterAgent] Routing to: %s (%d chars)",task_type.value,len(input_text))
         self._publish_intent_event(task_type, input_text,
                                    duration_ms=int((time.time() - _t0) * 1000))
 
@@ -148,7 +162,11 @@ class RouterAgent:
             JSON格式的事件流
         """
         _t0 = time.time()
-        task_type = self._enforce_role(self.classify_task(input_text, is_admin), is_admin)
+        public_plan = self._contextual_web_plan(input_text, conversation_id, user_id)
+        force_qa = public_plan is not None and public_plan.required and (not is_admin or bool(public_plan.query))
+        task_type = self._enforce_role(TaskType.KNOWLEDGE_QA if force_qa else self.classify_task(input_text, is_admin), is_admin)
+        if public_plan is not None and task_type == TaskType.KNOWLEDGE_QA:
+            kwargs["web_plan"] = public_plan
         logger.info(f"[RouterAgent] Streaming route to: {task_type.value}")
         self._publish_intent_event(task_type, input_text,
                                    duration_ms=int((time.time() - _t0) * 1000))
@@ -241,7 +259,8 @@ class RouterAgent:
         # A user's explicit public web-search request should reach the bounded
         # search-enabled QA path, not be misclassified as chat or split into
         # multiple paid L3 subqueries. Ordinary L3/admin routing is unchanged.
-        if not is_admin and deepseek_search_mode() and explicit_web_search(input_text):
+        if deepseek_search_mode() and ((not is_admin and explicit_web_search(input_text))
+                or bool(fresh_kind(input_text)) or public_reference_request(input_text)):
             return TaskType.KNOWLEDGE_QA
         result = self.classifier.classify(input_text, is_admin)
 

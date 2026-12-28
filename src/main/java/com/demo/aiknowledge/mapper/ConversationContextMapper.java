@@ -15,6 +15,7 @@ public interface ConversationContextMapper extends BaseMapper<ConversationContex
             SELECT cc.* FROM conversation_context cc
             INNER JOIN conversation c ON c.id = cc.conversation_id
             WHERE c.user_id = #{userId} AND cc.user_id = #{userId}
+              AND c.private_context = FALSE
               AND cc.summary IS NOT NULL
             <if test="excludeId != null">
               AND cc.conversation_id != #{excludeId}

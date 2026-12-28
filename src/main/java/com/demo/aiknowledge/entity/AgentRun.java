@@ -23,6 +23,8 @@ public class AgentRun {
     private LocalDateTime endTime;
     private String input;
     private String output;
+    @com.baomidou.mybatisplus.annotation.TableField(updateStrategy = com.baomidou.mybatisplus.annotation.FieldStrategy.NEVER)
+    private Boolean privateContext;
     private String errorMessage;
     private String errorCode;
     private LocalDateTime createdAt;

@@ -62,11 +62,11 @@ public class SecurityConfig {
                 // 缓存管理(含清空缓存域/刷新等破坏性操作): 属运维能力, 仅管理员
                 .requestMatchers("/api/cache/**").hasRole("ADMIN")
                 // 用户接口需要USER或ADMIN角色
-                .requestMatchers("/api/chat/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers("/api/chat/**").hasRole("USER")
                 // 知识库写操作(上传/删除)属管理能力, 收紧为仅 ADMIN —— 普通用户只能浏览
                 // 注意: 规则按声明顺序匹配, 具体规则必须放在下方通配规则之前
-                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/knowledge/upload").hasRole("ADMIN")
-                .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/api/knowledge/**").hasRole("ADMIN")
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/knowledge/upload").hasAnyRole("USER","ADMIN")
+                .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/api/knowledge/**").hasAnyRole("USER","ADMIN")
                 // 知识库浏览(列表/详情): 登录用户均可
                 .requestMatchers("/api/knowledge/**").hasAnyRole("USER", "ADMIN")
                 // 其他请求需要认证

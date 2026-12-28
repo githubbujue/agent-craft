@@ -15,35 +15,35 @@ import java.util.List;
 
 @Service
 public class AgentRunServiceImpl implements AgentRunService {
-    
+
     @Resource
     private AgentRunMapper agentRunMapper;
-    
+
     @Resource
     private ToolCallService toolCallService;
-    
+
     @Override
     public void saveAgentRun(AgentRun agentRun) {
         agentRunMapper.insert(agentRun);
     }
-    
+
     @Override
     public AgentRun getAgentRunById(String id) {
-        return agentRunMapper.selectById(id);
+        return agentRunMapper.selectOne(new QueryWrapper<AgentRun>().eq("id",id).apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN));
     }
-    
+
     @Override
     public AgentRun getAgentRunByRunId(String runId) {
         return agentRunMapper.selectByRunId(runId);
     }
-    
+
     @Override
     public AgentRunResponse getAgentRunResponseById(String id) {
         AgentRun agentRun = getAgentRunById(id);
         if (agentRun == null) {
             return null;
         }
-        
+
         AgentRunResponse response = new AgentRunResponse();
         response.setId(agentRun.getId());
         response.setRunId(agentRun.getRunId());
@@ -56,38 +56,38 @@ public class AgentRunServiceImpl implements AgentRunService {
         response.setOutput(agentRun.getOutput());
         response.setErrorMessage(agentRun.getErrorMessage());
         response.setCreatedAt(agentRun.getCreatedAt());
-        
+
         return response;
     }
-    
+
     @Override
     public List<AgentRun> getAgentRunsByConversationId(String conversationId) {
         return agentRunMapper.selectByConversationId(conversationId);
     }
-    
+
     @Override
     public List<AgentRun> getAgentRunsByUserId(String userId) {
         return agentRunMapper.selectByUserId(userId);
     }
-    
+
     @Override
     public List<AgentRun> getAgentRunsByStatus(String status) {
         return agentRunMapper.selectByStatus(status);
     }
-    
+
     @Override
     public List<AgentRun> getAllAgentRuns(int page, int size) {
         Page<AgentRun> agentRunPage = new Page<>(page, size);
         QueryWrapper<AgentRun> wrapper = new QueryWrapper<>();
-        wrapper.orderByDesc("start_time");
+        wrapper.apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN).orderByDesc("start_time");
         return agentRunMapper.selectPage(agentRunPage, wrapper).getRecords();
     }
-    
+
     @Override
     public long countAgentRuns() {
         return agentRunMapper.selectCount(null);
     }
-    
+
     @Override
     public boolean updateAgentRunStatus(String runId, String status) {
         AgentRun agentRun = getAgentRunByRunId(runId);
@@ -98,7 +98,7 @@ public class AgentRunServiceImpl implements AgentRunService {
         }
         return false;
     }
-    
+
     @Override
     public AgentRunResponse getAgentRunWithSteps(String runId) {
         // 这里应该查询步骤信息，暂时返回基本信息
@@ -106,7 +106,7 @@ public class AgentRunServiceImpl implements AgentRunService {
         if (agentRun == null) {
             return null;
         }
-        
+
         AgentRunResponse response = new AgentRunResponse();
         response.setId(agentRun.getId());
         response.setRunId(agentRun.getRunId());
@@ -119,10 +119,10 @@ public class AgentRunServiceImpl implements AgentRunService {
         response.setOutput(agentRun.getOutput());
         response.setErrorMessage(agentRun.getErrorMessage());
         response.setCreatedAt(agentRun.getCreatedAt());
-        
+
         return response;
     }
-    
+
     @Override
     public AgentRunResponse getAgentRunWithStepsAndToolCalls(String runId) {
         // 这里应该查询步骤和工具调用信息，暂时返回基本信息

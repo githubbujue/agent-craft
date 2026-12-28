@@ -159,7 +159,7 @@ class OpsAgent:
         # 查询最近的QA日志
         qa_log_query = """
             SELECT question, answer, create_time 
-            FROM qa_log 
+            FROM qa_log WHERE private_context=FALSE
             ORDER BY create_time DESC 
             LIMIT 50
         """
@@ -229,7 +229,7 @@ class OpsAgent:
                 DATE(create_time) as log_date,
                 COUNT(*) as question_count
             FROM qa_log
-            WHERE create_time >= DATE_SUB(NOW(), INTERVAL 7 DAY)
+            WHERE private_context=FALSE AND create_time >= DATE_SUB(NOW(), INTERVAL 7 DAY)
             GROUP BY DATE(create_time)
             ORDER BY log_date DESC
         """
@@ -239,7 +239,7 @@ class OpsAgent:
         today_query = """
             SELECT COUNT(*) as today_count
             FROM qa_log
-            WHERE DATE(create_time) = DATE(NOW())
+            WHERE private_context=FALSE AND DATE(create_time) = DATE(NOW())
         """
         today_stats = mysql_client.fetch_one(today_query) or {}
 
@@ -282,7 +282,7 @@ class OpsAgent:
                 COUNT(*) as qa_count,
                 MAX(create_time) as last_active
             FROM qa_log
-            WHERE create_time >= DATE_SUB(NOW(), INTERVAL 7 DAY)
+            WHERE private_context=FALSE AND create_time >= DATE_SUB(NOW(), INTERVAL 7 DAY)
             GROUP BY user_id
             ORDER BY qa_count DESC
             LIMIT 20
@@ -413,7 +413,7 @@ class OpsAgent:
         hot_query = f"""
             SELECT question, COUNT(*) as count
             FROM qa_log
-            WHERE DATE(create_time) >= DATE(DATE_SUB(CURDATE(), INTERVAL {days} DAY))
+            WHERE private_context=FALSE AND DATE(create_time) >= DATE(DATE_SUB(CURDATE(), INTERVAL {days} DAY))
             GROUP BY question
             ORDER BY count DESC
             LIMIT 15
@@ -465,11 +465,11 @@ class OpsAgent:
 
         growth_query = f"""
             SELECT 
-                DATE(create_time) as log_date,
+                DATE(d.create_time) as log_date,
                 COUNT(*) as doc_count
-            FROM knowledge_doc
-            WHERE create_time >= DATE_SUB(NOW(), INTERVAL {days} DAY)
-            GROUP BY DATE(create_time)
+            FROM knowledge_doc d JOIN knowledge_base b ON b.id=d.kb_id
+            WHERE b.visibility='SHARED' AND b.status='ACTIVE' AND d.create_time >= DATE_SUB(NOW(), INTERVAL {days} DAY)
+            GROUP BY DATE(d.create_time)
             ORDER BY log_date ASC
         """
         growth_data = mysql_client.fetch_all(growth_query) or []
@@ -479,15 +479,15 @@ class OpsAgent:
                 DATE(k.create_time) as log_date,
                 COUNT(*) as chunk_count
             FROM knowledge_chunk k
-            JOIN knowledge_doc d ON k.doc_id = d.id
-            WHERE d.create_time >= DATE_SUB(NOW(), INTERVAL {days} DAY)
+            JOIN knowledge_doc d ON k.doc_id = d.id JOIN knowledge_base b ON b.id=d.kb_id
+            WHERE b.visibility='SHARED' AND b.status='ACTIVE' AND d.create_time >= DATE_SUB(NOW(), INTERVAL {days} DAY)
             GROUP BY DATE(k.create_time)
             ORDER BY log_date ASC
         """
         chunk_data = mysql_client.fetch_all(chunk_growth_query) or []
 
-        total_docs = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_doc") or {}
-        total_chunks = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_chunk") or {}
+        total_docs = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_doc d JOIN knowledge_base b ON b.id=d.kb_id WHERE b.visibility='SHARED' AND b.status='ACTIVE'") or {}
+        total_chunks = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_chunk k JOIN knowledge_doc d ON k.doc_id=d.id JOIN knowledge_base b ON b.id=d.kb_id WHERE b.visibility='SHARED' AND b.status='ACTIVE'") or {}
 
         period_label = "近7天" if period == "week" else "近30天"
         total_doc_count = total_docs.get('count', 0)
@@ -555,7 +555,7 @@ class OpsAgent:
                 SUM(CASE WHEN UPPER(status) = 'FAILED' THEN 1 ELSE 0 END) as failed_count,
                 COUNT(*) as total_count
             FROM agent_run
-            WHERE start_time >= DATE_SUB(NOW(), INTERVAL {days} DAY)
+            WHERE private_context=FALSE AND start_time >= DATE_SUB(NOW(), INTERVAL {days} DAY)
             GROUP BY DATE(start_time)
             ORDER BY log_date ASC
         """
@@ -624,9 +624,9 @@ class OpsAgent:
             SELECT
                 step_name as tool_name,
                 COUNT(*) as failure_count,
-                GROUP_CONCAT(DISTINCT LEFT(error_message, 80) SEPARATOR ' | ') as recent_errors
-            FROM agent_step
-            WHERE UPPER(status) = 'FAILED'
+                GROUP_CONCAT(DISTINCT LEFT(s.error_message, 80) SEPARATOR ' | ') as recent_errors
+            FROM agent_step s JOIN agent_run r ON r.run_id=s.run_id
+            WHERE r.private_context=FALSE AND UPPER(s.status) = 'FAILED'
             GROUP BY step_name
             ORDER BY failure_count DESC
             LIMIT 10

@@ -6,15 +6,12 @@ from urllib.parse import urlsplit
 
 from tools.base import Tool, ToolSchema, SchemaProperty, ToolMetadata
 from core.config import config
+from tools.public_web_query import opt_out, private_topic
 
 
 _DEEPSEEK_SEARCH_URL = "https://api.deepseek.com/v1/tools/search"
 _MAX_DEEPSEEK_RESULTS = 10
 _MAX_QUERY_CHARS = 300
-_PRIVATE_MARKERS = (
-    "公司内部", "内部资料", "内部文档", "内部系统", "保密", "机密", "客户名单",
-    "个人隐私", "身份证", "手机号", "密码", "密钥",
-)
 _EXPLICIT_SEARCH = (
     "联网搜索", "联网查", "请联网", "上网搜索", "网上搜索", "网上查",
     "搜索互联网", "搜索网页", "搜索网络", "查找公开", "web search", "search the web",
@@ -26,7 +23,7 @@ _NO_SEARCH = ("不要联网", "不联网", "禁止联网", "不用联网", "无�
 
 def explicit_web_search(question: str) -> bool:
     text = question.casefold()
-    return not any(x in text for x in _NO_SEARCH) and any(x in text for x in _EXPLICIT_SEARCH)
+    return not opt_out(text) and not any(x in text for x in _NO_SEARCH) and any(x in text for x in _EXPLICIT_SEARCH)
 
 
 def safe_public_query(question: str) -> bool:
@@ -34,20 +31,12 @@ def safe_public_query(question: str) -> bool:
     # private/credential data instead of sending conversation or KB passages.
     text = question.strip()
     lower = text.casefold()
-    if not text or len(text) > _MAX_QUERY_CHARS or any(x in lower for x in _NO_SEARCH):
-        return False
-    if any(x in lower for x in _PRIVATE_MARKERS):
+    if private_topic(text) or opt_out(text) or not text or len(text) > _MAX_QUERY_CHARS or any(x in lower for x in _NO_SEARCH):
         return False
     # Context-only pronouns are not useful standalone public queries; do not expand them with conversation data.
     if re.match(r"^(它|这个|那个|上面|之前|刚才)", text) and not explicit_web_search(text):
         return False
-    return not bool(re.search(
-        r"\bsk-[A-Za-z0-9_-]{12,}|\b(?:api[_-]?key|password|token|secret)\s*[:=]|"
-        r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|"
-        r"(?<!\d)1[3-9]\d{9}(?!\d)|(?<!\d)\d{17}[\dXx](?!\d)|"
-        r"\b[A-Za-z]:[\\/]|(?:https?://)[^\s]*[?&](?:token|key|password)=",
-        text, re.IGNORECASE,
-    ))
+    return True
 
 
 def deepseek_search_mode() -> bool:
@@ -116,9 +105,9 @@ class WebSearchTool(Tool):
             return {"results": [], "count": 0, "skipped": reason}
         top_k = max(1, int(parameters.get("top_k") or config.WEB_SEARCH_TOP_K))
 
+        if not safe_public_query(query):
+            return {"results": [], "count": 0, "skipped": "private_or_oversize_query"}
         if provider == "deepseek":
-            if not safe_public_query(query):
-                return {"results": [], "count": 0, "skipped": "private_or_oversize_query"}
             top_k = min(top_k, _MAX_DEEPSEEK_RESULTS)
             try:
                 raw = self._search_deepseek(query, top_k)
@@ -130,7 +119,7 @@ class WebSearchTool(Tool):
         else:
             raw = self._search_tavily(query, top_k)
             results = self._normalize(raw, provider=provider, limit=top_k)
-        return {"results": results, "count": len(results)}
+        return {"results": results, "count": len(results), "raw_count": len(raw) if isinstance(raw, list) else 0}
 
     def _search_deepseek(self, query: str, top_k: int) -> List[dict]:
         """Official search: one POST, summaries only, no fetch or redirects."""
@@ -229,13 +218,17 @@ class WebSearchTool(Tool):
                 except (TypeError, ValueError, OverflowError):
                     pass
             seen.add(url)
-            out.append({
+            hit = {
                 "title": self._plain(item.get("title"), 240) or url,
                 "url": url,
                 "snippet": snippet or summary[:600],
                 "summary": summary,
                 "score": score,
-            })
+            }
+            # Optional provider-supplied date is evidence metadata, not a freshness guarantee.
+            if item.get("date") and isinstance(item["date"], str):
+                hit["date"] = self._plain(item["date"], 40)
+            out.append(hit)
             if len(out) >= limit:
                 break
         return out

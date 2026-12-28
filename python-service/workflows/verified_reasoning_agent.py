@@ -1,6 +1,7 @@
 from typing import Dict, Any, Optional, List
 from core.llm import LLMService
 from core.vector_store import vector_store
+from core.knowledge_scope import current_scope
 from core.retrieval_evaluator import evaluate_retrieval, evaluate_answer, publish_step
 from core.faithfulness_judge import trigger_faithfulness_judge
 from core.preference_context import format_user_memory
@@ -234,6 +235,8 @@ class VerifiedReasoningAgent:
         """Reuse actual cosine search, not search()'s unthresholded/error-swallowing fallback.
         L3 owns this narrow path; L1/L2 retain their established behaviour.
         """
+        if current_scope() is not None:
+            return self.vector_store.search_strict(question, k=3, similarity_threshold=.45)
         store = self.vector_store.vector_store
         if store is None:
             directory = getattr(self.vector_store, "persist_directory", None)
@@ -267,6 +270,7 @@ class VerifiedReasoningAgent:
             if key not in sources:
                 sources[key] = {"doc_id": did, "doc": md.get("source", "未知文档"),
                                 "page": md.get("page"), "chunk_index": md.get("chunk_index"),
+                                "kb_id": md.get("kb_id"), "kb_name": md.get("kb_name"),
                                 "score": md.get("score", 0)}
         for key, entry in sources.items():
             entry["chunk_count"] = len(chunks[key])

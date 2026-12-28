@@ -182,9 +182,9 @@ class AdminCopilotAgent:
     def _get_stats(self) -> Dict[str, Any]:
         """获取统计数据"""
         try:
-            doc_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_doc") or {}
-            chunk_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_chunk") or {}
-            qa_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM qa_log") or {}
+            doc_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_doc d JOIN knowledge_base b ON b.id=d.kb_id WHERE b.visibility='SHARED' AND b.status='ACTIVE'") or {}
+            chunk_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM knowledge_chunk k JOIN knowledge_doc d ON k.doc_id=d.id JOIN knowledge_base b ON b.id=d.kb_id WHERE b.visibility='SHARED' AND b.status='ACTIVE'") or {}
+            qa_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM qa_log WHERE private_context=FALSE") or {}
             user_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM user") or {}
             unanswered_count = mysql_client.fetch_one("SELECT COUNT(*) as count FROM qa_unanswered") or {}
 

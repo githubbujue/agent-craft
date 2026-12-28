@@ -93,7 +93,7 @@ class RetrievalAgent:
         Returns:
             RetrievalResult: 检索结果
         """
-        logger.info(f"[RetrievalAgent] Starting retrieval for: {query[:50]}...")
+        logger.info("[RetrievalAgent] Starting retrieval (%d chars)",len(query))
         original_query = query
         rewritten_query = query
 
@@ -207,7 +207,7 @@ class RetrievalAgent:
         Yields:
             JSON格式的事件流
         """
-        logger.info(f"[RetrievalAgent] Stream retrieval for: {query[:50]}...")
+        logger.info("[RetrievalAgent] Stream retrieval (%d chars)",len(query))
 
         original_query = query
         rewritten_query = query

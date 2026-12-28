@@ -41,6 +41,7 @@ _STEP_NAME = {
     "faithfulness_evaluated": "忠实度评估",
     "memory_write": "记忆写入",
     "web_search": "联网搜索",
+    "knowledge_scope": "Knowledge scope",
     "provider_call": "模型调用元数据",
     "run_metrics": "运行指标",
 }
@@ -95,17 +96,33 @@ class RunRecorder:
             use_unicode=True,
         )
 
+    @staticmethod
+    def _conversation_private(cur, conversation_id, user_id, is_admin=False):
+        if is_admin or conversation_id is None:
+            return False
+        from core.conversation_lifecycle import canonical_id
+        cid, uid = canonical_id(conversation_id), canonical_id(user_id)
+        if not cid or not uid:
+            return True
+        cur.execute("SELECT private_context FROM conversation WHERE id=%s AND user_id=%s FOR UPDATE",
+                    (int(cid), int(uid)))
+        row = cur.fetchone()
+        # Deleted/missing parents cannot establish permission to expose trace content.
+        return row is None or bool(row[0])
+
     def _insert_run(self, event: Event):
         """RUN_STARTED -> INSERT agent_run (status='running')"""
         data = event.data
         conn = self._connect()
         try:
             cur = conn.cursor()
+            private = bool(data.get("private_context")) or self._conversation_private(
+                cur, data.get("conversation_id"), data.get("user_id"), data.get("is_admin", False))
             cur.execute(
                 """INSERT INTO agent_run
                    (id, run_id, trace_id, conversation_id, user_id,
-                    status, goal, input, start_time, created_at)
-                   VALUES (%s, %s, %s, %s, %s, 'RUNNING', %s, %s, %s, %s)""",
+                    status, goal, input, start_time, created_at, private_context)
+                   VALUES (%s, %s, %s, %s, %s, 'RUNNING', %s, %s, %s, %s, %s)""",
                 (
                     str(uuid.uuid4()),
                     event.run_id,
@@ -116,6 +133,7 @@ class RunRecorder:
                     data.get("input_data"),
                     event.timestamp,
                     event.timestamp,
+                    private,
                 ),
             )
             conn.commit()
@@ -130,10 +148,16 @@ class RunRecorder:
         conn = self._connect()
         try:
             cur = conn.cursor()
+            cur.execute("SELECT conversation_id,user_id,private_context FROM agent_run WHERE run_id=%s",
+                        (event.run_id,))
+            run = cur.fetchone()
+            private = True if run is None else bool(run[2]) or self._conversation_private(
+                cur, run[0], run[1], data.get("is_admin", False))
             cur.execute(
                 """UPDATE agent_run
                    SET status = %s, output = %s,
-                       error_message = %s, end_time = %s
+                       error_message = %s, end_time = %s,
+                       private_context = (private_context OR %s)
                    WHERE run_id = %s""",
                 (
                     "FAILED" if failed else "COMPLETED",
@@ -141,6 +165,7 @@ class RunRecorder:
                         data.get("output"), ensure_ascii=False),
                     data.get("error") if failed else None,
                     event.timestamp,
+                    private,
                     event.run_id,
                 ),
             )

@@ -64,9 +64,9 @@ public class AdminController {
     // --- 知识库管理 ---
     @PostMapping("/knowledge/upload")
     public Result<KnowledgeDoc> uploadDoc(@RequestParam("file") MultipartFile file,
-                                          @RequestParam(required = false) Long categoryId) {
+                                          @RequestParam(required = false) Long categoryId,@RequestParam(defaultValue="1") Long kbId) {
         // KnowledgeService.saveDoc 内部已经包含了调用 AI 解析的逻辑
-        KnowledgeDoc doc = knowledgeService.saveDoc(file, categoryId);
+        KnowledgeDoc doc = knowledgeService.uploadDoc(file,categoryId,kbId,SecurityUtils.getCurrentUserId(),true);
         
         // 因此不需要再次显式调用 aiService.parseDocument，避免重复解析
         
@@ -77,20 +77,19 @@ public class AdminController {
     public Result<Void> deleteDoc(@PathVariable Long id) {
         // 需要同时删除向量库中的数据 (这里暂时只删除了数据库记录和文件)
         // 完善建议：Python端增加删除向量接口
-        knowledgeService.deleteDoc(id);
+        knowledgeService.deleteDoc(id,SecurityUtils.getCurrentUserId(),true);
         return Result.success(null);
     }
 
     @GetMapping("/knowledge/list")
-    public Result<List<KnowledgeDoc>> listDocs(@RequestParam(required = false) Long categoryId) {
-        return Result.success(knowledgeService.listDocs(categoryId));
+    public Result<List<KnowledgeDoc>> listDocs(@RequestParam(required = false) Long categoryId,@RequestParam(defaultValue="1") Long kbId) {
+        return Result.success(knowledgeService.listDocs(categoryId,kbId,SecurityUtils.getCurrentUserId(),true));
     }
 
     @PostMapping("/knowledge/retry-parse")
     public Result<Void> retryParse(@RequestBody Map<String, Object> request) {
         Long id = Long.parseLong(request.get("id").toString());
-        String filePath = (String) request.get("filePath");
-        aiService.parseDocument(filePath, id);
+        knowledgeService.retryParse(id,SecurityUtils.getCurrentUserId(),true);
         return Result.success(null);
     }
     
@@ -102,6 +101,6 @@ public class AdminController {
         Page<QaLog> logPage = new Page<>(page, size);
         return Result.success(qaLogService.page(logPage, 
             new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<QaLog>()
-                .orderByDesc(QaLog::getCreateTime)));
+                .apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_QA).orderByDesc(QaLog::getCreateTime)));
     }
 }

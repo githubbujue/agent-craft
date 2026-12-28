@@ -8,6 +8,7 @@ public interface AdminChatService {
     AdminConversation createConversation(Long adminId, String title);
     List<AdminConversation> getHistory(Long adminId);
     AdminMessage sendMessage(Long adminId, Long conversationId, String content);
+    AdminMessage sendMessage(Long adminId, Long conversationId, String content, List<Long> kbIds, String kbMode);
 
     /**
      * 管理端流式回答（SSE）—— 与用户端 {@code ChatStreamService#streamAnswer} 同构:
@@ -22,6 +23,8 @@ public interface AdminChatService {
      */
     org.springframework.web.servlet.mvc.method.annotation.SseEmitter streamAnswer(
             Long adminId, Long conversationId, String content);
+    org.springframework.web.servlet.mvc.method.annotation.SseEmitter streamAnswer(
+            Long adminId, Long conversationId, String content, List<Long> kbIds, String kbMode);
     List<AdminMessage> getMessages(Long conversationId);
     void deleteConversation(Long conversationId);
     AdminConversation updateConversation(Long conversationId, String title, Boolean isPinned);

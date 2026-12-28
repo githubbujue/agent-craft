@@ -59,7 +59,7 @@ class ConversationLifecycleRegressionTest {
             messages, logs, contextService, lifecycle);
     private final ChatServiceImpl chat = new ChatServiceImpl(conversations, messages, logs,
             mock(AiService.class), mock(QaUnansweredService.class), contextService,
-            new ObjectMapper(), cache, persistence, contexts, lifecycle);
+            new ObjectMapper(), cache, persistence, contexts, lifecycle, mock(KnowledgeBaseService.class));
     private MockMvc mvc;
 
     @BeforeAll static void tableMetadata() {
@@ -179,6 +179,17 @@ class ConversationLifecycleRegressionTest {
         verify(contexts, never()).update(any(), any(Wrapper.class));
         verify(contexts, never()).insert(any(ConversationContext.class));
         verifyNoInteractions(redis);
+    }
+
+    @Test void crossConversationRecallRechecksPrivateFlagAfterCandidateSelection() {
+        ConversationContext stale = new ConversationContext();
+        stale.setId(1L); stale.setConversationId(CID); stale.setUserId(OWNER);
+        stale.setSummary("synthetic private content");
+        when(contexts.selectActiveRecallCandidates(OWNER, 999L, 20)).thenReturn(List.of(stale));
+        Conversation privateParent = parent(CID, OWNER);
+        privateParent.setPrivateContext(true);
+        when(conversations.selectById(CID)).thenReturn(privateParent);
+        assertTrue(contextService.findSimilarConversations(OWNER, 999L, "synthetic private content", 3).isEmpty());
     }
 
     @Test void crossConversationRecallRechecksParentOwnerAfterCandidateSelection() {

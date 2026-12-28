@@ -44,36 +44,36 @@ class SseCompletionRegressionTest {
         when(lifecycle.isActive(71L, 42L)).thenReturn(true);
         when(context.buildPromptContext(71L, 42L, "question")).thenReturn("");
         return new ChatStreamServiceImpl(mock(ConversationMapper.class), mock(MessageMapper.class),
-                userPersistence, context, lifecycle, ai, unanswered, mapper, mock(TaskExecutor.class));
+                userPersistence, context, lifecycle, ai, unanswered, mapper, mock(TaskExecutor.class), mock(KnowledgeBaseService.class));
     }
 
     private AdminChatServiceImpl adminService() {
         conversation.setId(71L); conversation.setAdminId(42L);
         return new AdminChatServiceImpl(mock(AdminConversationMapper.class), mock(AdminMessageMapper.class),
-                mock(RestTemplate.class), mapper, ai, adminPersistence, mock(TaskExecutor.class));
+                mock(RestTemplate.class), mapper, ai, adminPersistence, mock(TaskExecutor.class), mock(KnowledgeBaseService.class));
     }
 
     private void upstream(List<Map<String,Object>> events, boolean throwAfter) {
         doAnswer(inv -> {
-            Consumer<Map<String,Object>> cb = inv.getArgument(4);
+            Consumer<Map<String,Object>> cb = inv.getArgument(7);
             events.forEach(cb);
             if (throwAfter) throw new IllegalStateException("synthetic upstream read failure");
             return null;
-        }).when(ai).askStream(eq("question"), anyString(), eq(42L), eq(71L), any());
+        }).when(ai).askStream(eq("question"), anyString(), eq(42L), eq(71L), eq(List.of(1L)), isNull(), eq(false), any());
         doAnswer(inv -> {
-            Consumer<Map<String,Object>> cb = inv.getArgument(3);
+            Consumer<Map<String,Object>> cb = inv.getArgument(5);
             events.forEach(cb);
             if (throwAfter) throw new IllegalStateException("synthetic upstream read failure");
             return null;
-        }).when(ai).askStreamForAdmin(eq("question"), anyString(), eq(42L), any());
+        }).when(ai).askStreamForAdmin(eq("question"), anyString(), eq(42L), eq(List.of(1L)), isNull(), any());
     }
 
     private void runUser() {
-        ReflectionTestUtils.invokeMethod(userService(), "doStream", emitter, 42L, 71L, "question");
+        ReflectionTestUtils.invokeMethod(userService(), "doStream", emitter, 42L, 71L, "question", List.of(1L), null, false);
     }
 
     private void runAdmin() {
-        ReflectionTestUtils.invokeMethod(adminService(), "doStream", emitter, conversation, "question", "");
+        ReflectionTestUtils.invokeMethod(adminService(), "doStream", emitter, conversation, "question", "", List.of(1L), null);
     }
 
     static Stream<List<Map<String,Object>>> invalid() {

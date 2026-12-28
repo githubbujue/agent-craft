@@ -121,88 +121,68 @@ public class AiServiceImpl implements AiService {
     }
 
     @Override
-    @Async
     public void parseDocument(String filePath, Long docId) {
-        log.info("Start parsing document: {}, docId: {}", filePath, docId);
-        
-        // 更新文档状态为PROCESSING
+        throw new IllegalArgumentException("Scoped document actor required");
+    }
+
+    @Override
+    @Async
+    public void parseDocument(String filePath, Long docId, Long kbId, Long actorId, boolean isAdmin) {
+        if (actorId == null || actorId <= 0 || kbId == null || kbId <= 0)
+            throw new IllegalArgumentException("Scoped document actor required");
         KnowledgeDoc doc = knowledgeDocMapper.selectById(docId);
-        if (doc != null) {
-            doc.setStatus("PROCESSING");
-            doc.setErrorMessage(null); // 清除之前的错误信息
-            knowledgeDocMapper.updateById(doc);
-        }
-        
+        if (doc == null || !java.util.Objects.equals(doc.getKbId(), kbId)
+                || !java.util.Objects.equals(doc.getFilePath(), filePath)) return;
+        // Claim PENDING once. Retries use a scoped conditional FAILED -> PENDING update.
+        if (knowledgeDocMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<KnowledgeDoc>()
+                .eq("id", docId).eq("kb_id", kbId).eq("status", "PENDING")
+                .set("status", "PROCESSING").set("error_message", null)) != 1) return;
         try {
-            // 构建请求体
             Map<String, Object> requestBody = new HashMap<>();
             requestBody.put("file_path", filePath);
             requestBody.put("doc_id", docId);
-
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
-                    InternalApiHeaders.json(tokenSource.token()));
-
-            // 调用 Python 服务
-            String url = aiServiceUrl + "/parse";
-            ResponseEntity<Map> response = restTemplate.postForEntity(url, entity, Map.class);
-            
-            if (response.getStatusCode().is2xxSuccessful()) {
-                // 更新文档状态为COMPLETED
-                if (doc != null) {
-                    doc.setStatus("COMPLETED");
-                    doc.setErrorMessage(null);
-                    knowledgeDocMapper.updateById(doc);
-                }
-                log.info("Document parsed successfully: {}", docId);
-            } else {
-                String errorMessage = "AI Service returned error: " + response.getStatusCode();
-                throw new RuntimeException(errorMessage);
-            }
-
+            requestBody.put("kb_id", kbId);
+            requestBody.put("user_id", String.valueOf(actorId));
+            requestBody.put("is_admin", isAdmin);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, InternalApiHeaders.json(tokenSource.token()));
+            ResponseEntity<Map> response = restTemplate.postForEntity(aiServiceUrl + "/parse", entity, Map.class);
+            Map body = response.getBody();
+            if (!response.getStatusCode().is2xxSuccessful() || body == null || !"success".equals(body.get("status"))
+                    || !(body.get("chunks_count") instanceof Number count) || count.intValue() <= 0)
+                throw new IllegalStateException("Document processing did not complete");
+            knowledgeDocMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<KnowledgeDoc>()
+                    .eq("id", docId).eq("kb_id", kbId).eq("status", "PROCESSING")
+                    .set("status", "COMPLETED").set("error_message", null));
         } catch (Exception e) {
-            log.error("Document parsing failed", e);
-            // 更新文档状态为FAILED并记录错误原因
-            if (doc != null) {
-                doc.setStatus("FAILED");
-                doc.setErrorMessage(e.getMessage());
-                knowledgeDocMapper.updateById(doc);
-            }
-            log.error("Document parsing failed: {}, error: {}", docId, e.getMessage());
+            log.warn("Document parsing failed id={} cause={}", docId, e.getClass().getSimpleName());
+            knowledgeDocMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<KnowledgeDoc>()
+                    .eq("id", docId).eq("kb_id", kbId).eq("status", "PROCESSING")
+                    .set("status", "FAILED").set("error_message", "Document processing failed"));
         }
     }
 
     @Override
     public AiResponse ask(String question, String context, Long userId, Long conversationId) {
-        log.info("User question: {}, userId: {}", question, userId);
+        return ask(question, context, userId, conversationId, List.of(1L), null, false);
+    }
+
+    @Override
+    public AiResponse ask(String question, String context, Long userId, Long conversationId,
+                          List<Long> kbIds, String kbMode, boolean privateContext) {
+        log.debug("User QA request received");
         AiResponse aiResponse = new AiResponse();
 
         // 生成缓存键（包含userId，避免不同用户共享缓存导致数据泄露）
-        String cacheKey = "ai:answer:" + (userId != null ? userId : "anonymous") + ":" + question.trim().toLowerCase();
-
+        // Answers are context- and authorization-dependent. Do not reuse the legacy
+        // question-only cache (including entries from before scope enforcement).
         try {
-            // 1. 检查缓存（使用新的缓存服务）
-            AiResponse cachedResponse = cacheService.get(
-                CacheConfig.CacheConstants.CACHE_AI_ANSWER,
-                cacheKey,
-                AiResponse.class
-            );
-            if (cachedResponse != null) {
-                // 如果缓存的是错误响应，不使用缓存，重新请求
-                if (isErrorResponse(cachedResponse.getAnswer())) {
-                    log.info("Cache hit but contains error response, refreshing");
-                } else {
-                    log.info("Cache hit for question: {}", question);
-                    return cachedResponse;
-                }
-            }
-
             // 2. 构建请求（使用 /ask 接口，它内部已使用 RouterAgent）
-            Map<String, Object> requestBody = buildAiRequestBody(question, context, userId, conversationId);
+            Map<String, Object> requestBody = buildAiRequestBody(question, context, userId, conversationId, kbIds, kbMode, privateContext);
 
             // 使用原来的 /ask 接口（它内部已使用 RouterAgent）
             String url = aiServiceUrl + "/ask";
             log.info(">>> [AI Service] 正在调用 Python 服务: {}", url);
-            log.info(">>> [AI Service] 请求体: {}", requestBody);
+            log.debug("AI request prepared");
 
             // 4. 发起调用
             ResponseEntity<Map> response;
@@ -212,7 +192,7 @@ public class AiServiceImpl implements AiService {
                 response = restTemplate.postForEntity(url, entity, Map.class);
             } catch (Exception e) {
                 // 捕获网络层面的异常（如 ConnectionRefused, Timeout, UnknownHost）
-                log.error(">>> [AI Service] 网络调用失败！无法连接到 Python 服务。URL: {}", url, e);
+                log.warn("AI HTTP request failed cause={}", e.getClass().getSimpleName());
                 // 返回友好的错误响应，不暴露技术细节
                 aiResponse.setAnswer(getFriendlyErrorMessage("network"));
                 aiResponse.setSources(null);
@@ -221,7 +201,7 @@ public class AiServiceImpl implements AiService {
             }
 
             log.info("<<< [AI Service] 响应状态码: {}", response.getStatusCode());
-            log.info("<<< [AI Service] 响应体: {}", response.getBody());
+            log.debug("AI response received");
 
             // 5. 处理响应
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
@@ -229,7 +209,7 @@ public class AiServiceImpl implements AiService {
 
                 // 检查 Python 服务是否返回了预期的 answer 字段
                 if (!body.containsKey("answer")) {
-                    log.error(">>> [AI Service] Python 服务返回数据格式错误，缺少 'answer' 字段。完整响应：{}", body);
+                    log.error("AI response shape invalid");
                     // 返回友好的错误响应，不暴露技术细节
                     aiResponse.setAnswer(getFriendlyErrorMessage("format"));
                     aiResponse.setSources(null);
@@ -261,18 +241,11 @@ public class AiServiceImpl implements AiService {
                 }
 
                 // 只缓存非错误响应
-                if (!isErrorResponse(answer)) {
-                    cacheService.set(
-                        CacheConfig.CacheConstants.CACHE_AI_ANSWER,
-                        cacheKey,
-                        aiResponse
-                    );
-                }
 
                 return aiResponse;
             } else {
                 // 处理非 2xx 状态码（如 404, 500）
-                log.error(">>> [AI Service] Python 服务返回错误状态码: {}, 响应体：{}", response.getStatusCode(), response.getBody());
+                log.error("AI response HTTP status={}", response.getStatusCode());
                 // 返回友好的错误响应，不暴露技术细节
                 aiResponse.setAnswer(getFriendlyErrorMessage("status"));
                 aiResponse.setSources(null);
@@ -303,8 +276,11 @@ public class AiServiceImpl implements AiService {
      * 请求体迟早再次出现不一致, 故收敛为单一事实来源。
      */
     private Map<String, Object> buildAiRequestBody(String question, String context,
-                                                   Long userId, Long conversationId) {
+                                                   Long userId, Long conversationId, List<Long> kbIds, String kbMode, boolean privateContext) {
         Map<String, Object> requestBody = new HashMap<>();
+        requestBody.put("kb_ids", kbIds);
+        if (kbMode != null) requestBody.put("kb_mode", kbMode);
+        requestBody.put("private_context", privateContext);
         requestBody.put("question", question);
         requestBody.put("context", context);
         // 透传会话ID，供 Python 侧读写 Redis 会话记忆
@@ -331,7 +307,13 @@ public class AiServiceImpl implements AiService {
     @Override
     public void askStream(String question, String context, Long userId, Long conversationId,
                           Consumer<Map<String, Object>> onEvent) {
-        executeEventStream(buildAiRequestBody(question, context, userId, conversationId),
+        askStream(question, context, userId, conversationId, List.of(1L), null, false, onEvent);
+    }
+
+    @Override
+    public void askStream(String question, String context, Long userId, Long conversationId,
+                          List<Long> kbIds, String kbMode, boolean privateContext, Consumer<Map<String, Object>> onEvent) {
+        executeEventStream(buildAiRequestBody(question, context, userId, conversationId, kbIds, kbMode, privateContext),
                 "[AI Stream]", onEvent);
     }
 
@@ -349,8 +331,11 @@ public class AiServiceImpl implements AiService {
      * (conversation)主键各自独立，透传会共用 Python 侧 Redis 记忆键，造成两侧对话记忆串号。
      * 管理端上下文仍由调用方拼好随 context 传入。
      */
-    private Map<String, Object> buildAdminRequestBody(String question, String context, Long adminId) {
+    private Map<String, Object> buildAdminRequestBody(String question, String context, Long adminId, List<Long> kbIds, String kbMode) {
         Map<String, Object> requestBody = new HashMap<>();
+        requestBody.put("kb_ids", kbIds);
+        if (kbMode != null) requestBody.put("kb_mode", kbMode);
+        requestBody.put("private_context", false);
         requestBody.put("question", question);
         requestBody.put("context", context);
         requestBody.put("is_admin", true);
@@ -365,7 +350,13 @@ public class AiServiceImpl implements AiService {
     @Override
     public void askStreamForAdmin(String question, String context, Long adminId,
                                   Consumer<Map<String, Object>> onEvent) {
-        executeEventStream(buildAdminRequestBody(question, context, adminId),
+        askStreamForAdmin(question, context, adminId, List.of(1L), null, onEvent);
+    }
+
+    @Override
+    public void askStreamForAdmin(String question, String context, Long adminId, List<Long> kbIds, String kbMode,
+                                  Consumer<Map<String, Object>> onEvent) {
+        executeEventStream(buildAdminRequestBody(question, context, adminId, kbIds, kbMode),
                 "[Admin AI Stream]", onEvent);
     }
 
@@ -379,7 +370,7 @@ public class AiServiceImpl implements AiService {
     private void executeEventStream(Map<String, Object> requestBody, String tag,
                                     Consumer<Map<String, Object>> onEvent) {
         String url = aiServiceUrl + "/ask/stream";
-        log.info(">>> {} 调用 Python 流式接口: {}, 请求体: {}", tag, url, requestBody);
+        log.debug("{} streaming request to {}", tag, url);
 
         HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
                 InternalApiHeaders.json(tokenSource.token()));
@@ -416,7 +407,7 @@ public class AiServiceImpl implements AiService {
     @Override
     @Async
     public void generateTitle(Long conversationId, String question) {
-        log.info("Generating title for question: {}", question);
+        log.debug("Generating title");
         try {
             Map<String, Object> requestBody = new HashMap<>();
             requestBody.put("question", question);
@@ -434,7 +425,7 @@ public class AiServiceImpl implements AiService {
                     if (conversation != null) {
                         conversation.setTitle(title);
                         conversationMapper.updateById(conversation);
-                        log.info("Conversation {} title updated to: {}", conversationId, title);
+                        log.debug("Conversation title updated id={}", conversationId);
                     }
                 }
             }
@@ -444,39 +435,41 @@ public class AiServiceImpl implements AiService {
     }
 
     @Override
-    @Async
     public void deleteDoc(Long docId) {
-        log.info("Deleting document vector index for docId: {}", docId);
-        try {
-            Map<String, Object> requestBody = new HashMap<>();
-            requestBody.put("doc_id", docId);
-            // file_path 也是必需的参数，但删除逻辑不需要它，传空串
-            requestBody.put("file_path", "");
+        throw new IllegalArgumentException("Scoped document actor required");
+    }
 
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
-                    InternalApiHeaders.json(tokenSource.token()));
-
-            String url = aiServiceUrl + "/delete";
-            ResponseEntity<Map> response = restTemplate.postForEntity(url, entity, Map.class);
-
-            if (response.getStatusCode().is2xxSuccessful()) {
-                log.info("Document vector index deleted successfully: {}", docId);
-            } else {
-                log.warn("Failed to delete document vector index: {}", response.getStatusCode());
-            }
-        } catch (Exception e) {
-            log.error("Delete document vector index failed", e);
+    @Override
+    public void deleteDoc(Long docId, Long kbId, Long actorId, boolean isAdmin) {
+        if (actorId == null || actorId <= 0 || kbId == null || kbId <= 0)
+            throw new IllegalArgumentException("Scoped document actor required");
+        // Synchronous: Java must not delete the database row if vector deletion fails.
+        Map<String, Object> requestBody = new HashMap<>();
+        requestBody.put("doc_id", docId);
+        requestBody.put("file_path", "");
+        requestBody.put("kb_id", kbId);
+        requestBody.put("user_id", String.valueOf(actorId));
+        requestBody.put("is_admin", isAdmin);
+        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, InternalApiHeaders.json(tokenSource.token()));
+        ResponseEntity<Map> response = restTemplate.postForEntity(aiServiceUrl + "/delete", entity, Map.class);
+        if (!response.getStatusCode().is2xxSuccessful()) {
+            throw new IllegalStateException("Vector deletion failed");
         }
     }
 
     @Override
     public Map<String, Object> askForAdmin(String question, String context, Long adminId) {
+        return askForAdmin(question, context, adminId, List.of(1L), null);
+    }
+
+    @Override
+    public Map<String, Object> askForAdmin(String question, String context, Long adminId, List<Long> kbIds, String kbMode) {
         log.info("[Admin AI] Admin question: {}, adminId: {}", question, adminId);
         Map<String, Object> response = new HashMap<>();
 
         try {
             // 与流式链路共用同一份请求体（含 user_id 透传）—— 详见 buildAdminRequestBody 注释
-            Map<String, Object> requestBody = buildAdminRequestBody(question, context, adminId);
+            Map<String, Object> requestBody = buildAdminRequestBody(question, context, adminId, kbIds, kbMode);
 
             HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody,
                     InternalApiHeaders.json(tokenSource.token()));

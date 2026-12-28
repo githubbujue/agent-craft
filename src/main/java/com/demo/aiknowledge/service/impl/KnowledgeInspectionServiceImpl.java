@@ -45,11 +45,11 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
     @Override
     public UnansweredAnalysisResponse analyzeUnansweredQuestions(UnansweredAnalysisRequest request) {
         List<QaUnanswered> allRecords = qaUnansweredMapper.selectAll();
-        
+
         if (request.getStartDate() != null || request.getEndDate() != null) {
-            LocalDateTime start = request.getStartDate() != null ? 
+            LocalDateTime start = request.getStartDate() != null ?
                 request.getStartDate().atStartOfDay() : null;
-            LocalDateTime end = request.getEndDate() != null ? 
+            LocalDateTime end = request.getEndDate() != null ?
                 request.getEndDate().atTime(LocalTime.MAX) : null;
             allRecords = filterByTimeRange(allRecords, start, end);
         }
@@ -78,7 +78,7 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
     @Override
     public Map<String, Object> getUnansweredStatistics() {
         List<QaUnanswered> allRecords = qaUnansweredMapper.selectAll();
-        
+
         Map<String, Object> stats = new HashMap<>();
         stats.put("totalUnansweredCount", allRecords.stream().mapToInt(QaUnanswered::getCount).sum());
         stats.put("totalUniqueQuestions", allRecords.size());
@@ -87,7 +87,7 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
             .limit(10)
             .map(r -> Map.of("question", r.getQuestion(), "count", r.getCount()))
             .collect(Collectors.toList()));
-        
+
         return stats;
     }
 
@@ -108,7 +108,7 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
             if (processed.contains(record)) continue;
 
             String seedQuestion = record.getQuestion();
-            
+
             List<QaUnanswered> cluster = new ArrayList<>();
             cluster.add(record);
             processed.add(record);
@@ -146,10 +146,10 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
     private boolean isSimilar(String q1, String q2, int threshold) {
         String clean1 = cleanQuestion(q1);
         String clean2 = cleanQuestion(q2);
-        
+
         int commonChars = countCommonCharacters(clean1, clean2);
         int maxLen = Math.max(clean1.length(), clean2.length());
-        
+
         return maxLen > 0 && (double) commonChars / maxLen >= (threshold / 10.0);
     }
 
@@ -167,25 +167,25 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
 
     private String extractTopic(String question) {
         if (question == null || question.isEmpty()) return "其他";
-        
+
         Matcher matcher = CHINESE_PATTERN.matcher(question);
         List<String> chineseParts = new ArrayList<>();
         while (matcher.find()) {
             chineseParts.add(matcher.group());
         }
-        
+
         if (chineseParts.isEmpty()) return "其他";
-        
+
         String longest = chineseParts.stream()
             .max(Comparator.comparingInt(String::length))
             .orElse("其他");
-        
+
         return longest.length() > 4 ? longest.substring(0, 4) : longest;
     }
 
     private String generateClusterTopic(List<QaUnanswered> cluster) {
         Map<String, Integer> wordCount = new HashMap<>();
-        
+
         for (QaUnanswered record : cluster) {
             Matcher matcher = KEYWORD_PATTERN.matcher(record.getQuestion());
             while (matcher.find()) {
@@ -193,7 +193,7 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
                 wordCount.put(word, wordCount.getOrDefault(word, 0) + record.getCount());
             }
         }
-        
+
         return wordCount.entrySet().stream()
             .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
             .limit(3)
@@ -203,11 +203,11 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
 
     private String summarizeTopic(List<QaUnanswered> cluster) {
         if (cluster.isEmpty()) return "";
-        
+
         QaUnanswered top = cluster.stream()
             .max(Comparator.comparingInt(QaUnanswered::getCount))
             .orElse(cluster.get(0));
-        
+
         String question = top.getQuestion();
         if (question.length() <= 20) return question;
         return question.substring(0, 20) + "...";
@@ -215,7 +215,7 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
 
     private List<String> extractKeywords(List<QaUnanswered> cluster) {
         Map<String, Integer> wordCount = new HashMap<>();
-        
+
         for (QaUnanswered record : cluster) {
             Matcher matcher = KEYWORD_PATTERN.matcher(record.getQuestion());
             while (matcher.find()) {
@@ -225,7 +225,7 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
                 }
             }
         }
-        
+
         return wordCount.entrySet().stream()
             .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
             .limit(5)
@@ -246,10 +246,10 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
             suggestion.setTopic(cluster.getTopic());
             suggestion.setQuestionCount(cluster.getTotalCount());
             suggestion.setSuggestedKeywords(cluster.getSuggestedKeywords());
-            
+
             String category = matchCategory(cluster, existingCategories);
             suggestion.setRelatedCategory(category);
-            
+
             if (cluster.getTotalCount() >= 10) {
                 suggestion.setPriority("高");
                 suggestion.setSuggestionType("紧急补库");
@@ -318,9 +318,9 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
         int unaccessedDays = request.getUnaccessedDays() != null ? request.getUnaccessedDays() : DEFAULT_UNACCESSED_DAYS;
         double similarityThreshold = request.getSimilarityThreshold() != null ? request.getSimilarityThreshold() : DEFAULT_SIMILARITY_THRESHOLD;
 
-        List<KnowledgeDoc> allDocs = knowledgeDocMapper.selectList(null);
-        List<KnowledgeChunk> allChunks = knowledgeChunkMapper.selectList(null);
-        List<DocViewLog> allViewLogs = docViewLogMapper.selectList(null);
+        List<KnowledgeDoc> allDocs = knowledgeDocMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<KnowledgeDoc>().inSql("kb_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_LIBRARIES));
+        List<KnowledgeChunk> allChunks = knowledgeChunkMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<KnowledgeChunk>().inSql("doc_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_DOCUMENTS));
+        List<DocViewLog> allViewLogs = docViewLogMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<DocViewLog>().inSql("doc_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_DOCUMENTS));
         List<KnowledgeCategory> categories = knowledgeCategoryMapper.selectList(null);
         Map<Long, String> categoryMap = categories.stream()
             .collect(Collectors.toMap(KnowledgeCategory::getId, KnowledgeCategory::getName));
@@ -412,9 +412,9 @@ public class KnowledgeInspectionServiceImpl implements KnowledgeInspectionServic
 
     @Override
     public Map<String, Object> getLibraryInspectionStats() {
-        List<KnowledgeDoc> allDocs = knowledgeDocMapper.selectList(null);
-        List<KnowledgeChunk> allChunks = knowledgeChunkMapper.selectList(null);
-        List<DocViewLog> allViewLogs = docViewLogMapper.selectList(null);
+        List<KnowledgeDoc> allDocs = knowledgeDocMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<KnowledgeDoc>().inSql("kb_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_LIBRARIES));
+        List<KnowledgeChunk> allChunks = knowledgeChunkMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<KnowledgeChunk>().inSql("doc_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_DOCUMENTS));
+        List<DocViewLog> allViewLogs = docViewLogMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<DocViewLog>().inSql("doc_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_DOCUMENTS));
 
         Map<String, Object> stats = new HashMap<>();
         stats.put("totalDocs", allDocs.size());

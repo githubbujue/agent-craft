@@ -29,4 +29,5 @@ public interface ChatStreamService {
      * @return SSE 发射器（前端按 text/event-stream 读取）
      */
     SseEmitter streamAnswer(Long userId, Long conversationId, String content);
+    SseEmitter streamAnswer(Long userId, Long conversationId, String content, java.util.List<Long> kbIds, String kbMode);
 }

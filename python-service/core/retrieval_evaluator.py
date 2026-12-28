@@ -214,12 +214,17 @@ def evaluate_answer(question: str, answer: str, sources: list,
         score += 30
     if 20 <= metrics["answer_length"] <= 5000:
         score += 20
-    metrics["quality_score"] = score
+    # A returned webpage is not proof that the answer is current or correct.
+    if any(isinstance(x, dict) and str(x.get("doc_id","")).startswith("web:") for x in (sources or [])):
+        metrics["quality_score"] = None
+        metrics["quality_score_reason"] = "web_source_count_not_answer_correctness"
+    else:
+        metrics["quality_score"] = score
 
     _publish("answer_generated", {
         "input": question[:200],
         "output": metrics,
         "duration_ms": int((time.time() - start) * 1000) + int(gen_ms or 0),
     })
-    logger.info(f"[Evaluator][{chain}] answer quality={score} fallback={metrics['is_fallback']}")
+    logger.info(f"[Evaluator][{chain}] answer quality={metrics['quality_score']} fallback={metrics['is_fallback']}")
     return metrics

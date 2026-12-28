@@ -272,9 +272,11 @@ def test_web_fallback_notice_is_in_end_and_memory(setup, monkeypatch, mode):
         Document(page_content="网页内容", metadata={"doc_id": "web:test", "source": "示例",
                  "url": "https://example.test/guide", "score": 0.8}),
     ])
-    events = run_stream(s)
+    monkeypatch.setattr(config, "WEB_SEARCH_ENABLED", True)
+    s.agent.vector_store.search.return_value = []
+    events = run_stream(s, Q1)
     text = "".join(item["content"] for item in events if item["type"] == "token")
-    assert text.startswith("🌐 知识库中未找到相关资料")
+    assert text.startswith("🌐 已执行联网搜索" if mode == "tool" else "🌐 已请求联网检索")
     assert events[-2]["content"] == text
     assert_one_memory_write(s, text)
     args = s.agent.llm_service.get_answer_stream.call_args.kwargs
@@ -416,3 +418,6 @@ def test_rerank_tool_unavailable_reports_original_order():
     ], "top_k": 1})
     assert out["reranked_documents"][0]["metadata"]["score"] == 0.7
     assert out["fallback_reason"] == "reranker_unavailable"
+
+
+pytestmark = pytest.mark.usefixtures('mock_default_library_scope')

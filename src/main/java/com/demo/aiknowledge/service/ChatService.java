@@ -8,6 +8,7 @@ public interface ChatService {
     Conversation createConversation(Long userId, String title);
     List<Conversation> getHistory(Long userId);
     Message sendMessage(Long userId, Long conversationId, String content);
+    Message sendMessage(Long userId, Long conversationId, String content, List<Long> kbIds, String kbMode);
     List<Message> getMessages(Long conversationId);
     void deleteConversation(Long conversationId);
     Conversation updateConversation(Long conversationId, String title, Boolean isPinned);

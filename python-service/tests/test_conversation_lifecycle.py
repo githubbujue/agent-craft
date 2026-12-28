@@ -232,3 +232,6 @@ def test_sse_answer_late_after_delete_marks_memory_skipped(setup, store, monkeyp
     assert redis.writes == 0
     writes = event_records(s, "memory_write")
     assert len(writes) == 1 and writes[0].data["status"] == "SKIPPED"
+
+
+pytestmark = pytest.mark.usefixtures('mock_default_library_scope')

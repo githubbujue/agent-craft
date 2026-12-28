@@ -22,7 +22,7 @@ def canonical_id(value):
 
 
 @contextmanager
-def locked_conversation(conversation_id, user_id):
+def locked_conversation(conversation_id, user_id, require_nonprivate=False):
     cid, uid = canonical_id(conversation_id), canonical_id(user_id)
     if not cid or not uid:
         yield None
@@ -35,7 +35,8 @@ def locked_conversation(conversation_id, user_id):
         conn.start_transaction(isolation_level="READ COMMITTED")
         cursor = conn.cursor()
         cursor.execute(
-            "SELECT id FROM conversation WHERE id = %s AND user_id = %s FOR UPDATE",
+            "SELECT id FROM conversation WHERE id = %s AND user_id = %s"
+            + (" AND private_context=FALSE" if require_nonprivate else "") + " FOR UPDATE",
             (int(cid), int(uid)),
         )
         active = cursor.fetchone() is not None

@@ -69,6 +69,14 @@ public class ConversationLifecycle {
         return row != null && (owner == null || Objects.equals(owner, row.getUserId()));
     }
 
+    /** Private-library history must not spill into other conversations or shared QA logs. */
+    public boolean isSharedRecallActive(Long id, Long owner) {
+        if (id == null || owner == null) return false;
+        Conversation row = conversationMapper.selectById(id);
+        return row != null && Objects.equals(owner, row.getUserId())
+                && !Boolean.TRUE.equals(row.getPrivateContext());
+    }
+
     public void clearAfterCommit(Long id) {
         if (!TransactionSynchronizationManager.isSynchronizationActive()) {
             throw new IllegalStateException("Conversation deletion must be transactional");

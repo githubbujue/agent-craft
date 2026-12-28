@@ -1,3 +1,5 @@
+import KnowledgeScope, { useKnowledgeScope } from '../components/KnowledgeScope';
+import { sourceLibraryLabel } from '../utils/knowledgeLibraries.js';
 import { useState, useEffect, useRef } from 'react';
 import Markdown from '../components/Markdown';
 import { useNavigate } from 'react-router-dom';
@@ -64,6 +66,7 @@ export default function Chat() {
   const userId = parseInt(localStorage.getItem('userId'));
   const [conversations, setConversations] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
+  const kbScope = useKnowledgeScope(knowledgeAPI, userId, currentConversation?.id, false);
   const [messages, setMessages] = useState([]);
   const [inputMessage, setInputMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -164,17 +167,20 @@ export default function Chat() {
           <h4>参考来源:</h4>
           <ul>
             {sources.map((s, i) => {
-              const { icon, name } = getFileInfo(s.doc || s.doc_name);
+              const { icon, name } = getFileInfo(s.doc || s.doc_name || s.docName);
               const chunkLabel = s.chunk_count > 1 ? `（${s.chunk_count} 段）` : '';
+              const docId = s.doc_id || s.docId;
+              const isDocument = /^\d+$/.test(String(docId || ''));
+              const label = sourceLibraryLabel(s);
               return (
                 <li key={i}>
-                  {s.source && (s.source.startsWith('http://') || s.source.startsWith('https://')) ? (
-                      <span className="source-link" onClick={() => window.open(s.source, '_blank')}>
-                        {icon} {name}{chunkLabel}
+                  {!isDocument && s.source && (s.source.startsWith('http://') || s.source.startsWith('https://')) ? (
+                      <span className="source-link" onClick={() => window.open(s.source, '_blank', 'noopener,noreferrer')}>
+                        {icon} {name}{chunkLabel}{label}
                       </span>
                   ) : (
-                      <span className="source-link" onClick={() => window.open(`/knowledge?docId=${s.doc_id || s.docId}&page=${s.page}`, '_blank')}>
-                        {icon} {name}{chunkLabel}
+                      <span className="source-link" onClick={() => isDocument && window.open(`/knowledge?docId=${encodeURIComponent(docId)}`, '_blank', 'noopener,noreferrer')}>
+                        {icon} {name}{chunkLabel}{label}
                       </span>
                   )}
                 </li>
@@ -341,13 +347,15 @@ export default function Chat() {
   const handleSendMessage = async (e, overrideText) => {
     e.preventDefault();
     const text = overrideText !== undefined ? overrideText : inputMessage;
-    if (!text.trim() && !uploadedImage) return;
+    if ((!text.trim() && !uploadedImage) || !kbScope.canSend || loading) return;
+    const selectedKbScope = kbScope.request();
 
     // 允许"进来就能提问": 还没有会话时静默创建一个, 不必先点"开始新对话"
     let conv = currentConversation;
     if (!conv) {
       conv = await handleCreateConversation();
       if (!conv) return;
+      kbScope.preserveDraft(conv.id, selectedKbScope);
     }
 
     let messageContent = text;
@@ -404,7 +412,8 @@ export default function Chat() {
         {
           userId,
           conversationId: conv.id,
-          content: aiRequestContent
+          content: aiRequestContent,
+          ...selectedKbScope
         },
         {
           onEvent: (evt) => {
@@ -858,6 +867,7 @@ export default function Chat() {
                   </div>
                 )}
 
+                <KnowledgeScope scope={kbScope} disabled={loading} />
                 <form className="chat-input-area" onSubmit={handleSendMessage}>
                   <textarea
                     value={inputMessage}
@@ -898,7 +908,7 @@ export default function Chat() {
                         ⏹️
                       </button>
                     )}
-                    <button type="submit" className="send-btn" disabled={!inputMessage.trim() && !uploadedImage}>
+                    <button type="submit" className="send-btn" disabled={(!inputMessage.trim() && !uploadedImage) || !kbScope.canSend || loading}>
                       ➤
                     </button>
                   </div>

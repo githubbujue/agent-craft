@@ -1,3 +1,6 @@
+import KnowledgeScope, { useKnowledgeScope } from '../../components/KnowledgeScope';
+import { sourceLibraryLabel } from '../../utils/knowledgeLibraries.js';
+import { knowledgeManagementAPI } from '../../api/admin';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -125,6 +128,7 @@ export default function AdminChat() {
   const adminId = parseInt(localStorage.getItem('adminId'));
   const [conversations, setConversations] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
+  const kbScope = useKnowledgeScope(knowledgeManagementAPI, adminId, currentConversation?.id, true);
   const [messages, setMessages] = useState([]);
   const [inputMessage, setInputMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -210,16 +214,19 @@ export default function AdminChat() {
           <h4>参考来源:</h4>
           <ul>
             {sources.map((s, i) => {
-              const { icon, name } = getFileInfo(s.doc || s.doc_name);
+              const { icon, name } = getFileInfo(s.doc || s.doc_name || s.docName);
+              const docId = s.doc_id || s.docId;
+              const isDocument = /^\d+$/.test(String(docId || ''));
+              const label = sourceLibraryLabel(s);
               return (
                 <li key={i}>
-                  {s.source && (s.source.startsWith('http://') || s.source.startsWith('https://')) ? (
-                      <span className="source-link" onClick={() => window.open(s.source, '_blank')}>
-                        {icon} {name}
+                  {!isDocument && s.source && (s.source.startsWith('http://') || s.source.startsWith('https://')) ? (
+                      <span className="source-link" onClick={() => window.open(s.source, '_blank', 'noopener,noreferrer')}>
+                        {icon} {name}{label}
                       </span>
                   ) : (
-                      <span className="source-link" onClick={() => window.open(`/knowledge?docId=${s.doc_id || s.docId}&page=${s.page}`, '_blank')}>
-                        {icon} {name}
+                      <span className="source-link" onClick={() => isDocument && window.open(`/admin/knowledge?docId=${encodeURIComponent(docId)}`, '_blank', 'noopener,noreferrer')}>
+                        {icon} {name}{label}
                       </span>
                   )}
                 </li>
@@ -368,7 +375,7 @@ export default function AdminChat() {
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
-    if (!inputMessage.trim()) return;
+    if (!inputMessage.trim() || !kbScope.canSend || loading) return;
     if (!currentConversation) return;
 
     const userMessage = {
@@ -408,7 +415,7 @@ export default function AdminChat() {
       // 已接收的正文（用于判断"是否已经出现可见内容"）
       let streamedText = '';
       await adminChatAPI.sendMessageStream(
-        { conversationId: currentConversation.id, content: inputMessage },
+        { conversationId: currentConversation.id, content: inputMessage, ...kbScope.request() },
         {
           onEvent: (evt) => {
             if (abortedRequests.has(requestId)) return;
@@ -745,6 +752,7 @@ export default function AdminChat() {
 
             <div className="admin-input-container">
               <div className="admin-input-wrapper">
+                <KnowledgeScope scope={kbScope} disabled={loading} />
                 <form className="admin-chat-input-area" onSubmit={handleSendMessage}>
                   <textarea
                     value={inputMessage}
@@ -769,7 +777,7 @@ export default function AdminChat() {
                         ⏹️
                       </button>
                     )}
-                    <button type="submit" className="admin-send-btn" disabled={!inputMessage.trim()}>
+                    <button type="submit" className="admin-send-btn" disabled={!inputMessage.trim() || !kbScope.canSend || loading}>
                       ➤
                     </button>
                   </div>

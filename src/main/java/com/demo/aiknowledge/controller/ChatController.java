@@ -29,6 +29,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/chat")
 @RequiredArgsConstructor
+@org.springframework.security.access.prepost.PreAuthorize("hasRole('USER')")
 public class ChatController {
 
     private final ChatService chatService;
@@ -51,7 +52,7 @@ public class ChatController {
     public SseEmitter streamMessage(@RequestBody ChatRequest request) {
         // 身份取自 JWT（与同步链路一致, 不信任前端传参）
         Long userId = SecurityUtils.getCurrentUserId();
-        return chatStreamService.streamAnswer(userId, request.getConversationId(), request.getContent());
+        return chatStreamService.streamAnswer(userId, request.getConversationId(), request.getContent(), request.getKbIds(), request.getKbMode());
     }
 
     @PostMapping("/conversations")
@@ -72,7 +73,7 @@ public class ChatController {
     public Result<Message> sendMessage(@RequestBody ChatRequest request) {
         // 身份取自 token; 请求体中的 userId 一律忽略（可被伪造）
         Long userId = SecurityUtils.getCurrentUserId();
-        return Result.success(chatService.sendMessage(userId, request.getConversationId(), request.getContent()));
+        return Result.success(chatService.sendMessage(userId, request.getConversationId(), request.getContent(), request.getKbIds(), request.getKbMode()));
     }
 
     @GetMapping("/messages")
@@ -130,7 +131,10 @@ public class ChatController {
 
     // 查看临时图片
     @GetMapping("/view/image/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("permitAll()")
     public ResponseEntity<Resource> viewImage(@PathVariable String id) {
+        // Chat attachments are separate from KB storage; never match arbitrary paths.
+        if (!id.matches("[a-fA-F0-9-]{36}")) return ResponseEntity.notFound().build();
         try {
             File dir = new File(tempDir);
             if (!dir.exists()) {

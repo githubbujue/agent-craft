@@ -50,11 +50,13 @@ public class ChatPersistenceServiceImpl implements ChatPersistenceService {
     @Transactional
     public Message saveAssistantMessage(Long conversationId, Long userId, String question,
                                         String answer, String sourcesJson, String taskType) {
-        conversationLifecycle.requireOwnedForUpdate(conversationId, userId);
+        com.demo.aiknowledge.entity.Conversation row = conversationLifecycle.requireOwnedForUpdate(conversationId, userId);
+        boolean privateContext = row != null && Boolean.TRUE.equals(row.getPrivateContext());
         Message aiMsg = new Message();
         aiMsg.setConversationId(conversationId);
         aiMsg.setRole("assistant");
         aiMsg.setContent(answer);
+        aiMsg.setPrivateContext(privateContext);
         aiMsg.setSources(sourcesJson);
         aiMsg.setTaskType(taskType);
         aiMsg.setCreateTime(LocalDateTime.now());
@@ -69,6 +71,7 @@ public class ChatPersistenceServiceImpl implements ChatPersistenceService {
         qaLog.setMessageId(aiMsg.getId());
         qaLog.setQuestion(question);
         qaLog.setAnswer(answer);
+        qaLog.setPrivateContext(privateContext);
         qaLog.setCreateTime(LocalDateTime.now());
         // Both inserts and the conversation update share this transaction.
         // Never leave a saved assistant message without its exact QA log.

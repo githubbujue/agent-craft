@@ -105,7 +105,7 @@ public class ReportServiceImpl implements ReportService {
             .collect(Collectors.toList());
 
         report.setDaily(dailyItems);
-        
+
         List<ReportResponse.HotQuestionItem> weeklyItems = filteredQuestions.stream()
             .map(q -> {
                 ReportResponse.HotQuestionItem item = new ReportResponse.HotQuestionItem();
@@ -133,8 +133,8 @@ public class ReportServiceImpl implements ReportService {
         LocalDate endDate = request.getEndDate() != null ? request.getEndDate() : LocalDate.now();
         LocalDate startDate = request.getStartDate() != null ? request.getStartDate() : endDate.minusDays(30);
 
-        List<KnowledgeDoc> allDocs = knowledgeDocMapper.selectList(null);
-        List<KnowledgeChunk> allChunks = knowledgeChunkMapper.selectList(null);
+        List<KnowledgeDoc> allDocs = knowledgeDocMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<KnowledgeDoc>().inSql("kb_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_LIBRARIES));
+        List<KnowledgeChunk> allChunks = knowledgeChunkMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<KnowledgeChunk>().inSql("doc_id", com.demo.aiknowledge.common.AdminPrivacy.SHARED_DOCUMENTS));
 
         report.setTotalDocs(allDocs.size());
         report.setTotalChunks(allChunks.size());
@@ -198,7 +198,7 @@ public class ReportServiceImpl implements ReportService {
         LocalDateTime startDateTime = startDate.atStartOfDay();
         LocalDateTime endDateTime = endDate.atTime(LocalTime.MAX);
 
-        List<AgentRun> allRuns = agentRunMapper.selectList(null);
+        List<AgentRun> allRuns = agentRunMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<AgentRun>().select("run_id","status","start_time","end_time").apply(com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN));
 
         List<AgentRun> filteredRuns = allRuns.stream()
             .filter(r -> r.getStartTime() != null)
@@ -269,7 +269,7 @@ public class ReportServiceImpl implements ReportService {
         LocalDateTime startDateTime = startDate.atStartOfDay();
         LocalDateTime endDateTime = endDate.atTime(LocalTime.MAX);
 
-        List<ToolCall> allToolCalls = toolCallMapper.selectList(null);
+        List<ToolCall> allToolCalls = toolCallMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<ToolCall>().inSql("run_id", com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN_IDS));
 
         List<ToolCall> failedCalls = allToolCalls.stream()
             .filter(tc -> "failed".equalsIgnoreCase(tc.getStatus()))

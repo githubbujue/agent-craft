@@ -50,6 +50,7 @@ public class ChatServiceImpl implements ChatService {
     private final ChatPersistenceService chatPersistenceService;
     private final ConversationContextMapper conversationContextMapper;
     private final ConversationLifecycle conversationLifecycle;
+    private final com.demo.aiknowledge.service.KnowledgeBaseService knowledgeBaseService;
 
     @Override
     public Conversation createConversation(Long userId, String title) {
@@ -90,6 +91,11 @@ public class ChatServiceImpl implements ChatService {
 
     @Override
     public Message sendMessage(Long userId, Long conversationId, String content) {
+        return sendMessage(userId, conversationId, content, null, null);
+    }
+
+    @Override
+    public Message sendMessage(Long userId, Long conversationId, String content, List<Long> kbIds, String kbMode) {
         // 0. 归属校验: conversationId 由前端传入, 可被伪造 —— 只能向自己的会话发消息。
         //    userId 由 Controller 从 JWT 提取（可信）, conversation 归属从数据库读取（可信）。
         Conversation conversation = conversationMapper.selectById(conversationId);
@@ -102,6 +108,9 @@ public class ChatServiceImpl implements ChatService {
 
         // 1. 短事务①: 用户消息先落库并立即提交
         //    即使后续 AI 调用失败, 用户输入也不会丢（不会出现"消息凭空消失"）
+        List<Long> scope = com.demo.aiknowledge.service.ChatKnowledgeScope.select(knowledgeBaseService, kbIds, kbMode, userId, false);
+        boolean privateContext = com.demo.aiknowledge.service.ChatKnowledgeScope.markPrivate(
+                conversationMapper, conversationLifecycle, conversation, userId, knowledgeBaseService.isPersonalScope(scope));
         chatPersistenceService.saveUserMessage(conversationId, userId, content);
 
         // 2. 首条消息 → 异步生成标题（@Async, 不阻塞本线程）
@@ -127,7 +136,7 @@ public class ChatServiceImpl implements ChatService {
         //    失败时仅记录日志并向上抛出, 不产生"用户消息被回滚但 Python 侧记忆已写入"的跨系统不一致
         AiResponse aiResponse;
         try {
-            aiResponse = aiService.ask(content, conversationContext, userId, conversationId);
+            aiResponse = aiService.ask(content, conversationContext, userId, conversationId, scope, kbMode, privateContext);
         } catch (Exception e) {
             log.error("AI 服务调用失败, 用户消息已持久化 - conversationId: {}, error: {}",
                     conversationId, e.getMessage());
@@ -148,7 +157,7 @@ public class ChatServiceImpl implements ChatService {
         // 5. 短事务②: 再锁会话并确认仍存在，禁止晚到回答重建已删除会话。
         Message saved = chatPersistenceService.saveAssistantMessage(
                 conversationId, userId, content, answer, sourcesJson, taskType);
-        if ((aiResponse.getSources() == null || aiResponse.getSources().isEmpty())
+        if (!privateContext && !Boolean.TRUE.equals(saved.getPrivateContext()) && (aiResponse.getSources() == null || aiResponse.getSources().isEmpty())
                 && answer != null && (answer.contains("抱歉") || answer.contains("无法回答"))) {
             qaUnansweredService.recordUnansweredQuestion(content);
         }

@@ -42,3 +42,25 @@ def mock_tool():
             return {"result": f"处理: {parameters.get('query', '')}"}
 
     return MockTool()
+
+
+@pytest.fixture
+def mock_default_library_scope(monkeypatch):
+    """Legacy HTTP tests already stub the QA/parser. Stub the new database scope
+    as a known shared library rather than accidentally contacting configured MySQL.
+    Stage8 tests exercise the real scope logic separately.
+    """
+    from contextlib import contextmanager
+    from core.knowledge_scope import make_scope, Library
+    from api import routes, agent_routes
+    def authorize(ids, actor, admin, conversation_id=None, private_context=False, mode="manual"):
+        assert not ids or ids == [1]
+        assert not private_context and mode == "manual"
+        return make_scope(ids, actor, admin)
+    monkeypatch.setattr(routes, "authorize_read", authorize)
+    monkeypatch.setattr(agent_routes, "authorize_read", authorize)
+    @contextmanager
+    def doc_lock(doc_id, kb_id, actor, admin, *, parse_path=None):
+        assert kb_id == 1
+        yield None, Library(1,"Synthetic shared","SHARED",None), {"file_path":parse_path,"doc_name":"synthetic"}
+    monkeypatch.setattr(routes, "locked_document", doc_lock)

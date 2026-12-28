@@ -11,11 +11,11 @@ import java.util.Map;
 
 @Mapper
 public interface AgentStepMapper extends BaseMapper<AgentStep> {
-    
-    @Select("SELECT * FROM agent_step WHERE run_id = #{runId} ORDER BY created_at ASC")
+
+    @Select("SELECT * FROM agent_step WHERE run_id = #{runId} AND run_id IN (" + com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN_IDS + ") ORDER BY created_at ASC")
     List<AgentStep> selectByRunId(String runId);
-    
-    @Select("SELECT * FROM agent_step WHERE status = #{status} ORDER BY created_at DESC")
+
+    @Select("SELECT * FROM agent_step WHERE status = #{status} AND run_id IN (" + com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN_IDS + ") ORDER BY created_at DESC")
     List<AgentStep> selectByStatus(String status);
 
     // ===================== 评估看板统计 =====================
@@ -74,6 +74,7 @@ public interface AgentStepMapper extends BaseMapper<AgentStep> {
             + "s.created_at AS createdAt "
             + "FROM agent_step s LEFT JOIN agent_run r ON s.run_id = r.run_id "
             + "WHERE s.step_type = 'faithfulness_evaluated' AND JSON_VALID(s.output) "
+            + "AND s.run_id IN (" + com.demo.aiknowledge.common.AdminPrivacy.VISIBLE_RUN_IDS + ") "
             + "AND CAST(s.output->>'$.faithfulness' AS DECIMAL(5,3)) < #{threshold} "
             + "ORDER BY s.created_at DESC LIMIT #{limit}")
     List<Map<String, Object>> selectLowFaithfulness(@Param("threshold") double threshold,

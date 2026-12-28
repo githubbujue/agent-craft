@@ -1,6 +1,8 @@
 package com.demo.aiknowledge.controller;
 
 import com.demo.aiknowledge.config.CacheConfig;
+import com.demo.aiknowledge.common.ErrorCode;
+import com.demo.aiknowledge.exception.BusinessException;
 import com.demo.aiknowledge.service.CacheService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +24,14 @@ import java.util.Set;
 public class CacheController {
 
     private final CacheService cacheService;
+    private static final Set<String> MANAGED = Set.of(
+            CacheConfig.CacheConstants.CACHE_AI_ANSWER, CacheConfig.CacheConstants.CACHE_USER_SESSION,
+            CacheConfig.CacheConstants.CACHE_DOC_METADATA, CacheConfig.CacheConstants.CACHE_CONVERSATION_CONTEXT,
+            CacheConfig.CacheConstants.CACHE_VECTOR_SEARCH);
+    private static void requireManaged(String name) {
+        if (!MANAGED.contains(name)) throw new BusinessException(ErrorCode.FORBIDDEN);
+    }
+
 
     /**
      * 获取缓存统计信息
@@ -54,6 +64,7 @@ public class CacheController {
      */
     @GetMapping("/{cacheName}/info")
     public Map<String, Object> getCacheInfo(@PathVariable String cacheName) {
+        requireManaged(cacheName);
         Map<String, Object> result = new HashMap<>();
 
         result.put("cacheName", cacheName);
@@ -61,14 +72,8 @@ public class CacheController {
         result.put("size", cacheService.getSize(cacheName));
         result.put("hitRate", cacheService.getHitRate(cacheName));
 
-        // 获取缓存键（限制前100个）
-        Set<String> keys = cacheService.keys(cacheName, "*");
-        if (keys != null && !keys.isEmpty()) {
-            List<String> keyList = keys.stream().limit(100).toList();
-            result.put("keys", keyList);
-            result.put("totalKeys", keys.size());
-        }
-
+        // Administrative operators may view aggregate health, not content or
+        // arbitrary keys (those can contain private conversation/KB material).
         return result;
     }
 
@@ -76,47 +81,13 @@ public class CacheController {
      * 获取缓存值
      */
     @GetMapping("/{cacheName}/key/{key}")
-    public Map<String, Object> getCacheValue(
-            @PathVariable String cacheName,
-            @PathVariable String key) {
-        Map<String, Object> result = new HashMap<>();
-
-        // 检查缓存是否存在
-        boolean exists = cacheService.exists(cacheName, key);
-        result.put("exists", exists);
-
-        if (exists) {
-            // 获取缓存值（作为Object返回，前端需要根据类型处理）
-            Object value = cacheService.get(cacheName, key, Object.class);
-            result.put("value", value);
-
-            // 获取过期时间
-            Long expire = cacheService.getExpire(cacheName, key);
-            result.put("expireSeconds", expire);
-        }
-
-        return result;
+    public Map<String, Object> getCacheValue(@PathVariable String cacheName, @PathVariable String key) {
+        throw new BusinessException(ErrorCode.FORBIDDEN);
     }
 
-    /**
-     * 删除缓存键
-     */
     @DeleteMapping("/{cacheName}/key/{key}")
-    public Map<String, Object> deleteCacheKey(
-            @PathVariable String cacheName,
-            @PathVariable String key) {
-        Map<String, Object> result = new HashMap<>();
-
-        boolean existed = cacheService.exists(cacheName, key);
-        cacheService.delete(cacheName, key);
-
-        result.put("success", true);
-        result.put("cacheName", cacheName);
-        result.put("key", key);
-        result.put("existed", existed);
-
-        log.info("Cache key deleted - name: {}, key: {}", cacheName, key);
-        return result;
+    public Map<String, Object> deleteCacheKey(@PathVariable String cacheName, @PathVariable String key) {
+        throw new BusinessException(ErrorCode.FORBIDDEN);
     }
 
     /**
@@ -124,6 +95,7 @@ public class CacheController {
      */
     @DeleteMapping("/{cacheName}")
     public Map<String, Object> clearCache(@PathVariable String cacheName) {
+        requireManaged(cacheName);
         Map<String, Object> result = new HashMap<>();
 
         long sizeBefore = cacheService.getSize(cacheName);
@@ -142,6 +114,7 @@ public class CacheController {
      */
     @PostMapping("/{cacheName}/refresh")
     public Map<String, Object> refreshCache(@PathVariable String cacheName) {
+        requireManaged(cacheName);
         Map<String, Object> result = new HashMap<>();
 
         long sizeBefore = cacheService.getSize(cacheName);
@@ -229,43 +202,8 @@ public class CacheController {
      */
     @PostMapping("/batch")
     public Map<String, Object> batchOperation(@RequestBody Map<String, Object> request) {
-        Map<String, Object> result = new HashMap<>();
-
-        String operation = (String) request.get("operation");
-        String cacheName = (String) request.get("cacheName");
-        List<String> keys = (List<String>) request.get("keys");
-
-        if (operation == null || cacheName == null) {
-            result.put("success", false);
-            result.put("message", "Operation and cacheName are required");
-            return result;
-        }
-
-        switch (operation.toLowerCase()) {
-            case "delete":
-                if (keys != null && !keys.isEmpty()) {
-                    cacheService.delete(cacheName, keys);
-                    result.put("deletedCount", keys.size());
-                }
-                break;
-            case "exists":
-                if (keys != null && !keys.isEmpty()) {
-                    Map<String, Boolean> existsMap = new HashMap<>();
-                    for (String key : keys) {
-                        existsMap.put(key, cacheService.exists(cacheName, key));
-                    }
-                    result.put("exists", existsMap);
-                }
-                break;
-            default:
-                result.put("success", false);
-                result.put("message", "Unsupported operation: " + operation);
-                return result;
-        }
-
-        result.put("success", true);
-        result.put("operation", operation);
-        result.put("cacheName", cacheName);
-        return result;
+        // Key-by-key EXISTS/DELETE is an oracle and a cross-user cache mutation.
+        // Retain the endpoint as a stable denial rather than exposing private keys.
+        throw new BusinessException(ErrorCode.FORBIDDEN);
     }
 }

@@ -68,7 +68,7 @@ class KnowledgeUploadPolicyTest {
         KnowledgeDocMapper mapper = mock(KnowledgeDocMapper.class);
         DocViewLogMapper logMapper = mock(DocViewLogMapper.class);
         AiService ai = mock(AiService.class);
-        KnowledgeService service = new KnowledgeServiceImpl(mapper, logMapper, ai);
+        KnowledgeService service = new KnowledgeServiceImpl(mapper, logMapper, ai, mock(KnowledgeBaseService.class));
         assertEquals(expected, assertThrows(KnowledgeUploadException.class,
                 () -> service.saveDoc(new MockMultipartFile("file", name, null, body), null)).getStatus());
         verifyNoInteractions(mapper, logMapper, ai);

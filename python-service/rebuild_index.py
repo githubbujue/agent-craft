@@ -15,11 +15,11 @@ from langchain_core.documents import Document
 from core.config import config
 
 DB_CONFIG = dict(
-    host="localhost",
-    port=3306,
-    database="ai_knowledge_db",
-    user="root",
-    password="123456",
+    host=config.DB_HOST,
+    port=config.DB_PORT,
+    database=config.DB_NAME,
+    user=config.DB_USER,
+    password=config.DB_PASSWORD,
     use_unicode=True,
     charset="utf8mb4",
 )
@@ -30,6 +30,14 @@ EMBED_BATCH = 20  # DashScope 单次请求上限 25 条，留余量
 def fetch_chunks():
     conn = mysql.connector.connect(**DB_CONFIG)
     cur = conn.cursor(dictionary=True)
+    # The legacy rebuild reads a global corpus. Once libraries are enabled, never
+    # run it against the shared database: that would mix private chunks into one index.
+    cur.execute("SELECT COUNT(*) AS total FROM information_schema.tables "
+                "WHERE table_schema=DATABASE() AND table_name='knowledge_base'")
+    if cur.fetchone()["total"]:
+        cur.close()
+        conn.close()
+        raise RuntimeError("Legacy index rebuild disabled after knowledge-base migration; use scoped ingestion.")
     cur.execute(
         """
         SELECT kc.id AS chunk_id, kc.doc_id, kc.chunk_text, kc.chunk_index,

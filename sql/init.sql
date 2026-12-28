@@ -665,3 +665,62 @@ CREATE TABLE IF NOT EXISTS `user_memory` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户长期记忆';
 
 -- Dump completed on 2026-05-15 12:56:48
+
+-- Stage8 multi-library migration; run only in the intended backed-up schema.
+CREATE TABLE IF NOT EXISTS knowledge_base (
+ id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL, description VARCHAR(1000) NULL,
+ visibility VARCHAR(16) NOT NULL, owner_id BIGINT NULL,
+ status VARCHAR(16) NOT NULL DEFAULT 'ACTIVE',
+ create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ INDEX idx_kb_visibility_owner (visibility,owner_id,status),
+ CONSTRAINT ck_kb_visibility CHECK ((visibility='SHARED' AND owner_id IS NULL) OR (visibility='PERSONAL' AND owner_id IS NOT NULL)),
+ CONSTRAINT ck_kb_status CHECK (status IN ('ACTIVE','ARCHIVED'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT IGNORE INTO knowledge_base(id,name,description,visibility,owner_id,status)
+VALUES (1,'Default shared library','Legacy knowledge documents','SHARED',NULL,'ACTIVE');
+-- Existing doc IDs and chunks remain unchanged; implicit default backfills legacy rows.
+SET @kb_ddl = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='knowledge_doc' AND COLUMN_NAME='kb_id')=0,
+ 'ALTER TABLE knowledge_doc ADD COLUMN kb_id BIGINT NOT NULL DEFAULT 1', 'SELECT 1');
+PREPARE kb_stmt FROM @kb_ddl; EXECUTE kb_stmt; DEALLOCATE PREPARE kb_stmt;
+SET @kb_ddl = IF((SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='knowledge_doc' AND INDEX_NAME='idx_knowledge_doc_kb_id')=0,
+ 'ALTER TABLE knowledge_doc ADD INDEX idx_knowledge_doc_kb_id(kb_id)', 'SELECT 1');
+PREPARE kb_stmt FROM @kb_ddl; EXECUTE kb_stmt; DEALLOCATE PREPARE kb_stmt;
+SET @kb_ddl = IF((SELECT COUNT(*) FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME='knowledge_doc' AND CONSTRAINT_NAME='fk_knowledge_doc_kb')=0,
+ 'ALTER TABLE knowledge_doc ADD CONSTRAINT fk_knowledge_doc_kb FOREIGN KEY(kb_id) REFERENCES knowledge_base(id)', 'SELECT 1');
+PREPARE kb_stmt FROM @kb_ddl; EXECUTE kb_stmt; DEALLOCATE PREPARE kb_stmt;
+
+-- migration_knowledge_base_privacy.sql (new installations)
+-- Stage 8 privacy provenance. Run after migration_knowledge_base.sql in the intended schema.
+-- Historical content was created before personal libraries existed, hence FALSE default.
+-- Flags remain TRUE permanently once personally scoped content enters a conversation/run/log.
+-- Additive only. Take an application-consistent backup before formal DDL.
+-- Never roll back to an older binary after private-library content exists: it ignores these guards.
+
+SET @kb_priv_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'conversation' AND COLUMN_NAME = 'private_context');
+SET @kb_priv_ddl = IF(@kb_priv_exists = 0,
+    'ALTER TABLE `conversation` ADD COLUMN `private_context` BOOLEAN NOT NULL DEFAULT FALSE',
+    'SELECT ''conversation.private_context already exists'' AS migration_status');
+PREPARE kb_priv_stmt FROM @kb_priv_ddl;
+EXECUTE kb_priv_stmt;
+DEALLOCATE PREPARE kb_priv_stmt;
+
+SET @kb_priv_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'qa_log' AND COLUMN_NAME = 'private_context');
+SET @kb_priv_ddl = IF(@kb_priv_exists = 0,
+    'ALTER TABLE `qa_log` ADD COLUMN `private_context` BOOLEAN NOT NULL DEFAULT FALSE',
+    'SELECT ''qa_log.private_context already exists'' AS migration_status');
+PREPARE kb_priv_stmt FROM @kb_priv_ddl;
+EXECUTE kb_priv_stmt;
+DEALLOCATE PREPARE kb_priv_stmt;
+
+SET @kb_priv_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'agent_run' AND COLUMN_NAME = 'private_context');
+SET @kb_priv_ddl = IF(@kb_priv_exists = 0,
+    'ALTER TABLE `agent_run` ADD COLUMN `private_context` BOOLEAN NOT NULL DEFAULT FALSE',
+    'SELECT ''agent_run.private_context already exists'' AS migration_status');
+PREPARE kb_priv_stmt FROM @kb_priv_ddl;
+EXECUTE kb_priv_stmt;
+DEALLOCATE PREPARE kb_priv_stmt;

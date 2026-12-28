@@ -99,8 +99,8 @@ def test_strict_empty_explicit_search_does_not_fake(setup,monkeypatch,stream):
     s.agent._try_web_search=Mock(return_value=[])
     q='请联网搜索Python语言的基本语法规则'
     if stream:
-        assert run_stream(s,q)[-2]['content']==qa._NO_EVIDENCE_ANSWER
-    else: assert s.agent.ask(q)['answer']==qa._NO_EVIDENCE_ANSWER
+        assert run_stream(s,q)[-2]['content']==qa._WEB_UNCONFIRMED
+    else: assert s.agent.ask(q)['answer']==qa._WEB_UNCONFIRMED
     s.agent.llm_service.get_answer.assert_not_called()
     s.agent.llm_service.get_answer_stream.assert_not_called()
 
