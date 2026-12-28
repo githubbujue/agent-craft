@@ -1,0 +1,18 @@
+{
+  "arm": "baseline",
+  "settings": {
+    "retrieval_top_k": 5,
+    "similarity_threshold": 0.45,
+    "retrieval_policy": "vector",
+    "evidence_policy": "legacy",
+    "output_cap": 1000,
+    "reranker": "simple",
+    "embedding_model": "text-embedding-v1",
+    "model": "deepseek-flash"
+  },
+  "source_sha256": "f762bd3ad18282736abb08b479931400866f8824178dc5c4d40cf6604b3dc653",
+  "faiss_sha256": "1ba0f9f82e39dc60a011b10f8b047d20eb0dca2c2f220c814fe70f59408492e6",
+  "documents_sha256": "dfac8113d0e2beb5de7bb4df69d859d87a4d159b42d624c0763dd3d7007bb66e",
+  "jar_sha256": "fa903a0080c187f9a0e24ee17ca2b3a6491a40f96628dc2bb85decc4ea88d795",
+  "metering": "guarded_http_attempt_ledger_tokens_unverified"
+}

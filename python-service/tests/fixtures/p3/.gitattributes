@@ -1,0 +1,4 @@
+# Preserve intentionally exact synthetic binary/encoding fixtures.
+*.pdf binary
+*.docx binary
+*.csv -text

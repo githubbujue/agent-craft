@@ -247,3 +247,14 @@ def test_parse_prevents_unsupported_empty_and_ocr_placeholders(private_client, t
     store.add_documents.assert_not_called()
     if status == 415:
         parser.parse.assert_not_called()
+
+@pytest.mark.parametrize('name,status', [('bad_columns.csv',422),('p3_inventory.csv',413)])
+def test_parse_csv_rejects_before_persistence(private_client,monkeypatch,name,status):
+    from core import structured_parser as sp
+    client,_,parser,store,_=private_client
+    fixture=ROOT/'tests/fixtures/p3'/name
+    if status==413:monkeypatch.setattr(sp,'MAX_ROWS',1)
+    parser.parse.side_effect=lambda path:sp.parse_csv(path)
+    result=client.post('/api/parse',json={'file_path':str(fixture),'doc_id':99},headers={'X-Internal-Token':TOKEN})
+    assert result.status_code==status
+    store.add_documents.assert_not_called()

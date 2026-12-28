@@ -1,0 +1,140 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L2",
+  "first_token_ms": 1951.4,
+  "end_ms": 3641.5,
+  "elapsed_ms": 3658.2,
+  "delta_events": 173,
+  "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n如果是 **2026-11-15 之前签署**的合同，适用旧版 LC-2026.1 的规定，归档期限是 **签署后 10 个工作日**内完成。\n\n而 2026-11-15 及之后签署的合同，才适用新版 LC-2026.3 的 **6 个工作日**归档期限。所以您之前问的 11 月 20 日签署那份，确实是按 6 个工作日算；但如果是 11 月 15 日之前签的，就按旧版的 10 个工作日来。\n\n简单记：**看签署日期，不看归档日期**——签署日在新版生效前，就按旧版 10 个工作日执行。（来源：LC-2026.3 版本有效性 A04）",
+  "answer_chars": 293,
+  "source_files": [
+    "a_03_contract_review.docx"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 12,
+      "doc": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.5824881792068481,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "12"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 6,
+  "qa_log_id": 2,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "cb34bf9e-b035-492f-8919-95bef5b8e53d",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 2,
+        "input": "",
+        "output": {
+          "message_count": 2,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 1012,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "rerank_completed",
+        "status": "COMPLETED",
+        "duration_ms": 1,
+        "input": "",
+        "output": {
+          "candidates": 1,
+          "kept": 1
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 176,
+        "input": "在2026年11月20日新版生效之前签署的合同，归档期限是多少？",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.582
+        }
+      },
+      {
+        "step_type": "question_rewritten",
+        "status": "COMPLETED",
+        "duration_ms": 518,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "rewritten": "在2026年11月20日新版生效之前签署的合同，归档期限是多少？"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "chain": "L2",
+          "chunk_count": 1,
+          "avg_score": 0.582,
+          "is_sufficient": false,
+          "confidence": 0.7,
+          "reasoning": "检索结果覆盖度较低（0.30）"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 31,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 1646,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "chain": "L2",
+          "answer_length": 293,
+          "has_sources": true,
+          "source_count": 1,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      }
+    ]
+  },
+  "id": "R711",
+  "arm": "baseline",
+  "split": "dev",
+  "question": "那如果在新版生效之前签的呢？",
+  "context_sha256": "890ba51bfc9b0e99811d5c9f311f5bf0af316a2ba7d4246adc8d2c09e77f98f5",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

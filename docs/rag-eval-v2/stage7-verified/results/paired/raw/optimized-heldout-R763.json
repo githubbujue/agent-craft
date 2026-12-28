@@ -1,0 +1,150 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L2",
+  "first_token_ms": 2027.3,
+  "end_ms": 2266.4,
+  "elapsed_ms": 2312.3,
+  "delta_events": 45,
+  "answer": "达到 17 千帕的日常压差检查阈值后，须登记**设施巡检单**。\n\n依据：北鹭机房设施记录（虚构演示资料）明确写明“达到阈值须登记设施巡检单”。",
+  "answer_chars": 72,
+  "source_files": [
+    "b_facility.txt",
+    "10_operations_reference.md"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 22,
+      "doc": "<isolated-upload>/6053aa50-8f3d-4ccf-af1b-ae3beb950cba_b_facility.txt",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.8176776170730591,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 7,
+      "doc": "<isolated-upload>/20f4883d-0837-4172-9e47-5e771e0a8a1d_10_operations_reference.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4158514142036438,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "22",
+    "7"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 42,
+  "qa_log_id": 17,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "fb8cdf10-2b07-4644-906c-739e780be6e6",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 579,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 13,
+        "input": "",
+        "output": {
+          "message_count": 2,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "rerank_completed",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "",
+        "output": {
+          "candidates": 2,
+          "kept": 2
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "chain": "L2",
+          "chunk_count": 2,
+          "avg_score": 0.617,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到2个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 169,
+        "input": "北鹭机房 BL-R83 冷却回路检查阈值达到 17 千帕后需要登记什么内容？",
+        "output": {
+          "chunk_count": 2,
+          "avg_score": 0.617
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 423,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "chain": "L2",
+          "answer_length": 72,
+          "has_sources": true,
+          "source_count": 2,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "question_rewritten",
+        "status": "COMPLETED",
+        "duration_ms": 738,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "rewritten": "北鹭机房 BL-R83 冷却回路检查阈值达到 17 千帕后需要登记什么内容？"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 13,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "id": "R763",
+  "arm": "optimized",
+  "split": "heldout",
+  "question": "达到这个数值后需登记什么？",
+  "context_sha256": "be2e532ed63ea00fb7f0077a770573468c8946edbc99816257bb25f78e1d6a4f",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

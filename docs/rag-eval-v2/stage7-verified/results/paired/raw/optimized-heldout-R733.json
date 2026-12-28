@@ -1,0 +1,181 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1892.8,
+  "end_ms": 2270.3,
+  "elapsed_ms": 2288.5,
+  "delta_events": 50,
+  "answer": "根据《云岬智造 质量复核与退件流程 QD-2026.2》复核时序 A11：复核时限为 **2个工作日**，从 **QC-RECHECK 工单建立** 开始计算。",
+  "answer_chars": 80,
+  "source_files": [
+    "a_07_quality_dispatch.docx",
+    "12_ocr_notice.jpg",
+    "a_03_contract_review.docx",
+    "11_ocr_notice.png",
+    "a_02_supplier_acceptance.txt",
+    "b_quality_table.docx",
+    "a_05_access_request.md"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 16,
+      "doc": "<isolated-upload>/e40205c2-a5f1-4dcf-b960-7c95a806b1db_a_07_quality_dispatch.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.5363414883613586,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 9,
+      "doc": "<isolated-upload>/b44479af-8a76-4f64-bdee-7d01cc1c0fbb_12_ocr_notice.jpg",
+      "page": 1,
+      "chunk_index": null,
+      "score": 0.48317259550094604,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 12,
+      "doc": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4713471233844757,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 8,
+      "doc": "<isolated-upload>/3396e58e-71fa-48f1-9da4-9c6b6f6b89fb_11_ocr_notice.png",
+      "page": 1,
+      "chunk_index": null,
+      "score": 0.4516040086746216,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 11,
+      "doc": "<isolated-upload>/dad5de64-9388-458c-a890-ce733793cd34_a_02_supplier_acceptance.txt",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.41566020250320435,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 19,
+      "doc": "<isolated-upload>/7d8f367e-fcda-4111-bd99-64cea6a2ad56_b_quality_table.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.40820884704589844,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 14,
+      "doc": "<isolated-upload>/f50be6c5-cfee-43ff-8e6f-c37b02650edb_a_05_access_request.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4040043354034424,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "16",
+    "9",
+    "12",
+    "8",
+    "11",
+    "19",
+    "14"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 44,
+  "qa_log_id": 18,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "d8a5ce4c-a895-4c33-ab43-01ddfba2ce56",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 7,
+          "avg_score": 0.453,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到7个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 905,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 2,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 190,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "chunk_count": 7,
+          "avg_score": 0.453
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 641,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 80,
+          "has_sources": true,
+          "source_count": 7,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 4,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "id": "R733",
+  "arm": "optimized",
+  "split": "heldout",
+  "question": "QC-RECHECK的复核期限从何时起算？多久？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

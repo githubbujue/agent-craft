@@ -1,0 +1,12 @@
+# Preserve exact test fixture bytes.
+upload/*.pdf binary
+upload/*.docx binary
+upload/*.png binary
+upload/*.jpg binary
+# Frozen dataset manifests and text inputs must retain exact bytes across OS.
+upload/*.md -text
+upload/*.txt -text
+/*.json -text
+/benchmark_questions.csv -text
+# Historical patch bytes are evidence, not source to lint as prose.
+experimental/*.patch binary

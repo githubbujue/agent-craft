@@ -1,0 +1,459 @@
+--- /dev/null
++++ b/python-service/tests/test_stage7_rag_policy.py
+@@ -0,0 +1,153 @@
++"""Stage7 controls: mock retrieval/model/memory, no provider calls."""
++import pytest
++from unittest.mock import Mock
++from langchain_core.documents import Document
++from core.config import ConfigManager, config
++from workflows import knowledge_qa_agent as qa
++from test_stream_rag_chains import setup, run_stream, Q1, Q2, REWRITTEN
++
++@pytest.mark.parametrize('key,value', [('RAG_SIMILARITY_THRESHOLD','NaN'),('RAG_SIMILARITY_THRESHOLD','inf'),('RAG_SIMILARITY_THRESHOLD','-0.1'),('RAG_SIMILARITY_THRESHOLD','1.1'),('RAG_TOP_K','0'),('RAG_TOP_K','11'),('RAG_TOP_K','2.5'),('RAG_RETRIEVAL_POLICY','hybrid'),('RAG_EVIDENCE_POLICY','typo')])
++def test_invalid_config(monkeypatch,key,value):
++    monkeypatch.setenv(key,value)
++    with pytest.raises(ValueError, match=key): ConfigManager()
++
++@pytest.mark.parametrize('q,k',[(Q1,3),(Q2,10)])
++@pytest.mark.parametrize('stream',[True,False])
++def test_config_shared(setup,monkeypatch,q,k,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_TOP_K',k)
++    monkeypatch.setattr(config,'RAG_SIMILARITY_THRESHOLD',.35)
++    if stream: run_stream(s,q)
++    else: s.agent.ask(q)
++    if q==Q1:
++        s.agent.vector_store.search.assert_called_once_with(query=q,k=k,similarity_threshold=.35,use_rerank=False)
++    else:
++        s.retriever._retrieve_documents.assert_called_once_with(REWRITTEN,k=k*3,similarity_threshold=.35)
++
++@pytest.mark.parametrize('q',[Q1,Q2])
++@pytest.mark.parametrize('stream',[True,False])
++def test_strict_refusal(setup,monkeypatch,q,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_EVIDENCE_POLICY','kb_only')
++    s.agent.vector_store.search.return_value=[]
++    s.retriever._retrieve_documents.return_value=[]
++    if stream:
++        events=run_stream(s,q)
++        assert [e['type'] for e in events]==['routed','start','token','end','sources']
++        assert events[-2]['content']==events[-3]['content']==qa._NO_EVIDENCE_ANSWER
++        assert events[-1]['sources']==[]
++    else:
++        result=s.agent.ask(q,conversation_id='test-cid',user_id='test-user')
++        assert result['answer']==qa._NO_EVIDENCE_ANSWER and not result['has_sources']
++    s.agent.llm_service.get_answer.assert_not_called()
++    s.agent.llm_service.get_answer_stream.assert_not_called()
++    s.agent._maybe_remember.assert_not_called()
++    s.judge.assert_not_called()
++    assert len(s.registry.invoke_tool.call_args_list)==2
++    assert s.registry.invoke_tool.call_args_list[-1].args[1]['content']==qa._NO_EVIDENCE_ANSWER
++
++@pytest.mark.parametrize('stream',[True,False])
++def test_one_hit_900(setup,monkeypatch,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_EVIDENCE_POLICY','kb_only')
++    s.agent.vector_store.search.return_value=[Document(page_content='一份资料',metadata={'doc_id':20,'source':'demo.md','score':.46})]
++    if stream:
++        events=run_stream(s,Q1)
++        assert events[-1]['sources'][0]['doc_id']==20
++        assert s.agent.llm_service.get_answer_stream.call_args.kwargs['grounded_only']
++    else:
++        answer=s.agent.ask(Q1)
++        assert answer['has_sources']
++        assert s.agent.llm_service.get_answer.call_args.kwargs['grounded_only']
++
++@pytest.mark.parametrize('stream',[True,False])
++def test_l2_error_direct_uses_config(setup,monkeypatch,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_SIMILARITY_THRESHOLD',.4)
++    monkeypatch.setattr(config,'RAG_TOP_K',3)
++    s.agent.retrieval_agent.retrieve=Mock(side_effect=RuntimeError('synthetic'))
++    if stream: run_stream(s,Q2)
++    else: s.agent.ask(Q2)
++    s.agent.vector_store.search.assert_called_once_with(query=Q2,k=3,similarity_threshold=.4,use_rerank=False)
++
++@pytest.mark.parametrize('stream',[True,False])
++def test_strict_explicit_independent_web(setup,monkeypatch,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_EVIDENCE_POLICY','kb_only')
++    monkeypatch.setattr(config,'WEB_SEARCH_MODE','tool')
++    monkeypatch.setattr(config,'WEB_SEARCH_PROVIDER','deepseek')
++    s.agent.vector_store.search.return_value=[]
++    s.agent._try_web_search=Mock(return_value=[Document(page_content='public',metadata={'doc_id':'web-1','source':'public','url':'https://example.org'})])
++    q='请联网搜索Python语言的基本语法规则'
++    if stream:
++        events=run_stream(s,q)
++        assert events[-1]['sources'][0]['source']=='https://example.org'
++        assert s.agent.llm_service.get_answer_stream.call_args.kwargs['grounded_only']
++    else:
++        result=s.agent.ask(q)
++        assert result['sources'][0]['source']=='https://example.org'
++        assert s.agent.llm_service.get_answer.call_args.kwargs['grounded_only']
++    s.agent._try_web_search.assert_called_once()
++
++@pytest.mark.parametrize('stream',[True,False])
++def test_strict_empty_explicit_search_does_not_fake(setup,monkeypatch,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_EVIDENCE_POLICY','kb_only')
++    monkeypatch.setattr(config,'WEB_SEARCH_MODE','tool')
++    monkeypatch.setattr(config,'WEB_SEARCH_PROVIDER','deepseek')
++    s.agent.vector_store.search.return_value=[]
++    s.agent._try_web_search=Mock(return_value=[])
++    q='请联网搜索Python语言的基本语法规则'
++    if stream:
++        assert run_stream(s,q)[-2]['content']==qa._NO_EVIDENCE_ANSWER
++    else: assert s.agent.ask(q)['answer']==qa._NO_EVIDENCE_ANSWER
++    s.agent.llm_service.get_answer.assert_not_called()
++    s.agent.llm_service.get_answer_stream.assert_not_called()
++
++@pytest.mark.parametrize('stream',[True,False])
++def test_real_llm_prompt_policy_is_per_call(monkeypatch,stream):
++    from core import llm as lm
++    from langchain_core.runnables import RunnableLambda
++    captured=[]
++    def reply(prompt):
++        captured.append(prompt.to_string())
++        return 'synthetic grounded reply'
++    monkeypatch.setattr(config,'LLM_API_KEY','synthetic-local-test')
++    monkeypatch.setattr(lm,'ChatOpenAI',lambda **kwargs:RunnableLambda(reply))
++    service=lm.LLMService()
++    docs=[Document(page_content='unique test evidence')]
++    method=service.get_answer_stream if stream else service.get_answer
++    for strict in (True,False):
++        value=method('synthetic question',docs,'synthetic history',grounded_only=strict)
++        if stream: list(value)
++    assert len(captured)==2
++    assert '不要补造企业政策' in captured[0] and 'unique test evidence' in captured[0]
++    assert '通用知识补充' not in captured[0]
++    assert '通用知识补充' in captured[1] and '不要补造企业政策' not in captured[1]
++
++@pytest.mark.parametrize('stream',[True,False])
++def test_strict_native_public_search_only_explicit(setup,monkeypatch,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_EVIDENCE_POLICY','kb_only')
++    monkeypatch.setattr(config,'WEB_SEARCH_MODE','bailian')
++    s.agent.vector_store.search.return_value=[]
++    q='请联网搜索Python语言的基本语法规则'
++    s.agent._publish_bailian_search=Mock()
++    if stream:
++        run_stream(s,q)
++        assert s.agent.llm_service.get_answer_stream.call_args.kwargs['enable_search']
++    else:
++        s.agent.ask(q)
++        assert s.agent.llm_service.get_answer.call_args.kwargs['enable_search']
++    s.agent._publish_bailian_search.assert_called_once()
++
++@pytest.mark.parametrize('stream',[True,False])
++def test_strict_native_search_implicit_does_not_generate(setup,monkeypatch,stream):
++    s=setup
++    monkeypatch.setattr(config,'RAG_EVIDENCE_POLICY','kb_only')
++    monkeypatch.setattr(config,'WEB_SEARCH_MODE','bailian')
++    s.agent.vector_store.search.return_value=[]
++    if stream: assert run_stream(s,Q1)[-2]['content']==qa._NO_EVIDENCE_ANSWER
++    else: assert s.agent.ask(Q1)['answer']==qa._NO_EVIDENCE_ANSWER
++    s.agent.llm_service.get_answer.assert_not_called()
++    s.agent.llm_service.get_answer_stream.assert_not_called()
+--- a/python-service/.env.example
++++ b/python-service/.env.example
+@@ -28,6 +28,12 @@
+ # Rerank type: 'bge' (recommended, local), 'cohere' (requires API key), 'simple' (fallback), 'none' (disabled)
+ # bge 效果最好但首次需下载 ~1.1GB 模型，开发环境建议用 simple
+ RERANKER_TYPE=simple
++
++# L1/L2 RAG evaluation controls; defaults maintain legacy retrieval and fallback.
++RAG_SIMILARITY_THRESHOLD=0.45
++RAG_TOP_K=5
++RAG_EVIDENCE_POLICY=legacy
++RAG_RETRIEVAL_POLICY=vector
+ 
+ # Faithfulness Judge (LLM-as-judge 内容忠实度评估 —— 后台异步执行, 不阻塞主链路)
+ # false 可整体关闭; 采样率 0.0~1.0 控制评判比例(全量评判有 token 成本, 生产可调低)
+--- a/python-service/workflows/knowledge_qa_agent.py
++++ b/python-service/workflows/knowledge_qa_agent.py
+@@ -16,6 +16,8 @@
+ import time
+ 
+ logger = logging.getLogger(__name__)
++
++_NO_EVIDENCE_ANSWER = "知识库未找到足够证据，无法确认您询问的信息。请提供相关资料或补充问题。"
+ 
+ # 长期偏好抽取规则：只认用户显式表达（如"以后请用中文回答"），不做模型推测。
+ # 每条规则 → (memory_key, 正则, source, confidence)；捕获组 1 即偏好值。
+@@ -98,7 +100,9 @@
+                 result = self._ask_l1(question, conversation_id, full_context, user_id)
+ 
+             # 2.5 从用户问题中抽取长期偏好（仅显式/强规则，失败静默，不影响回答）
+-            self._maybe_remember(user_id, question, conversation_id)
++            # A deterministic refusal must not schedule a background generation call.
++            if result.get("answer") != _NO_EVIDENCE_ANSWER:
++                self._maybe_remember(user_id, question, conversation_id)
+             return result
+ 
+         except Exception as e:
+@@ -146,7 +150,8 @@
+                     conversation_context=full_context,
+                     use_rewrite=True,
+                     use_rerank=True,
+-                    top_k=5,
++                    top_k=config.RAG_TOP_K,
++                    similarity_threshold=config.RAG_SIMILARITY_THRESHOLD,
+                 )
+             except Exception as e:
+                 # Defensive fallback for an unexpected agent failure, before
+@@ -161,7 +166,8 @@
+             else:
+                 try:
+                     docs = self._normalize_documents(self.vector_store.search(
+-                        query=question, k=5, similarity_threshold=0.45, use_rerank=False,
++                        query=question, k=config.RAG_TOP_K,
++                        similarity_threshold=config.RAG_SIMILARITY_THRESHOLD, use_rerank=False,
+                     ))
+                     sufficiency = evaluate_retrieval(
+                         docs, question, chain=chain, search_ms=(time.time() - _t0) * 1000,
+@@ -178,7 +184,8 @@
+                     )
+         else:
+             docs = self._normalize_documents(self.vector_store.search(
+-                query=question, k=5, similarity_threshold=0.45, use_rerank=False,
++                query=question, k=config.RAG_TOP_K,
++                        similarity_threshold=config.RAG_SIMILARITY_THRESHOLD, use_rerank=False,
+             ))
+             sufficiency = evaluate_retrieval(
+                 docs, question, chain=chain, search_ms=(time.time() - _t0) * 1000,
+@@ -198,7 +205,9 @@
+             if config.WEB_SEARCH_MODE == "tool":
+                 docs = self._normalize_documents(self._try_web_search(question, chain=chain))
+                 used_web = bool(docs)
+-            elif config.WEB_SEARCH_MODE == "bailian":
++            elif config.WEB_SEARCH_MODE == "bailian" and (
++                    config.RAG_EVIDENCE_POLICY == "legacy" or
++                    (explicit_web_search(question) and safe_public_query(question))):
+                 enable_search = True
+                 used_web = True
+                 self._publish_bailian_search(question, chain=chain)
+@@ -211,10 +220,27 @@
+                 return "🌐 已结合知识库资料与联网搜索结果，以下回答仅供参考。\n\n"
+             return "🌐 知识库中未找到相关资料，以下内容来自联网搜索，仅供参考。\n\n"
+         if deepseek_search_mode() and explicit_web_search(question):
++            if config.RAG_EVIDENCE_POLICY == "kb_only":
++                return "🌐 此次未获得可用的联网来源，以下仅基于现有检索资料回答。\n\n"
+             return "🌐 此次未获得可用的联网来源，以下仅基于现有资料或通用知识回答。\n\n"
+         if docs and not sufficiency.is_sufficient:
+             return "❗知识库中相关内容有限，以下回答仅供参考。\n\n"
+         return ""
++
++    @staticmethod
++    def _refuse_without_evidence(docs: list, enable_search: bool) -> bool:
++        return config.RAG_EVIDENCE_POLICY == "kb_only" and not docs and not enable_search
++
++    @staticmethod
++    def _grounded_options(docs: list) -> dict:
++        return {"grounded_only": True} if docs and config.RAG_EVIDENCE_POLICY == "kb_only" else {}
++
++    def _refusal_result(self, question, conversation_id, user_id, sufficiency, chain):
++        answer_quality = evaluate_answer(question, _NO_EVIDENCE_ANSWER, [], chain=chain, gen_ms=0)
++        self._save_to_memory(conversation_id, question, _NO_EVIDENCE_ANSWER, user_id)
++        return {"answer": _NO_EVIDENCE_ANSWER, "sources": [], "has_sources": False,
++                "task_type": "knowledge_qa",
++                "evaluation": self._evaluation_meta(sufficiency, answer_quality=answer_quality)}
+ 
+     def _ask_l1(self, question: str, conversation_id: Optional[str],
+                 full_context: str, user_id: Optional[str] = None) -> Dict[str, Any]:
+@@ -222,6 +248,9 @@
+         docs, sufficiency, used_web, enable_search = self._prepare_retrieval(
+             question, full_context, chain="L1",
+         )
++
++        if self._refuse_without_evidence(docs, enable_search):
++            return self._refusal_result(question, conversation_id, user_id, sufficiency, "L1")
+ 
+         if not docs:
+             # 兜底策略：知识库无资料仍走 LLM 通用知识回答（而非冷拒绝），
+@@ -243,7 +272,8 @@
+                                                        chain="L1", gen_ms=gen_ms))}
+ 
+         _g0 = time.time()
+-        answer = self.llm_service.get_answer(question, docs, full_context)
++        answer = self.llm_service.get_answer(question, docs, full_context,
++                                             **self._grounded_options(docs))
+         gen_ms = (time.time() - _g0) * 1000
+         # 降级提示分两种, 不能混用一句话:
+         #   联网补救 → 如实说明"来自联网搜索"
+@@ -270,6 +300,9 @@
+         docs, sufficiency, used_web, enable_search = self._prepare_retrieval(
+             question, full_context, chain="L2",
+         )
++
++        if self._refuse_without_evidence(docs, enable_search):
++            return self._refusal_result(question, conversation_id, user_id, sufficiency, "L2")
+ 
+         if not docs:
+             # 兜底策略：同 L1 —— 知识库无资料仍走 LLM 通用知识回答
+@@ -289,7 +322,8 @@
+                                                        chain="L2", gen_ms=gen_ms))}
+ 
+         _g0 = time.time()
+-        answer = self.llm_service.get_answer(question, docs, full_context)
++        answer = self.llm_service.get_answer(question, docs, full_context,
++                                             **self._grounded_options(docs))
+         gen_ms = (time.time() - _g0) * 1000
+         # 降级提示: 同 L1 —— 联网来源必须如实标注, 不能套用"知识库内容有限"
+         answer = self._answer_notice(question, docs, sufficiency, used_web) + answer
+@@ -670,6 +704,15 @@
+                 question, full_context, chain,
+             )
+ 
++            if self._refuse_without_evidence(docs, enable_search):
++                yield json.dumps({"type": "start", "content": ""}, ensure_ascii=False)
++                yield json.dumps({"type": "token", "content": _NO_EVIDENCE_ANSWER}, ensure_ascii=False)
++                self._refusal_result(question, conversation_id, user_id, sufficiency, chain)
++                yield json.dumps({"type": "end", "content": _NO_EVIDENCE_ANSWER}, ensure_ascii=False)
++                yield json.dumps({"type": "sources", "sources": [],
++                                  "task_type": "knowledge_qa"}, ensure_ascii=False)
++                return
++
+             # 引用、提示和最终答案都基于真正传入模型的同一组文档。
+             sources = self._build_sources(docs)
+             notice = self._answer_notice(question, docs, sufficiency, used_web)
+@@ -684,6 +727,7 @@
+                 context_docs=docs,
+                 conversation_context=full_context,
+                 enable_search=enable_search,
++                **self._grounded_options(docs),
+             )
+             try:
+                 for chunk in stream:
+--- a/python-service/core/llm.py
++++ b/python-service/core/llm.py
+@@ -72,6 +72,27 @@
+             """
+         )
+ 
++        # The opt-in L1/L2 evidence policy uses a separate prompt so other roles
++        # and the legacy prompt keep precisely their existing behaviour.
++        self.grounded_prompt = PromptTemplate.from_template(
++            """
++            你是专业的知识库助手。仅依据下方实际提供的知识库或联网检索资料回答。
++            1. 明确回答资料能够支持的部分，若资料明确标识来源则引用，勿编造来源名称；区别知识库与公开网络信息。
++            2. 对没有证据的部分，明确说明无法确认；不要补造企业政策、数字、期限、条件或版本。
++            3. 不将通用常识、推测、对话历史或用户偏好当作事实证据；资料冲突时如实指出。
++            4. 若资料不相关或不足以支持任何答案，说明证据不足。自然、简洁地回答。
++
++            对话历史（仅帮助理解问题，不构成事实证据）：
++            {conversation_context}
++
++            实际检索资料：
++            {knowledge_context}
++
++            用户当前问题：
++            {question}
++            """
++        )
++
+         # 标题生成模板
+         self.summary_prompt = PromptTemplate.from_template(
+             """
+@@ -97,7 +118,7 @@
+      * @return LLM 的回答
+      * """
+     def get_answer(self, question: str, context_docs: list, conversation_context: str = "",
+-                   enable_search: bool = False) -> str:
++                   enable_search: bool = False, *, grounded_only: bool = False) -> str:
+         import time
+         start_time = time.time()
+         
+@@ -139,8 +160,9 @@
+             cleaned_context = "（无对话历史）"
+ 
+         # 构建处理链
++        prompt = self.grounded_prompt if grounded_only and context_docs else self.prompt
+         chain = (
+-            self.prompt
++            prompt
+             | self.llm
+             | StrOutputParser()
+         )
+@@ -164,7 +186,7 @@
+                 # 因此开网时绕开 chain, 手动组装 messages 后直接调用。
+                 # (百炼在服务端完成检索并把结果注入 prompt, 费用走同一次调用的 token)
+                 result = self.llm.invoke(
+-                    self.prompt.format(**prompt_args),
++                    prompt.format(**prompt_args),
+                     extra_body={"enable_search": True},
+                 ).content
+             else:
+@@ -215,7 +237,7 @@
+      * @return 流式生成器，逐个token返回
+      * """
+     def get_answer_stream(self, question: str, context_docs: list, conversation_context: str = "",
+-                          enable_search: bool = False) -> Generator[str, None, None]:
++                          enable_search: bool = False, *, grounded_only: bool = False) -> Generator[str, None, None]:
+         import time
+         start_time = time.time()
+         
+@@ -258,8 +280,9 @@
+             cleaned_context = "（无对话历史）"
+ 
+         # 构建处理链
++        prompt = self.grounded_prompt if grounded_only and context_docs else self.prompt
+         chain = (
+-            self.prompt
++            prompt
+             | self.llm
+             | StrOutputParser()
+         )
+@@ -280,7 +303,7 @@
+                 # 同 get_answer: 开网时必须绕开 chain 直接传 extra_body,
+                 # 否则参数会在管道中丢失(表现为"开了网却没搜")
+                 for chunk in self.llm.stream(
+-                    self.prompt.format(**prompt_args),
++                    prompt.format(**prompt_args),
+                     extra_body={"enable_search": True},
+                 ):
+                     text = chunk.content
+--- a/python-service/core/config.py
++++ b/python-service/core/config.py
+@@ -1,4 +1,5 @@
+ import os
++import math
+ import logging
+ from typing import Dict, Any
+ from urllib.parse import urlsplit
+@@ -16,6 +17,25 @@
+     
+     def _load_config(self):
+         """加载配置项"""
++        # L1/L2 experiment controls. Defaults retain the legacy production path.
++        try:
++            self.RAG_SIMILARITY_THRESHOLD = float(os.getenv("RAG_SIMILARITY_THRESHOLD", "0.45"))
++            if not math.isfinite(self.RAG_SIMILARITY_THRESHOLD) or not 0 <= self.RAG_SIMILARITY_THRESHOLD <= 1:
++                raise ValueError
++        except ValueError:
++            raise ValueError("RAG_SIMILARITY_THRESHOLD must be a finite number in [0, 1]") from None
++        try:
++            self.RAG_TOP_K = int(os.getenv("RAG_TOP_K", "5"))
++            if not 1 <= self.RAG_TOP_K <= 10:
++                raise ValueError
++        except ValueError:
++            raise ValueError("RAG_TOP_K must be an integer in [1, 10]") from None
++        self.RAG_EVIDENCE_POLICY = os.getenv("RAG_EVIDENCE_POLICY", "legacy")
++        if self.RAG_EVIDENCE_POLICY not in {"legacy", "kb_only"}:
++            raise ValueError("RAG_EVIDENCE_POLICY must be legacy or kb_only")
++        self.RAG_RETRIEVAL_POLICY = os.getenv("RAG_RETRIEVAL_POLICY", "vector")
++        if self.RAG_RETRIEVAL_POLICY != "vector":
++            raise ValueError("RAG_RETRIEVAL_POLICY must be vector")
+         # AI Embeddings
+         self.DASHSCOPE_API_KEY = os.getenv("DASHSCOPE_API_KEY", "")
+         # Embedding模型选择: "dashscope" 使用云端API, "local" 使用本地中文模型
+@@ -160,6 +180,10 @@
+             "LLM_MODEL": self.LLM_MODEL,
+             "LLM_BASE_URL": self.LLM_BASE_URL,
+             "RERANKER_TYPE": self.RERANKER_TYPE,
++            "RAG_SIMILARITY_THRESHOLD": self.RAG_SIMILARITY_THRESHOLD,
++            "RAG_TOP_K": self.RAG_TOP_K,
++            "RAG_EVIDENCE_POLICY": self.RAG_EVIDENCE_POLICY,
++            "RAG_RETRIEVAL_POLICY": self.RAG_RETRIEVAL_POLICY,
+             "WEB_SEARCH_ENABLED": self.WEB_SEARCH_ENABLED,
+             "WEB_SEARCH_MODE": self.WEB_SEARCH_MODE,
+             "WEB_SEARCH_PROVIDER": self.WEB_SEARCH_PROVIDER,

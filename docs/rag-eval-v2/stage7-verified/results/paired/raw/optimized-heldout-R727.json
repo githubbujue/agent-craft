@@ -1,0 +1,121 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1804.7,
+  "end_ms": 2685.0,
+  "elapsed_ms": 2705.1,
+  "delta_events": 36,
+  "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n资料中没有提到迟取消预约的罚款金额，只规定了提前6小时取消的要求，以及晚于该时限取消计为一次迟取消。无法确认罚款金额。",
+  "answer_chars": 82,
+  "source_files": [
+    "a_06_laboratory_scheduling.md"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 15,
+      "doc": "<isolated-upload>/8c075bae-bdc9-4a64-abea-10b4e9710173_a_06_laboratory_scheduling.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4069804847240448,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "15"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 38,
+  "qa_log_id": 16,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "f2a52f67-c0bd-44ae-8e7b-27ca983d4a20",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 1,
+          "avg_score": 0.407,
+          "is_sufficient": false,
+          "confidence": 0.7,
+          "reasoning": "检索结果覆盖度较低（0.30）"
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 286,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.407
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 796,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 116,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 23,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 826,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 82,
+          "has_sources": true,
+          "source_count": 1,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      }
+    ]
+  },
+  "id": "R727",
+  "arm": "optimized",
+  "split": "heldout",
+  "question": "实验室迟取消一次的罚款金额是多少？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

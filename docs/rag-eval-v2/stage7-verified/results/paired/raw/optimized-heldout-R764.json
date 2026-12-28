@@ -1,0 +1,141 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1709.2,
+  "end_ms": 2061.6,
+  "elapsed_ms": 2082.2,
+  "delta_events": 53,
+  "answer": "北鹭机房 BL-C44 现行巡检间隔为 **13 天**。依据：新版 FS-2.9 自 2026-06-10 起替代旧版 FS-1.6，巡检间隔为 13 天。",
+  "answer_chars": 79,
+  "source_files": [
+    "b_facility.txt",
+    "10_operations_reference.md",
+    "a_06_laboratory_scheduling.md"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 22,
+      "doc": "<isolated-upload>/6053aa50-8f3d-4ccf-af1b-ae3beb950cba_b_facility.txt",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.7530828714370728,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 7,
+      "doc": "<isolated-upload>/20f4883d-0837-4172-9e47-5e771e0a8a1d_10_operations_reference.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.40864187479019165,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 15,
+      "doc": "<isolated-upload>/8c075bae-bdc9-4a64-abea-10b4e9710173_a_06_laboratory_scheduling.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4078211486339569,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "22",
+    "7",
+    "15"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 46,
+  "qa_log_id": 19,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "652caffa-6071-4de8-96e1-b33743905086",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "北鹭机房 BL-C44 现行巡检间隔？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 3,
+          "avg_score": 0.523,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到3个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 6,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 175,
+        "input": "北鹭机房 BL-C44 现行巡检间隔？",
+        "output": {
+          "chunk_count": 3,
+          "avg_score": 0.523
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 767,
+        "input": "北鹭机房 BL-C44 现行巡检间隔？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 574,
+        "input": "北鹭机房 BL-C44 现行巡检间隔？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 79,
+          "has_sources": true,
+          "source_count": 3,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "id": "R764",
+  "arm": "optimized",
+  "split": "heldout",
+  "question": "北鹭机房 BL-C44 现行巡检间隔？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

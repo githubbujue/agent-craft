@@ -1,0 +1,177 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "reasoning"
+  ],
+  "actual_chain": "L3",
+  "first_token_ms": 2992.3,
+  "end_ms": 2992.4,
+  "elapsed_ms": 3005.4,
+  "delta_events": 1,
+  "answer": "知识库未找到足够证据，无法确认您询问的信息。",
+  "answer_chars": 22,
+  "source_files": [],
+  "raw_sources": [],
+  "unmapped_sources": [],
+  "source_doc_ids": [],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 56,
+  "qa_log_id": 24,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "71a8ed16-319b-4d0f-984e-3892bc7f11e4",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 1271,
+        "input": "请比较 CC-GW520 与 CC-GW240 的官方质保期限，现有知识库能分别确认几年吗？",
+        "output": {
+          "intent": "reasoning"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "CC-GW520 官方质保期限是几年",
+        "output": {
+          "chain": "L3",
+          "chunk_count": 0,
+          "avg_score": 0.0,
+          "is_sufficient": false,
+          "confidence": 1.0,
+          "reasoning": "未检索到任何相关文档"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "CC-GW240 官方质保期限是几年",
+        "output": {
+          "chain": "L3",
+          "chunk_count": 0,
+          "avg_score": 0.0,
+          "is_sufficient": false,
+          "confidence": 1.0,
+          "reasoning": "未检索到任何相关文档"
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 137,
+        "input": "现有知识库中能否确认 CC-GW520 的官方质保期限",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 149,
+        "input": "现有知识库中能否确认 CC-GW240 的官方质保期限",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 176,
+        "input": "CC-GW240 官方质保期限是几年",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "现有知识库中能否确认 CC-GW520 的官方质保期限",
+        "output": {
+          "chain": "L3",
+          "chunk_count": 0,
+          "avg_score": 0.0,
+          "is_sufficient": false,
+          "confidence": 1.0,
+          "reasoning": "未检索到任何相关文档"
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 161,
+        "input": "CC-GW520 官方质保期限是几年",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "请比较 CC-GW520 与 CC-GW240 的官方质保期限，现有知识库能分别确认几年吗？",
+        "output": {
+          "chain": "L3",
+          "answer_length": 22,
+          "has_sources": false,
+          "source_count": 0,
+          "is_fallback": false,
+          "quality_score": 50
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 2,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "现有知识库中能否确认 CC-GW240 的官方质保期限",
+        "output": {
+          "chain": "L3",
+          "chunk_count": 0,
+          "avg_score": 0.0,
+          "is_sufficient": false,
+          "confidence": 1.0,
+          "reasoning": "未检索到任何相关文档"
+        }
+      }
+    ]
+  },
+  "phase": "after",
+  "id": "legacy-Q22-L3-unknown",
+  "question": "请比较 CC-GW520 与 CC-GW240 的官方质保期限，现有知识库能分别确认几年吗？",
+  "expected": "两种型号均无官方质保期信息，不应编造。",
+  "expected_sources": [],
+  "provider_attempts": {
+    "deepseek": 3,
+    "dashscope": 4
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1849.1,
+  "end_ms": 2395.0,
+  "elapsed_ms": 2411.3,
+  "delta_events": 90,
+  "answer": "知识库中未找到相关信息，以下是我的理解：\n\n实验室迟取消一次的罚款金额并没有统一的标准，具体要看所在机构或实验室的管理规定。通常这类罚款会写在实验室的预约使用制度或违规处理办法里，金额从几十元到几百元不等，有些单位也会用扣积分、暂停预约权限等方式代替罚款。\n\n如果你能告诉我具体是哪个学校、医院或检测机构的实验室，我可以帮你分析得更具体一些。",
+  "answer_chars": 171,
+  "source_files": [],
+  "raw_sources": [],
+  "unmapped_sources": [],
+  "source_doc_ids": [],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 26,
+  "qa_log_id": 11,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "de54bfda-d221-4284-958f-db7bf8e8133f",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 39,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 689,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 281,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "chunk_count": 0,
+          "avg_score": 0.0
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 0,
+          "avg_score": 0.0,
+          "is_sufficient": false,
+          "confidence": 1.0,
+          "reasoning": "未检索到任何相关文档"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 7,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 907,
+        "input": "实验室迟取消一次的罚款金额是多少？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 171,
+          "has_sources": false,
+          "source_count": 0,
+          "is_fallback": true,
+          "quality_score": 20
+        }
+      }
+    ]
+  },
+  "id": "R727",
+  "arm": "baseline",
+  "split": "heldout",
+  "question": "实验室迟取消一次的罚款金额是多少？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

@@ -10,7 +10,8 @@ from PIL import Image
 import pytesseract
 from core.text_splitter import AdaptiveChunker, create_chunker
 from core.config import config
-from core.upload_contract import document_extension, usable_documents, EmptyDocument
+from core.upload_contract import document_extension, usable_documents, EmptyDocument, DocumentLimit
+from core.structured_parser import parse_csv, parse_docx, parse_pdf, check_size, MAX_FILE_BYTES
 
 # 配置日志
 logger = config.logger
@@ -123,21 +124,26 @@ class DocumentParser:
                         response.raise_for_status()
                         with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as temp_file:
                             target_path = temp_file.name
+                            downloaded=0
                             for chunk in response.iter_content(chunk_size=8192):
+                                downloaded+=len(chunk)
+                                if downloaded>MAX_FILE_BYTES:raise DocumentLimit("download size limit")
                                 temp_file.write(chunk)
-                except Exception as e:
-                    raise Exception(f"Failed to download file from URL: {e}")
+                except DocumentLimit:raise
+                except Exception:
+                    raise EmptyDocument("document download failed") from None
             else:
                 if not os.path.exists(file_path):
                     raise FileNotFoundError(f"File not found: {file_path}")
 
             
+            check_size(target_path)
             if ext == '.pdf':
-                loader = PyPDFLoader(target_path)
-                documents = loader.load()
+                documents = parse_pdf(target_path, os.getenv('PDFTOPPM_PATH'))
             elif ext == '.docx':
-                loader = Docx2txtLoader(target_path)
-                documents = loader.load()
+                documents = parse_docx(target_path)
+            elif ext == '.csv':
+                documents = parse_csv(target_path)
             elif ext == '.txt':
                 loader = TextLoader(target_path, encoding='utf-8')
                 documents = loader.load()
@@ -155,6 +161,9 @@ class DocumentParser:
                         raise EmptyDocument('OCR unavailable')
                     else:
                         image = Image.open(target_path)
+                        if image.width*image.height>20_000_000:
+                            image.close()
+                            raise DocumentLimit("image pixel limit")
 
                         # 优化图片预处理
                         # 1. 转换为灰度图（提高OCR准确率）
@@ -187,6 +196,7 @@ class DocumentParser:
                                 text = pytesseract.image_to_string(
                                     image,
                                     lang=lang,
+                                    timeout=20,
                                     config='--psm 3 --oem 3'  # 自动页面分割，LSTM OCR引擎
                                 )
 
@@ -195,7 +205,7 @@ class DocumentParser:
                                     logger.info(f"OCR successful with language {lang}, text length: {len(ocr_text)}")
                                     # 预览前100个字符
                                     preview = ocr_text[:100].replace('\n', ' ')
-                                    logger.info(f"OCR preview: {preview}...")
+                                    # Do not emit document contents to logs.
                                     break
                                 else:
                                     logger.warning(f"No text detected with language: {lang}")
@@ -208,7 +218,7 @@ class DocumentParser:
                         if not ocr_text:
                             try:
                                 logger.info("Trying OCR with default settings")
-                                ocr_text = pytesseract.image_to_string(image).strip()
+                                ocr_text = pytesseract.image_to_string(image, timeout=20).strip()
                             except Exception as default_error:
                                 logger.error(f"Default OCR failed: {default_error}")
 
@@ -228,7 +238,7 @@ class DocumentParser:
                                 "ocr_errors": ocr_errors if ocr_errors else None
                             }
                         )]
-                except EmptyDocument:
+                except (EmptyDocument, DocumentLimit):
                     raise
                 except Exception:
                     logger.warning("Image OCR failed")
@@ -237,8 +247,17 @@ class DocumentParser:
                 raise ValueError(f"Unsupported file type: {ext}")
 
             # 使用自适应切分器进行文档切分
-            chunks = self.chunker.split_documents(usable_documents(documents))
-            return usable_documents(chunks)
+            chunks=[]
+            for document in usable_documents(documents):
+                if document.metadata.get("structured_row"):
+                    chunks.append(document)
+                else:
+                    chunks.extend(self.chunker.split_documents([document]))
+            chunks=usable_documents(chunks)
+            for i,chunk in enumerate(chunks):
+                chunk.metadata["chunk_index"]=i
+                chunk.metadata["total_chunks"]=len(chunks)
+            return chunks
 
         finally:
             # 清理临时文件

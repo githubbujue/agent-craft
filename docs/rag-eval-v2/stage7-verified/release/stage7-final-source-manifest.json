@@ -1,0 +1,197 @@
+[
+  {
+    "path": "python-service/.env.example",
+    "before": "0bb69f87a022b5c9d23df096215c20a7945d2008d3d0fa9d6bbc32f26c0ee4ef",
+    "after": "eb7205ab4526db90f427084b087fbe538e18ca1c06f668e8fdbff4ababc3d028"
+  },
+  {
+    "path": "python-service/api/routes.py",
+    "before": "87e4bac9a25226da50e7723d300d66ab0513acc689cc80cf98d0112f2a5e489c",
+    "after": "f65aa6f29a5ac4e12a6e1130e6d35f5abe1544face48a97bf9121b9628ddca54"
+  },
+  {
+    "path": "python-service/core/config.py",
+    "before": "69422e52a1af9354a3a5c67672a9a2b910f761698bb002d6b837f69154392867",
+    "after": "b58a004b9a759090ecfa701a8763b280a2dad47cbd232e470ae5f30080a07494"
+  },
+  {
+    "path": "python-service/core/llm.py",
+    "before": "05776910a63f928acd23a591c632a6e048305929581978cb84ee5b56f934bef9",
+    "after": "3dde015b9b5431e05663e4395f4afe0f1e79eeefba1e6f39f0a8da134f407e8b"
+  },
+  {
+    "path": "python-service/core/parser.py",
+    "before": "c37dd0023cf260edcd263ea5ff563c60f11be775421c22c966b213edcc48402f",
+    "after": "cea010ac28704cb677c6279ae3488a0686b26a21cbac5b42f16b1f1bf1d43dbe"
+  },
+  {
+    "path": "python-service/core/provider_telemetry.py",
+    "before": null,
+    "after": "43cac749c926773fc675c235c42bd355c69353b39214094cf651fab432930eb3"
+  },
+  {
+    "path": "python-service/core/run_recorder.py",
+    "before": "3f35699dc96641324c8dff8949835727ea59ba8b4913a8f988a341bb85863f77",
+    "after": "6853afb45c46b7b64cd396c307ab378e4b1ec9c35df2288bb3d7796455669e76"
+  },
+  {
+    "path": "python-service/core/structured_parser.py",
+    "before": null,
+    "after": "33a5a08731b5eeafc673d54229d0eba7ec2d50499bc7f7da70b730c747b7a9d2"
+  },
+  {
+    "path": "python-service/core/text_splitter.py",
+    "before": "beb745e7433bdaabb36568fdeb940cf28aa7871e3444cf40d29d1e790e4cf046",
+    "after": "f0ff24965b6db8785d5822f4a59ab39fbc2836fc0b0a0eaabcdcc01a7d03ed2e"
+  },
+  {
+    "path": "python-service/core/upload_contract.py",
+    "before": "d8992c55adae11c07f60d759447ed128ea3504420e4e78b612acc85c6c425a56",
+    "after": "bd4f60d4c643a9f667a1dbd0b4cab636f20883095e0c3456b2229989cbab3401"
+  },
+  {
+    "path": "python-service/core/vector_store.py",
+    "before": "2e5258df2c51e5b4f64f41b1a5dc7f215390f5cad629bc9b8fe2f39fe7dd0384",
+    "after": "89fedfa91723529e9c33c274d6fcbd368523420a2675976b3e03092d84f27f69"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/bad_columns.csv",
+    "before": null,
+    "after": "c1c92511d53fd428bb5ba82248511d59b54e8d537c9068422d34ab63a8e90f2d"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/bad_encoding.csv",
+    "before": null,
+    "after": "fdcd1970b32c17ae33c92fdd5e280d8b04c0751a1ff4c85cd8d4259ea2261adc"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/bad_header.csv",
+    "before": null,
+    "after": "030949ee3480944db3e7c35b022daca6ce4980a5d6ecdbb98a078d491a87e7ee"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/bad_quotes.csv",
+    "before": null,
+    "after": "e7c9f0fc34c76fdd516dbfc993bf1d1f796abb47b8d1b51b37d3458491ac90bb"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/empty_header.csv",
+    "before": null,
+    "after": "02f2fb700ab5eed192e430a22ad5c316285aa673c9cd351a42a15568f7ccf924"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/golden.json",
+    "before": null,
+    "after": "598f780fad155395f41d96fb1c74176e9c3d322f18d8c287902e8f021b1e6970"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/make_boundaries.py",
+    "before": null,
+    "after": "94b2ccb8db0f626e2263aa0a6cc3771d74ec73c7875ade5dafbf493694bf2d00"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/manifest.json",
+    "before": null,
+    "after": "ff87baf98a4290b64222805aaf4888b5ecbe10f6a132ce9a234a0ecc32ec6ccb"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/p3_inventory.csv",
+    "before": null,
+    "after": "d1b021cd1c98a7a1ddd95237b72f09a983b7b2d956c823bb22647dc01cc7b986"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/p3_mixed.pdf",
+    "before": null,
+    "after": "9a4c9dd9ae8e34a8b538f71f207cff339bd029b735bfd62a3bfe9ac039632f1e"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/p3_quality.docx",
+    "before": null,
+    "after": "877b66cb9509cb0a0c866c535b2fff39100a639351dabbd1323899b2e344ffc3"
+  },
+  {
+    "path": "python-service/tests/test_private_api_auth.py",
+    "before": "86edb9fed70709dc65110d85c4625da21fd77a256b95c68dfab5c823e261a89a",
+    "after": "1abedc8088521cc0a9b5d9077d3f2d0fbdc3cdd230fa0ccb9bde4113be36ca06"
+  },
+  {
+    "path": "python-service/tests/test_provider_telemetry.py",
+    "before": null,
+    "after": "7134798b9ea46eb3ca1e8d89c64b713907a656517e3a443e4445d6c130d3358c"
+  },
+  {
+    "path": "python-service/tests/test_router_agent.py",
+    "before": "f0a1fea978442f5c774b24580236c18f70473a7837e73f6fe5b2ab7b4172deba",
+    "after": "ff4be4ba258ddee99ce583616e6af7f7f98d754dcb3857d87d5330623dbbd76b"
+  },
+  {
+    "path": "python-service/tests/test_stage7_l3_policy.py",
+    "before": null,
+    "after": "3c359f77f7470270f5704f145165046447c353e8aa7be74edbc1b3aa575322b9"
+  },
+  {
+    "path": "python-service/tests/test_stage7_rag_policy.py",
+    "before": null,
+    "after": "4c07f0290aae6f39b811ea6db63678c9508f60a05f429f4b83a2f8a0d7bb9891"
+  },
+  {
+    "path": "python-service/tests/test_stage7_reasoning_evidence.py",
+    "before": null,
+    "after": "9dff1cd3382eeb70d6cf76e87fe5e03cdf8a7194ab496dd9ab907c9ad0faff57"
+  },
+  {
+    "path": "python-service/tests/test_structured_parser.py",
+    "before": null,
+    "after": "e67faad8a6d0d2a6afef03cb5d694b35d7ce61b5c0aef770174f1dc214fc646c"
+  },
+  {
+    "path": "python-service/workflows/knowledge_qa_agent.py",
+    "before": "bc2c0fed55ecb8a342561b1fde867f96ad215be8b693d50c416814c06703b493",
+    "after": "17bc82eff68abfa113727d46da835fc504ef42f08b2f1340ba39f62c1a8ecde0"
+  },
+  {
+    "path": "python-service/workflows/reasoning_agent.py",
+    "before": "476a5ddaa1c62019d96a796e787aeeaa52c92573d5cbc07400baefc524992c90",
+    "after": "3092d7567a725bee0adcc110c2573fbf8b982a4074b6c390adb8a6396b0a6dbd"
+  },
+  {
+    "path": "python-service/workflows/router_agent.py",
+    "before": "3e70f49c4ab83b745bc71377559e2fdf0ba4b310784135fe94526f2480d62ee1",
+    "after": "ed1089efaacd1bf1370f1c1e70ac1ccaf3c2fce624dc88f39c18389a7f099268"
+  },
+  {
+    "path": "python-service/workflows/verified_reasoning_agent.py",
+    "before": null,
+    "after": "4a4bfb79065d12986517aa6030bb8001b40d45aa126042d27c8516fb97d5bbee"
+  },
+  {
+    "path": "src/main/java/com/demo/aiknowledge/service/KnowledgeUploadPolicy.java",
+    "before": "6e0f626d14991c304e6f05825c5b7f9cbb1c55c85c6e39e67ae8318b8eb36464",
+    "after": "810b46afd9708406efd4994bceb80f1a43e73e7bf446cf91369ec3cd788ceb90"
+  },
+  {
+    "path": "src/test/java/com/demo/aiknowledge/service/KnowledgeUploadPolicyTest.java",
+    "before": "180ad3ca3aea2b8248a90f9eb3ffc7caff48230629b53183d43cfaea32e1eebc",
+    "after": "4af07dbcb2d689c84484492563adb7e8061cf3d11efb0fcf89250df0ba05cbb3"
+  },
+  {
+    "path": "frontend/src/utils/knowledgeUpload.js",
+    "before": "2887d51bdca5a30c384e75a0819c4d31dbad8a560d0ab1918cd5d38e281b1b34",
+    "after": "786f4e41c2a4576bece87021ceefced39d2b7198dab50be2223b234edbaf98b5"
+  },
+  {
+    "path": "frontend/src/pages/admin/KnowledgeManagement.jsx",
+    "before": "a93e85cf3276f6b90d04953daa98601e17c89fcf34abebc24f7c1fd596db02b8",
+    "after": "cfd4f85271dc8a57b7a006b812ad67a16a70e5977c00e3b9dfd594a3a35c408c"
+  },
+  {
+    "path": "frontend/tests/knowledgeUpload.test.mjs",
+    "before": "a4d75db9473598f712054c15b40bfe83533ade0ab2e277f8034c5cc4e34583eb",
+    "after": "8891fc3d6d829f52b18cec4ecf99cac3a38dc414428a78fc2ffd964b54e7effe"
+  },
+  {
+    "path": "python-service/tests/fixtures/p3/.gitattributes",
+    "before": null,
+    "after": "ccfd3ebb60adfd1649ad003cc75897e79267684849884c9d466e9f496614d847"
+  }
+]

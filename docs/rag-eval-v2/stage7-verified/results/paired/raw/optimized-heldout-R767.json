@@ -1,0 +1,51 @@
+{
+  "http": 200,
+  "success": false,
+  "routed": [
+    "admin_copilot"
+  ],
+  "actual_chain": "non-RAG:admin_copilot",
+  "first_token_ms": 1069.5,
+  "end_ms": 3024.4,
+  "elapsed_ms": 3040.3,
+  "delta_events": 283,
+  "answer": "📊 系统统计信息\n\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📚 知识库：\n- 文档数量：23\n- 知识片段：27\n\n💬 问答系统：\n- 总问答次数：0\n- 未命中问题：0\n\n👥 用户管理：\n- 注册用户：2\n\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n💡 提示：\n- 说\"知识缺口分析\"可以查看知识缺口（P4-3功能）\n- 说\"完整运营报告\"可以获取完整分析（P4-3功能）\n\n\n## 🤖 智能解读\n\n## 核心结论\n- 知识库已积累23份文档、27个片段，但问答次数为0，说明系统处于“有内容、无使用”的冷启动状态。\n- 注册用户仅2人且无任何问答行为，用户规模与活跃度均未形成有效验证。\n- 当前数据无法评估知识库质量或命中效果，运营重心应放在推动首次使用而非优化内容。\n\n## 风险与异常\n- 文档23份对应27个片段，平均每份仅约1.2个片段，切分粒度可能过粗，存在检索召回不足的隐患（需结合实际切分策略确认）。\n- 问答次数与未命中问题均为0，二者互相印证“无使用”，但也意味着无法区分是“没人用”还是“用了没记录”，需排查埋点是否正常。\n- 注册用户2人与问答0次并存，提示用户注册后未产生任何交互，存在引导断点。\n\n## 行动建议\n- 优先排查问答埋点与统计链路，确认0次是真实无使用还是数据未上报。\n- 针对现有2名注册用户做一对一引导，推动产生首批真实问答并观察命中情况。\n- 在获得首批问答数据前，暂不扩充文档，先验证现有27个片段的检索效果。",
+  "answer_chars": 645,
+  "source_files": [],
+  "raw_sources": [],
+  "unmapped_sources": [],
+  "source_doc_ids": [],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 48,
+  "qa_log_id": 20,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "f718146c-332c-43f6-a90f-60279c482129",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 634,
+        "input": "资产 ZQ-8197 的滤芯批次是什么？",
+        "output": {
+          "intent": "admin_copilot"
+        }
+      }
+    ]
+  },
+  "id": "R767",
+  "arm": "optimized",
+  "split": "heldout",
+  "question": "资产 ZQ-8197 的滤芯批次是什么？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 0
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

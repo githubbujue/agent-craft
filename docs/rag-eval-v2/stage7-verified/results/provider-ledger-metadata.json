@@ -1,0 +1,2753 @@
+{
+  "kind": "isolated HTTP attempt metadata (not bill)",
+  "user_approved_limit_cny": 5,
+  "guard_reservation_cap_cny": 4.5,
+  "limits": {
+    "deepseek": 120,
+    "dashscope": 350
+  },
+  "total_reserved_microyuan": 1322186,
+  "totals": [
+    {
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "attempts": 157,
+      "input_bytes": 20574,
+      "output_caps": 0,
+      "estimated_input_tokens": 46014,
+      "reserved_microyuan": 32278
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "attempts": 115,
+      "input_bytes": 168154,
+      "output_caps": 114600,
+      "estimated_input_tokens": 186554,
+      "reserved_microyuan": 1289908
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 472,
+      "output_cap": 0,
+      "estimated_input_tokens": 632,
+      "reserved_microyuan": 443,
+      "status": 200
+    },
+    {
+      "id": 2,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 544,
+      "output_cap": 0,
+      "estimated_input_tokens": 704,
+      "reserved_microyuan": 493,
+      "status": 200
+    },
+    {
+      "id": 3,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 577,
+      "output_cap": 0,
+      "estimated_input_tokens": 769,
+      "reserved_microyuan": 539,
+      "status": 200
+    },
+    {
+      "id": 4,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 619,
+      "output_cap": 0,
+      "estimated_input_tokens": 779,
+      "reserved_microyuan": 546,
+      "status": 200
+    },
+    {
+      "id": 5,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 511,
+      "output_cap": 0,
+      "estimated_input_tokens": 671,
+      "reserved_microyuan": 470,
+      "status": 200
+    },
+    {
+      "id": 6,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 352,
+      "output_cap": 0,
+      "estimated_input_tokens": 512,
+      "reserved_microyuan": 359,
+      "status": 200
+    },
+    {
+      "id": 7,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 1516,
+      "output_cap": 0,
+      "estimated_input_tokens": 1708,
+      "reserved_microyuan": 1196,
+      "status": 200
+    },
+    {
+      "id": 8,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 105,
+      "output_cap": 0,
+      "estimated_input_tokens": 265,
+      "reserved_microyuan": 186,
+      "status": 200
+    },
+    {
+      "id": 9,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 102,
+      "output_cap": 0,
+      "estimated_input_tokens": 262,
+      "reserved_microyuan": 184,
+      "status": 200
+    },
+    {
+      "id": 10,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 726,
+      "output_cap": 0,
+      "estimated_input_tokens": 886,
+      "reserved_microyuan": 621,
+      "status": 200
+    },
+    {
+      "id": 11,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 475,
+      "output_cap": 0,
+      "estimated_input_tokens": 635,
+      "reserved_microyuan": 445,
+      "status": 200
+    },
+    {
+      "id": 12,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 763,
+      "output_cap": 0,
+      "estimated_input_tokens": 923,
+      "reserved_microyuan": 647,
+      "status": 200
+    },
+    {
+      "id": 13,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 894,
+      "output_cap": 0,
+      "estimated_input_tokens": 1086,
+      "reserved_microyuan": 761,
+      "status": 200
+    },
+    {
+      "id": 14,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 703,
+      "output_cap": 0,
+      "estimated_input_tokens": 863,
+      "reserved_microyuan": 605,
+      "status": 200
+    },
+    {
+      "id": 15,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 833,
+      "output_cap": 0,
+      "estimated_input_tokens": 993,
+      "reserved_microyuan": 696,
+      "status": 200
+    },
+    {
+      "id": 16,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 730,
+      "output_cap": 0,
+      "estimated_input_tokens": 890,
+      "reserved_microyuan": 623,
+      "status": 200
+    },
+    {
+      "id": 17,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 243,
+      "output_cap": 0,
+      "estimated_input_tokens": 403,
+      "reserved_microyuan": 283,
+      "status": 200
+    },
+    {
+      "id": 18,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 242,
+      "output_cap": 0,
+      "estimated_input_tokens": 402,
+      "reserved_microyuan": 282,
+      "status": 200
+    },
+    {
+      "id": 19,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 408,
+      "output_cap": 0,
+      "estimated_input_tokens": 568,
+      "reserved_microyuan": 398,
+      "status": 200
+    },
+    {
+      "id": 20,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 236,
+      "output_cap": 0,
+      "estimated_input_tokens": 428,
+      "reserved_microyuan": 300,
+      "status": 200
+    },
+    {
+      "id": 21,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 280,
+      "output_cap": 0,
+      "estimated_input_tokens": 440,
+      "reserved_microyuan": 308,
+      "status": 200
+    },
+    {
+      "id": 22,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 565,
+      "output_cap": 0,
+      "estimated_input_tokens": 725,
+      "reserved_microyuan": 508,
+      "status": 200
+    },
+    {
+      "id": 23,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 78,
+      "output_cap": 0,
+      "estimated_input_tokens": 238,
+      "reserved_microyuan": 167,
+      "status": 200
+    },
+    {
+      "id": 24,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2010,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2170,
+      "reserved_microyuan": 12340,
+      "status": 200
+    },
+    {
+      "id": 25,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 36,
+      "output_cap": 0,
+      "estimated_input_tokens": 196,
+      "reserved_microyuan": 138,
+      "status": 200
+    },
+    {
+      "id": 26,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 48,
+      "output_cap": 0,
+      "estimated_input_tokens": 208,
+      "reserved_microyuan": 146,
+      "status": 200
+    },
+    {
+      "id": 27,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 57,
+      "output_cap": 0,
+      "estimated_input_tokens": 217,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 28,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1942,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2102,
+      "reserved_microyuan": 12204,
+      "status": 200
+    },
+    {
+      "id": 29,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 43,
+      "output_cap": 0,
+      "estimated_input_tokens": 203,
+      "reserved_microyuan": 143,
+      "status": 200
+    },
+    {
+      "id": 30,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 55,
+      "output_cap": 0,
+      "estimated_input_tokens": 215,
+      "reserved_microyuan": 151,
+      "status": 200
+    },
+    {
+      "id": 31,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1950,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2110,
+      "reserved_microyuan": 12220,
+      "status": 200
+    },
+    {
+      "id": 32,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 33,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 60,
+      "output_cap": 0,
+      "estimated_input_tokens": 220,
+      "reserved_microyuan": 154,
+      "status": 200
+    },
+    {
+      "id": 34,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1956,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2116,
+      "reserved_microyuan": 12232,
+      "status": 200
+    },
+    {
+      "id": 35,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 57,
+      "output_cap": 0,
+      "estimated_input_tokens": 217,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 36,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 90,
+      "output_cap": 0,
+      "estimated_input_tokens": 250,
+      "reserved_microyuan": 175,
+      "status": 200
+    },
+    {
+      "id": 37,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1956,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2116,
+      "reserved_microyuan": 12232,
+      "status": 200
+    },
+    {
+      "id": 38,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 57,
+      "output_cap": 0,
+      "estimated_input_tokens": 217,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 39,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 165,
+      "output_cap": 0,
+      "estimated_input_tokens": 325,
+      "reserved_microyuan": 228,
+      "status": 200
+    },
+    {
+      "id": 40,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 53,
+      "output_cap": 0,
+      "estimated_input_tokens": 213,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 41,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 49,
+      "output_cap": 0,
+      "estimated_input_tokens": 209,
+      "reserved_microyuan": 147,
+      "status": 200
+    },
+    {
+      "id": 42,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 78,
+      "output_cap": 0,
+      "estimated_input_tokens": 238,
+      "reserved_microyuan": 167,
+      "status": 200
+    },
+    {
+      "id": 43,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 44,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 52,
+      "output_cap": 0,
+      "estimated_input_tokens": 212,
+      "reserved_microyuan": 149,
+      "status": 200
+    },
+    {
+      "id": 45,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 37,
+      "output_cap": 0,
+      "estimated_input_tokens": 197,
+      "reserved_microyuan": 138,
+      "status": 200
+    },
+    {
+      "id": 46,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 65,
+      "output_cap": 0,
+      "estimated_input_tokens": 225,
+      "reserved_microyuan": 158,
+      "status": 200
+    },
+    {
+      "id": 47,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 41,
+      "output_cap": 0,
+      "estimated_input_tokens": 201,
+      "reserved_microyuan": 141,
+      "status": 200
+    },
+    {
+      "id": 48,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 49,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1984,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2144,
+      "reserved_microyuan": 12288,
+      "status": 200
+    },
+    {
+      "id": 50,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 27,
+      "output_cap": 0,
+      "estimated_input_tokens": 187,
+      "reserved_microyuan": 131,
+      "status": 200
+    },
+    {
+      "id": 51,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 52,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 91,
+      "output_cap": 0,
+      "estimated_input_tokens": 251,
+      "reserved_microyuan": 176,
+      "status": 200
+    },
+    {
+      "id": 53,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 66,
+      "output_cap": 0,
+      "estimated_input_tokens": 226,
+      "reserved_microyuan": 159,
+      "status": 200
+    },
+    {
+      "id": 54,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 43,
+      "output_cap": 0,
+      "estimated_input_tokens": 203,
+      "reserved_microyuan": 143,
+      "status": 200
+    },
+    {
+      "id": 55,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2021,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2181,
+      "reserved_microyuan": 12362,
+      "status": 200
+    },
+    {
+      "id": 56,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 42,
+      "output_cap": 0,
+      "estimated_input_tokens": 202,
+      "reserved_microyuan": 142,
+      "status": 200
+    },
+    {
+      "id": 57,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 77,
+      "output_cap": 0,
+      "estimated_input_tokens": 237,
+      "reserved_microyuan": 166,
+      "status": 200
+    },
+    {
+      "id": 58,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 89,
+      "output_cap": 0,
+      "estimated_input_tokens": 249,
+      "reserved_microyuan": 175,
+      "status": 200
+    },
+    {
+      "id": 59,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 114,
+      "output_cap": 0,
+      "estimated_input_tokens": 274,
+      "reserved_microyuan": 192,
+      "status": 200
+    },
+    {
+      "id": 60,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 61,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 57,
+      "output_cap": 0,
+      "estimated_input_tokens": 217,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 62,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 63,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 42,
+      "output_cap": 0,
+      "estimated_input_tokens": 202,
+      "reserved_microyuan": 142,
+      "status": 200
+    },
+    {
+      "id": 64,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 81,
+      "output_cap": 0,
+      "estimated_input_tokens": 241,
+      "reserved_microyuan": 169,
+      "status": 200
+    },
+    {
+      "id": 65,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 50,
+      "output_cap": 0,
+      "estimated_input_tokens": 210,
+      "reserved_microyuan": 147,
+      "status": 200
+    },
+    {
+      "id": 66,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2016,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2176,
+      "reserved_microyuan": 12352,
+      "status": 200
+    },
+    {
+      "id": 67,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 27,
+      "output_cap": 0,
+      "estimated_input_tokens": 187,
+      "reserved_microyuan": 131,
+      "status": 200
+    },
+    {
+      "id": 68,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 47,
+      "output_cap": 0,
+      "estimated_input_tokens": 207,
+      "reserved_microyuan": 145,
+      "status": 200
+    },
+    {
+      "id": 69,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 74,
+      "output_cap": 0,
+      "estimated_input_tokens": 234,
+      "reserved_microyuan": 164,
+      "status": 200
+    },
+    {
+      "id": 70,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 71,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 44,
+      "output_cap": 0,
+      "estimated_input_tokens": 204,
+      "reserved_microyuan": 143,
+      "status": 200
+    },
+    {
+      "id": 72,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 60,
+      "output_cap": 0,
+      "estimated_input_tokens": 220,
+      "reserved_microyuan": 154,
+      "status": 200
+    },
+    {
+      "id": 73,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 57,
+      "output_cap": 0,
+      "estimated_input_tokens": 217,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 74,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 55,
+      "output_cap": 0,
+      "estimated_input_tokens": 215,
+      "reserved_microyuan": 151,
+      "status": 200
+    },
+    {
+      "id": 75,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 64,
+      "output_cap": 0,
+      "estimated_input_tokens": 224,
+      "reserved_microyuan": 157,
+      "status": 200
+    },
+    {
+      "id": 76,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 61,
+      "output_cap": 0,
+      "estimated_input_tokens": 221,
+      "reserved_microyuan": 155,
+      "status": 200
+    },
+    {
+      "id": 77,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 56,
+      "output_cap": 0,
+      "estimated_input_tokens": 216,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 78,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 39,
+      "output_cap": 0,
+      "estimated_input_tokens": 199,
+      "reserved_microyuan": 140,
+      "status": 200
+    },
+    {
+      "id": 79,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 30,
+      "output_cap": 0,
+      "estimated_input_tokens": 190,
+      "reserved_microyuan": 133,
+      "status": 200
+    },
+    {
+      "id": 80,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 58,
+      "output_cap": 0,
+      "estimated_input_tokens": 218,
+      "reserved_microyuan": 153,
+      "status": 200
+    },
+    {
+      "id": 81,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 52,
+      "output_cap": 0,
+      "estimated_input_tokens": 212,
+      "reserved_microyuan": 149,
+      "status": 200
+    },
+    {
+      "id": 82,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 61,
+      "output_cap": 0,
+      "estimated_input_tokens": 221,
+      "reserved_microyuan": 155,
+      "status": 200
+    },
+    {
+      "id": 83,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 43,
+      "output_cap": 0,
+      "estimated_input_tokens": 203,
+      "reserved_microyuan": 143,
+      "status": 200
+    },
+    {
+      "id": 84,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 42,
+      "output_cap": 0,
+      "estimated_input_tokens": 202,
+      "reserved_microyuan": 142,
+      "status": 200
+    },
+    {
+      "id": 85,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 63,
+      "output_cap": 0,
+      "estimated_input_tokens": 223,
+      "reserved_microyuan": 157,
+      "status": 200
+    },
+    {
+      "id": 86,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 75,
+      "output_cap": 0,
+      "estimated_input_tokens": 235,
+      "reserved_microyuan": 165,
+      "status": 200
+    },
+    {
+      "id": 87,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 88,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 69,
+      "output_cap": 0,
+      "estimated_input_tokens": 229,
+      "reserved_microyuan": 161,
+      "status": 200
+    },
+    {
+      "id": 89,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 78,
+      "output_cap": 0,
+      "estimated_input_tokens": 238,
+      "reserved_microyuan": 167,
+      "status": 200
+    },
+    {
+      "id": 90,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 34,
+      "output_cap": 0,
+      "estimated_input_tokens": 194,
+      "reserved_microyuan": 136,
+      "status": 200
+    },
+    {
+      "id": 91,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 46,
+      "output_cap": 0,
+      "estimated_input_tokens": 206,
+      "reserved_microyuan": 145,
+      "status": 200
+    },
+    {
+      "id": 92,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 39,
+      "output_cap": 0,
+      "estimated_input_tokens": 199,
+      "reserved_microyuan": 140,
+      "status": 200
+    },
+    {
+      "id": 93,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 590,
+      "output_cap": 1000,
+      "estimated_input_tokens": 750,
+      "reserved_microyuan": 9500,
+      "status": 200
+    },
+    {
+      "id": 94,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 975,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1135,
+      "reserved_microyuan": 10270,
+      "status": 200
+    },
+    {
+      "id": 95,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 96,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1892,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2052,
+      "reserved_microyuan": 12104,
+      "status": 200
+    },
+    {
+      "id": 97,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 966,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1126,
+      "reserved_microyuan": 10252,
+      "status": 200
+    },
+    {
+      "id": 98,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2021,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2181,
+      "reserved_microyuan": 12362,
+      "status": 200
+    },
+    {
+      "id": 99,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 80,
+      "output_cap": 0,
+      "estimated_input_tokens": 240,
+      "reserved_microyuan": 168,
+      "status": 200
+    },
+    {
+      "id": 100,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2239,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2399,
+      "reserved_microyuan": 12798,
+      "status": 200
+    },
+    {
+      "id": 101,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 593,
+      "output_cap": 1000,
+      "estimated_input_tokens": 753,
+      "reserved_microyuan": 9506,
+      "status": 200
+    },
+    {
+      "id": 102,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 978,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1138,
+      "reserved_microyuan": 10276,
+      "status": 200
+    },
+    {
+      "id": 103,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 104,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2189,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2349,
+      "reserved_microyuan": 12698,
+      "status": 200
+    },
+    {
+      "id": 105,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 596,
+      "output_cap": 1000,
+      "estimated_input_tokens": 756,
+      "reserved_microyuan": 9512,
+      "status": 200
+    },
+    {
+      "id": 106,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 981,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1141,
+      "reserved_microyuan": 10282,
+      "status": 200
+    },
+    {
+      "id": 107,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 57,
+      "output_cap": 0,
+      "estimated_input_tokens": 217,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 108,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 3425,
+      "output_cap": 1000,
+      "estimated_input_tokens": 3585,
+      "reserved_microyuan": 15170,
+      "status": 200
+    },
+    {
+      "id": 109,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 597,
+      "output_cap": 1000,
+      "estimated_input_tokens": 757,
+      "reserved_microyuan": 9514,
+      "status": 200
+    },
+    {
+      "id": 110,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 982,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1142,
+      "reserved_microyuan": 10284,
+      "status": 200
+    },
+    {
+      "id": 111,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 58,
+      "output_cap": 0,
+      "estimated_input_tokens": 218,
+      "reserved_microyuan": 153,
+      "status": 200
+    },
+    {
+      "id": 112,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2636,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2796,
+      "reserved_microyuan": 13592,
+      "status": 200
+    },
+    {
+      "id": 113,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 590,
+      "output_cap": 1000,
+      "estimated_input_tokens": 750,
+      "reserved_microyuan": 9500,
+      "status": 200
+    },
+    {
+      "id": 114,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 975,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1135,
+      "reserved_microyuan": 10270,
+      "status": 200
+    },
+    {
+      "id": 115,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 116,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1554,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1714,
+      "reserved_microyuan": 11428,
+      "status": 200
+    },
+    {
+      "id": 117,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 966,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1126,
+      "reserved_microyuan": 10252,
+      "status": 200
+    },
+    {
+      "id": 118,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2021,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2181,
+      "reserved_microyuan": 12362,
+      "status": 200
+    },
+    {
+      "id": 119,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 83,
+      "output_cap": 0,
+      "estimated_input_tokens": 243,
+      "reserved_microyuan": 171,
+      "status": 200
+    },
+    {
+      "id": 120,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2385,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2545,
+      "reserved_microyuan": 13090,
+      "status": 200
+    },
+    {
+      "id": 121,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 593,
+      "output_cap": 1000,
+      "estimated_input_tokens": 753,
+      "reserved_microyuan": 9506,
+      "status": 200
+    },
+    {
+      "id": 122,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 978,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1138,
+      "reserved_microyuan": 10276,
+      "status": 200
+    },
+    {
+      "id": 123,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 124,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2576,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2736,
+      "reserved_microyuan": 13472,
+      "status": 200
+    },
+    {
+      "id": 125,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 596,
+      "output_cap": 1000,
+      "estimated_input_tokens": 756,
+      "reserved_microyuan": 9512,
+      "status": 200
+    },
+    {
+      "id": 126,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 981,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1141,
+      "reserved_microyuan": 10282,
+      "status": 200
+    },
+    {
+      "id": 127,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 57,
+      "output_cap": 0,
+      "estimated_input_tokens": 217,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 128,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 3087,
+      "output_cap": 1000,
+      "estimated_input_tokens": 3247,
+      "reserved_microyuan": 14494,
+      "status": 200
+    },
+    {
+      "id": 129,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 597,
+      "output_cap": 1000,
+      "estimated_input_tokens": 757,
+      "reserved_microyuan": 9514,
+      "status": 200
+    },
+    {
+      "id": 130,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 982,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1142,
+      "reserved_microyuan": 10284,
+      "status": 200
+    },
+    {
+      "id": 131,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 58,
+      "output_cap": 0,
+      "estimated_input_tokens": 218,
+      "reserved_microyuan": 153,
+      "status": 200
+    },
+    {
+      "id": 132,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2298,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2458,
+      "reserved_microyuan": 12916,
+      "status": 200
+    },
+    {
+      "id": 133,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1949,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2109,
+      "reserved_microyuan": 12218,
+      "status": 200
+    },
+    {
+      "id": 134,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 50,
+      "output_cap": 0,
+      "estimated_input_tokens": 210,
+      "reserved_microyuan": 147,
+      "status": 200
+    },
+    {
+      "id": 135,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 59,
+      "output_cap": 0,
+      "estimated_input_tokens": 219,
+      "reserved_microyuan": 154,
+      "status": 200
+    },
+    {
+      "id": 136,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2019,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2179,
+      "reserved_microyuan": 12358,
+      "status": 200
+    },
+    {
+      "id": 137,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 39,
+      "output_cap": 0,
+      "estimated_input_tokens": 199,
+      "reserved_microyuan": 140,
+      "status": 200
+    },
+    {
+      "id": 138,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 139,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 102,
+      "output_cap": 0,
+      "estimated_input_tokens": 262,
+      "reserved_microyuan": 184,
+      "status": 200
+    },
+    {
+      "id": 140,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1951,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2111,
+      "reserved_microyuan": 12222,
+      "status": 200
+    },
+    {
+      "id": 141,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 52,
+      "output_cap": 0,
+      "estimated_input_tokens": 212,
+      "reserved_microyuan": 149,
+      "status": 200
+    },
+    {
+      "id": 142,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 55,
+      "output_cap": 0,
+      "estimated_input_tokens": 215,
+      "reserved_microyuan": 151,
+      "status": 200
+    },
+    {
+      "id": 143,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 43,
+      "output_cap": 0,
+      "estimated_input_tokens": 203,
+      "reserved_microyuan": 143,
+      "status": 200
+    },
+    {
+      "id": 144,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 74,
+      "output_cap": 0,
+      "estimated_input_tokens": 234,
+      "reserved_microyuan": 164,
+      "status": 200
+    },
+    {
+      "id": 145,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 55,
+      "output_cap": 0,
+      "estimated_input_tokens": 215,
+      "reserved_microyuan": 151,
+      "status": 200
+    },
+    {
+      "id": 146,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 71,
+      "output_cap": 0,
+      "estimated_input_tokens": 231,
+      "reserved_microyuan": 162,
+      "status": 200
+    },
+    {
+      "id": 147,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 148,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 66,
+      "output_cap": 0,
+      "estimated_input_tokens": 226,
+      "reserved_microyuan": 159,
+      "status": 200
+    },
+    {
+      "id": 149,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1993,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2153,
+      "reserved_microyuan": 12306,
+      "status": 200
+    },
+    {
+      "id": 150,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 37,
+      "output_cap": 0,
+      "estimated_input_tokens": 197,
+      "reserved_microyuan": 138,
+      "status": 200
+    },
+    {
+      "id": 151,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 58,
+      "output_cap": 0,
+      "estimated_input_tokens": 218,
+      "reserved_microyuan": 153,
+      "status": 200
+    },
+    {
+      "id": 152,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 140,
+      "output_cap": 0,
+      "estimated_input_tokens": 300,
+      "reserved_microyuan": 210,
+      "status": 200
+    },
+    {
+      "id": 153,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 103,
+      "output_cap": 0,
+      "estimated_input_tokens": 263,
+      "reserved_microyuan": 185,
+      "status": 200
+    },
+    {
+      "id": 154,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 155,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 35,
+      "output_cap": 0,
+      "estimated_input_tokens": 195,
+      "reserved_microyuan": 137,
+      "status": 200
+    },
+    {
+      "id": 156,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 56,
+      "output_cap": 0,
+      "estimated_input_tokens": 216,
+      "reserved_microyuan": 152,
+      "status": 200
+    },
+    {
+      "id": 157,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 41,
+      "output_cap": 0,
+      "estimated_input_tokens": 201,
+      "reserved_microyuan": 141,
+      "status": 200
+    },
+    {
+      "id": 158,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 62,
+      "output_cap": 0,
+      "estimated_input_tokens": 222,
+      "reserved_microyuan": 156,
+      "status": 200
+    },
+    {
+      "id": 159,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 42,
+      "output_cap": 0,
+      "estimated_input_tokens": 202,
+      "reserved_microyuan": 142,
+      "status": 200
+    },
+    {
+      "id": 160,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 68,
+      "output_cap": 0,
+      "estimated_input_tokens": 228,
+      "reserved_microyuan": 160,
+      "status": 200
+    },
+    {
+      "id": 161,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 50,
+      "output_cap": 0,
+      "estimated_input_tokens": 210,
+      "reserved_microyuan": 147,
+      "status": 200
+    },
+    {
+      "id": 162,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 41,
+      "output_cap": 0,
+      "estimated_input_tokens": 201,
+      "reserved_microyuan": 141,
+      "status": 200
+    },
+    {
+      "id": 163,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 55,
+      "output_cap": 0,
+      "estimated_input_tokens": 215,
+      "reserved_microyuan": 151,
+      "status": 200
+    },
+    {
+      "id": 164,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 165,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 166,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 52,
+      "output_cap": 0,
+      "estimated_input_tokens": 212,
+      "reserved_microyuan": 149,
+      "status": 200
+    },
+    {
+      "id": 167,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 590,
+      "output_cap": 1000,
+      "estimated_input_tokens": 750,
+      "reserved_microyuan": 9500,
+      "status": 200
+    },
+    {
+      "id": 168,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 975,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1135,
+      "reserved_microyuan": 10270,
+      "status": 200
+    },
+    {
+      "id": 169,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 170,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1435,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1595,
+      "reserved_microyuan": 11190,
+      "status": 200
+    },
+    {
+      "id": 171,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 963,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1123,
+      "reserved_microyuan": 10246,
+      "status": 200
+    },
+    {
+      "id": 172,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2019,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2179,
+      "reserved_microyuan": 12358,
+      "status": 200
+    },
+    {
+      "id": 173,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 84,
+      "output_cap": 0,
+      "estimated_input_tokens": 244,
+      "reserved_microyuan": 171,
+      "status": 200
+    },
+    {
+      "id": 174,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2031,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2191,
+      "reserved_microyuan": 12382,
+      "status": 200
+    },
+    {
+      "id": 175,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 591,
+      "output_cap": 1000,
+      "estimated_input_tokens": 751,
+      "reserved_microyuan": 9502,
+      "status": 200
+    },
+    {
+      "id": 176,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 976,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1136,
+      "reserved_microyuan": 10272,
+      "status": 200
+    },
+    {
+      "id": 177,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 52,
+      "output_cap": 0,
+      "estimated_input_tokens": 212,
+      "reserved_microyuan": 149,
+      "status": 200
+    },
+    {
+      "id": 178,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 3180,
+      "output_cap": 1000,
+      "estimated_input_tokens": 3340,
+      "reserved_microyuan": 14680,
+      "status": 200
+    },
+    {
+      "id": 179,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 580,
+      "output_cap": 1000,
+      "estimated_input_tokens": 740,
+      "reserved_microyuan": 9480,
+      "status": 200
+    },
+    {
+      "id": 180,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 965,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1125,
+      "reserved_microyuan": 10250,
+      "status": 200
+    },
+    {
+      "id": 181,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 41,
+      "output_cap": 0,
+      "estimated_input_tokens": 201,
+      "reserved_microyuan": 141,
+      "status": 200
+    },
+    {
+      "id": 182,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1970,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2130,
+      "reserved_microyuan": 12260,
+      "status": 200
+    },
+    {
+      "id": 183,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 581,
+      "output_cap": 1000,
+      "estimated_input_tokens": 741,
+      "reserved_microyuan": 9482,
+      "status": 200
+    },
+    {
+      "id": 184,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 966,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1126,
+      "reserved_microyuan": 10252,
+      "status": 200
+    },
+    {
+      "id": 185,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1238,
+      "output_cap": 800,
+      "estimated_input_tokens": 1398,
+      "reserved_microyuan": 9196,
+      "status": 200
+    },
+    {
+      "id": 186,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 590,
+      "output_cap": 1000,
+      "estimated_input_tokens": 750,
+      "reserved_microyuan": 9500,
+      "status": 200
+    },
+    {
+      "id": 187,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 975,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1135,
+      "reserved_microyuan": 10270,
+      "status": 200
+    },
+    {
+      "id": 188,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 51,
+      "output_cap": 0,
+      "estimated_input_tokens": 211,
+      "reserved_microyuan": 148,
+      "status": 200
+    },
+    {
+      "id": 189,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1926,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2086,
+      "reserved_microyuan": 12172,
+      "status": 200
+    },
+    {
+      "id": 190,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 963,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1123,
+      "reserved_microyuan": 10246,
+      "status": 200
+    },
+    {
+      "id": 191,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2019,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2179,
+      "reserved_microyuan": 12358,
+      "status": 200
+    },
+    {
+      "id": 192,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 90,
+      "output_cap": 0,
+      "estimated_input_tokens": 250,
+      "reserved_microyuan": 175,
+      "status": 200
+    },
+    {
+      "id": 193,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2640,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2800,
+      "reserved_microyuan": 13600,
+      "status": 200
+    },
+    {
+      "id": 194,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 591,
+      "output_cap": 1000,
+      "estimated_input_tokens": 751,
+      "reserved_microyuan": 9502,
+      "status": 200
+    },
+    {
+      "id": 195,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 976,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1136,
+      "reserved_microyuan": 10272,
+      "status": 200
+    },
+    {
+      "id": 196,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 52,
+      "output_cap": 0,
+      "estimated_input_tokens": 212,
+      "reserved_microyuan": 149,
+      "status": 200
+    },
+    {
+      "id": 197,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 4514,
+      "output_cap": 1000,
+      "estimated_input_tokens": 4674,
+      "reserved_microyuan": 17348,
+      "status": 200
+    },
+    {
+      "id": 198,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 580,
+      "output_cap": 1000,
+      "estimated_input_tokens": 740,
+      "reserved_microyuan": 9480,
+      "status": 200
+    },
+    {
+      "id": 199,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 965,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1125,
+      "reserved_microyuan": 10250,
+      "status": 200
+    },
+    {
+      "id": 200,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 41,
+      "output_cap": 0,
+      "estimated_input_tokens": 201,
+      "reserved_microyuan": 141,
+      "status": 200
+    },
+    {
+      "id": 201,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 3442,
+      "output_cap": 1000,
+      "estimated_input_tokens": 3602,
+      "reserved_microyuan": 15204,
+      "status": 200
+    },
+    {
+      "id": 202,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 581,
+      "output_cap": 1000,
+      "estimated_input_tokens": 741,
+      "reserved_microyuan": 9482,
+      "status": 200
+    },
+    {
+      "id": 203,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 966,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1126,
+      "reserved_microyuan": 10252,
+      "status": 200
+    },
+    {
+      "id": 204,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1238,
+      "output_cap": 800,
+      "estimated_input_tokens": 1398,
+      "reserved_microyuan": 9196,
+      "status": 200
+    },
+    {
+      "id": 205,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 679,
+      "output_cap": 1000,
+      "estimated_input_tokens": 839,
+      "reserved_microyuan": 9678,
+      "status": 200
+    },
+    {
+      "id": 206,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1064,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1224,
+      "reserved_microyuan": 10448,
+      "status": 200
+    },
+    {
+      "id": 207,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 516,
+      "output_cap": 1000,
+      "estimated_input_tokens": 676,
+      "reserved_microyuan": 9352,
+      "status": 200
+    },
+    {
+      "id": 208,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 95,
+      "output_cap": 0,
+      "estimated_input_tokens": 255,
+      "reserved_microyuan": 179,
+      "status": 200
+    },
+    {
+      "id": 209,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1764,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1924,
+      "reserved_microyuan": 11848,
+      "status": 200
+    },
+    {
+      "id": 210,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 113,
+      "output_cap": 0,
+      "estimated_input_tokens": 273,
+      "reserved_microyuan": 192,
+      "status": 200
+    },
+    {
+      "id": 211,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1782,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1942,
+      "reserved_microyuan": 11884,
+      "status": 200
+    },
+    {
+      "id": 212,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 96,
+      "output_cap": 0,
+      "estimated_input_tokens": 256,
+      "reserved_microyuan": 180,
+      "status": 200
+    },
+    {
+      "id": 213,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2051,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2211,
+      "reserved_microyuan": 12422,
+      "status": 200
+    },
+    {
+      "id": 214,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1749,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1909,
+      "reserved_microyuan": 11818,
+      "status": 200
+    },
+    {
+      "id": 215,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 637,
+      "output_cap": 1000,
+      "estimated_input_tokens": 797,
+      "reserved_microyuan": 9594,
+      "status": 200
+    },
+    {
+      "id": 216,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1022,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1182,
+      "reserved_microyuan": 10364,
+      "status": 200
+    },
+    {
+      "id": 217,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 474,
+      "output_cap": 1000,
+      "estimated_input_tokens": 634,
+      "reserved_microyuan": 9268,
+      "status": 200
+    },
+    {
+      "id": 218,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 55,
+      "output_cap": 0,
+      "estimated_input_tokens": 215,
+      "reserved_microyuan": 151,
+      "status": 200
+    },
+    {
+      "id": 219,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2673,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2833,
+      "reserved_microyuan": 13666,
+      "status": 200
+    },
+    {
+      "id": 220,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 55,
+      "output_cap": 0,
+      "estimated_input_tokens": 215,
+      "reserved_microyuan": 151,
+      "status": 200
+    },
+    {
+      "id": 221,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2673,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2833,
+      "reserved_microyuan": 13666,
+      "status": 200
+    },
+    {
+      "id": 222,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 75,
+      "output_cap": 0,
+      "estimated_input_tokens": 235,
+      "reserved_microyuan": 165,
+      "status": 200
+    },
+    {
+      "id": 223,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2844,
+      "output_cap": 1000,
+      "estimated_input_tokens": 3004,
+      "reserved_microyuan": 14008,
+      "status": 200
+    },
+    {
+      "id": 224,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1241,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1401,
+      "reserved_microyuan": 10802,
+      "status": 200
+    },
+    {
+      "id": 225,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 679,
+      "output_cap": 1000,
+      "estimated_input_tokens": 839,
+      "reserved_microyuan": 9678,
+      "status": 200
+    },
+    {
+      "id": 226,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1064,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1224,
+      "reserved_microyuan": 10448,
+      "status": 200
+    },
+    {
+      "id": 227,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 581,
+      "output_cap": 1000,
+      "estimated_input_tokens": 741,
+      "reserved_microyuan": 9482,
+      "status": 200
+    },
+    {
+      "id": 228,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 71,
+      "output_cap": 0,
+      "estimated_input_tokens": 231,
+      "reserved_microyuan": 162,
+      "status": 200
+    },
+    {
+      "id": 229,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2138,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2298,
+      "reserved_microyuan": 12596,
+      "status": 200
+    },
+    {
+      "id": 230,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 59,
+      "output_cap": 0,
+      "estimated_input_tokens": 219,
+      "reserved_microyuan": 154,
+      "status": 200
+    },
+    {
+      "id": 231,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2126,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2286,
+      "reserved_microyuan": 12572,
+      "status": 200
+    },
+    {
+      "id": 232,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 65,
+      "output_cap": 0,
+      "estimated_input_tokens": 225,
+      "reserved_microyuan": 158,
+      "status": 200
+    },
+    {
+      "id": 233,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2132,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2292,
+      "reserved_microyuan": 12584,
+      "status": 200
+    },
+    {
+      "id": 234,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 137,
+      "output_cap": 0,
+      "estimated_input_tokens": 297,
+      "reserved_microyuan": 208,
+      "status": 200
+    },
+    {
+      "id": 235,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2204,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2364,
+      "reserved_microyuan": 12728,
+      "status": 200
+    },
+    {
+      "id": 236,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 637,
+      "output_cap": 1000,
+      "estimated_input_tokens": 797,
+      "reserved_microyuan": 9594,
+      "status": 200
+    },
+    {
+      "id": 237,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1022,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1182,
+      "reserved_microyuan": 10364,
+      "status": 200
+    },
+    {
+      "id": 238,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 539,
+      "output_cap": 1000,
+      "estimated_input_tokens": 699,
+      "reserved_microyuan": 9398,
+      "status": 200
+    },
+    {
+      "id": 239,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 36,
+      "output_cap": 0,
+      "estimated_input_tokens": 196,
+      "reserved_microyuan": 138,
+      "status": 200
+    },
+    {
+      "id": 240,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 36,
+      "output_cap": 0,
+      "estimated_input_tokens": 196,
+      "reserved_microyuan": 138,
+      "status": 200
+    },
+    {
+      "id": 241,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 61,
+      "output_cap": 0,
+      "estimated_input_tokens": 221,
+      "reserved_microyuan": 155,
+      "status": 200
+    },
+    {
+      "id": 242,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 61,
+      "output_cap": 0,
+      "estimated_input_tokens": 221,
+      "reserved_microyuan": 155,
+      "status": 200
+    },
+    {
+      "id": 243,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 607,
+      "output_cap": 1000,
+      "estimated_input_tokens": 767,
+      "reserved_microyuan": 9534,
+      "status": 200
+    },
+    {
+      "id": 244,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 992,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1152,
+      "reserved_microyuan": 10304,
+      "status": 200
+    },
+    {
+      "id": 245,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 68,
+      "output_cap": 0,
+      "estimated_input_tokens": 228,
+      "reserved_microyuan": 160,
+      "status": 200
+    },
+    {
+      "id": 246,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1641,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1801,
+      "reserved_microyuan": 11602,
+      "status": 200
+    },
+    {
+      "id": 247,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 679,
+      "output_cap": 1000,
+      "estimated_input_tokens": 839,
+      "reserved_microyuan": 9678,
+      "status": 200
+    },
+    {
+      "id": 248,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1064,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1224,
+      "reserved_microyuan": 10448,
+      "status": 200
+    },
+    {
+      "id": 249,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 581,
+      "output_cap": 1000,
+      "estimated_input_tokens": 741,
+      "reserved_microyuan": 9482,
+      "status": 200
+    },
+    {
+      "id": 250,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 86,
+      "output_cap": 0,
+      "estimated_input_tokens": 246,
+      "reserved_microyuan": 173,
+      "status": 200
+    },
+    {
+      "id": 251,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2153,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2313,
+      "reserved_microyuan": 12626,
+      "status": 200
+    },
+    {
+      "id": 252,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 89,
+      "output_cap": 0,
+      "estimated_input_tokens": 249,
+      "reserved_microyuan": 175,
+      "status": 200
+    },
+    {
+      "id": 253,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2156,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2316,
+      "reserved_microyuan": 12632,
+      "status": 200
+    },
+    {
+      "id": 254,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 95,
+      "output_cap": 0,
+      "estimated_input_tokens": 255,
+      "reserved_microyuan": 179,
+      "status": 200
+    },
+    {
+      "id": 255,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2162,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2322,
+      "reserved_microyuan": 12644,
+      "status": 200
+    },
+    {
+      "id": 256,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 164,
+      "output_cap": 0,
+      "estimated_input_tokens": 324,
+      "reserved_microyuan": 227,
+      "status": 200
+    },
+    {
+      "id": 257,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2231,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2391,
+      "reserved_microyuan": 12782,
+      "status": 200
+    },
+    {
+      "id": 258,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 624,
+      "output_cap": 1000,
+      "estimated_input_tokens": 784,
+      "reserved_microyuan": 9568,
+      "status": 200
+    },
+    {
+      "id": 259,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1009,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1169,
+      "reserved_microyuan": 10338,
+      "status": 200
+    },
+    {
+      "id": 260,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 45,
+      "output_cap": 0,
+      "estimated_input_tokens": 205,
+      "reserved_microyuan": 144,
+      "status": 200
+    },
+    {
+      "id": 261,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1919,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2079,
+      "reserved_microyuan": 12158,
+      "status": 200
+    },
+    {
+      "id": 262,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 194,
+      "output_cap": 0,
+      "estimated_input_tokens": 386,
+      "reserved_microyuan": 271,
+      "status": 200
+    },
+    {
+      "id": 263,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 321,
+      "output_cap": 0,
+      "estimated_input_tokens": 609,
+      "reserved_microyuan": 427,
+      "status": 200
+    },
+    {
+      "id": 264,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 60,
+      "output_cap": 0,
+      "estimated_input_tokens": 252,
+      "reserved_microyuan": 177,
+      "status": 200
+    },
+    {
+      "id": 265,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 633,
+      "output_cap": 1000,
+      "estimated_input_tokens": 793,
+      "reserved_microyuan": 9586,
+      "status": 200
+    },
+    {
+      "id": 266,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1018,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1178,
+      "reserved_microyuan": 10356,
+      "status": 200
+    },
+    {
+      "id": 267,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 54,
+      "output_cap": 0,
+      "estimated_input_tokens": 214,
+      "reserved_microyuan": 150,
+      "status": 200
+    },
+    {
+      "id": 268,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 2165,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2325,
+      "reserved_microyuan": 12650,
+      "status": 200
+    },
+    {
+      "id": 269,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 637,
+      "output_cap": 1000,
+      "estimated_input_tokens": 797,
+      "reserved_microyuan": 9594,
+      "status": 200
+    },
+    {
+      "id": 270,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1022,
+      "output_cap": 1000,
+      "estimated_input_tokens": 1182,
+      "reserved_microyuan": 10364,
+      "status": 200
+    },
+    {
+      "id": 271,
+      "provider": "dashscope",
+      "model": "text-embedding-v1",
+      "input_bytes": 58,
+      "output_cap": 0,
+      "estimated_input_tokens": 218,
+      "reserved_microyuan": 153,
+      "status": 200
+    },
+    {
+      "id": 272,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input_bytes": 1958,
+      "output_cap": 1000,
+      "estimated_input_tokens": 2118,
+      "reserved_microyuan": 12236,
+      "status": 200
+    }
+  ],
+  "billing": "Actual provider billing account not accessed. Reserved conservative peak estimate, usage observed only in P2/P3 final QA."
+}

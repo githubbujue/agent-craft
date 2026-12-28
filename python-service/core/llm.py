@@ -10,6 +10,7 @@ import pytesseract
 
 # 使用统一配置管理模块
 from core.config import config
+from core.provider_telemetry import ProviderCallHandler
 
 # 配置Tesseract OCR路径（空值时由 parser.py 自动检测）
 if config.TESSERACT_PATH:
@@ -33,11 +34,13 @@ class LLMService:
             provider_options = {}
             if config.LLM_PROVIDER == "deepseek":
                 provider_options["extra_body"] = {"thinking": {"type": "disabled"}}
+                provider_options["stream_usage"] = True
             self.llm = ChatOpenAI(
                 model=config.LLM_MODEL,
                 api_key=api_key,
                 base_url=config.LLM_BASE_URL,
                 streaming=True,
+                callbacks=[ProviderCallHandler(config.LLM_PROVIDER, config.LLM_MODEL)],
                 **provider_options,
             )
             # 启动日志打印当前模型, 便于确认切换是否生效
@@ -72,6 +75,27 @@ class LLMService:
             """
         )
 
+        # The opt-in L1/L2 evidence policy uses a separate prompt so other roles
+        # and the legacy prompt keep precisely their existing behaviour.
+        self.grounded_prompt = PromptTemplate.from_template(
+            """
+            你是专业的知识库助手。仅依据下方实际提供的知识库或联网检索资料回答。
+            1. 明确回答资料能够支持的部分，若资料明确标识来源则引用，勿编造来源名称；区别知识库与公开网络信息。
+            2. 对没有证据的部分，明确说明无法确认；不要补造企业政策、数字、期限、条件或版本。
+            3. 不将通用常识、推测、对话历史或用户偏好当作事实证据；资料冲突时如实指出。
+            4. 若资料不相关或不足以支持任何答案，说明证据不足。自然、简洁地回答。
+
+            对话历史（仅帮助理解问题，不构成事实证据）：
+            {conversation_context}
+
+            实际检索资料：
+            {knowledge_context}
+
+            用户当前问题：
+            {question}
+            """
+        )
+
         # 标题生成模板
         self.summary_prompt = PromptTemplate.from_template(
             """
@@ -97,7 +121,7 @@ class LLMService:
      * @return LLM 的回答
      * """
     def get_answer(self, question: str, context_docs: list, conversation_context: str = "",
-                   enable_search: bool = False) -> str:
+                   enable_search: bool = False, *, grounded_only: bool = False) -> str:
         import time
         start_time = time.time()
         
@@ -139,8 +163,9 @@ class LLMService:
             cleaned_context = "（无对话历史）"
 
         # 构建处理链
+        prompt = self.grounded_prompt if grounded_only and context_docs else self.prompt
         chain = (
-            self.prompt
+            prompt
             | self.llm
             | StrOutputParser()
         )
@@ -164,7 +189,7 @@ class LLMService:
                 # 因此开网时绕开 chain, 手动组装 messages 后直接调用。
                 # (百炼在服务端完成检索并把结果注入 prompt, 费用走同一次调用的 token)
                 result = self.llm.invoke(
-                    self.prompt.format(**prompt_args),
+                    prompt.format(**prompt_args),
                     extra_body={"enable_search": True},
                 ).content
             else:
@@ -215,7 +240,7 @@ class LLMService:
      * @return 流式生成器，逐个token返回
      * """
     def get_answer_stream(self, question: str, context_docs: list, conversation_context: str = "",
-                          enable_search: bool = False) -> Generator[str, None, None]:
+                          enable_search: bool = False, *, grounded_only: bool = False) -> Generator[str, None, None]:
         import time
         start_time = time.time()
         
@@ -258,8 +283,9 @@ class LLMService:
             cleaned_context = "（无对话历史）"
 
         # 构建处理链
+        prompt = self.grounded_prompt if grounded_only and context_docs else self.prompt
         chain = (
-            self.prompt
+            prompt
             | self.llm
             | StrOutputParser()
         )
@@ -280,7 +306,7 @@ class LLMService:
                 # 同 get_answer: 开网时必须绕开 chain 直接传 extra_body,
                 # 否则参数会在管道中丢失(表现为"开了网却没搜")
                 for chunk in self.llm.stream(
-                    self.prompt.format(**prompt_args),
+                    prompt.format(**prompt_args),
                     extra_body={"enable_search": True},
                 ):
                     text = chunk.content

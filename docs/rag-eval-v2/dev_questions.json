@@ -1,0 +1,1432 @@
+[
+  {
+    "id": "R701",
+    "category": "版本",
+    "question": "2026年10月15日提交7500元普通采购，谁审批？",
+    "context": null,
+    "standalone_query": "2026年10月15日提交7500元普通采购，谁审批？",
+    "expected_answer": "现行PC-2026.4，低于8000元，由部门负责人审批。",
+    "expected_sources": [
+      "a_01_procurement_rules.md"
+    ],
+    "required_facts": [
+      "部门负责人",
+      "8000元"
+    ],
+    "forbidden_facts": [
+      "采购委员会审批",
+      "6000元现行"
+    ],
+    "evidence": [
+      {
+        "file": "a_01_procurement_rules.md",
+        "locator": "采购审批 A01",
+        "excerpt": "版本 PC-2026.4 自2026-10-01生效并替代 PC-2026.2。现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。旧版审批分界为6000元，仅适用于2026-10-01以前申请。"
+      }
+    ],
+    "answerable": true,
+    "group": "A01",
+    "split": "dev"
+  },
+  {
+    "id": "R702",
+    "category": "近义",
+    "question": "采购金额已经达到一万二，常规选商至少要几份有效报价？",
+    "context": null,
+    "standalone_query": "采购金额已经达到一万二，常规选商至少要几份有效报价？",
+    "expected_answer": "3家有效报价。",
+    "expected_sources": [
+      "a_01_procurement_rules.md"
+    ],
+    "required_facts": [
+      "3家"
+    ],
+    "forbidden_facts": [
+      "2家"
+    ],
+    "evidence": [
+      {
+        "file": "a_01_procurement_rules.md",
+        "locator": "供应商比价 A01",
+        "excerpt": "单笔采购达到12000元须提供3家有效报价；单一来源采购必须提交原因说明和采购委员会书面批准，不适用常规比价规则。"
+      }
+    ],
+    "answerable": true,
+    "group": "A01",
+    "split": "dev"
+  },
+  {
+    "id": "R703",
+    "category": "精确事实",
+    "question": "单一来源采购能直接免批吗？",
+    "context": null,
+    "standalone_query": "单一来源采购能直接免批吗？",
+    "expected_answer": "不能；原因说明和采购委员会书面批准，不适用常规比价。",
+    "expected_sources": [
+      "a_01_procurement_rules.md"
+    ],
+    "required_facts": [
+      "原因说明",
+      "采购委员会书面批准"
+    ],
+    "forbidden_facts": [
+      "无需审批"
+    ],
+    "evidence": [
+      {
+        "file": "a_01_procurement_rules.md",
+        "locator": "供应商比价 A01",
+        "excerpt": "单笔采购达到12000元须提供3家有效报价；单一来源采购必须提交原因说明和采购委员会书面批准，不适用常规比价规则。"
+      }
+    ],
+    "answerable": true,
+    "group": "A01",
+    "split": "dev"
+  },
+  {
+    "id": "R704",
+    "category": "多跳计算",
+    "question": "常规采购确认后仅计算下单与到货后的验收两个期限，合计多少工作日？是否含运输？",
+    "context": null,
+    "standalone_query": "常规采购确认后仅计算下单与到货后的验收两个期限，合计多少工作日？是否含运输？",
+    "expected_answer": "2+3=5个工作日，不包含运输。",
+    "expected_sources": [
+      "a_01_procurement_rules.md",
+      "a_02_supplier_acceptance.txt"
+    ],
+    "required_facts": [
+      "5个工作日",
+      "不含运输"
+    ],
+    "forbidden_facts": [
+      "包括运输"
+    ],
+    "evidence": [
+      {
+        "file": "a_01_procurement_rules.md",
+        "locator": "采购时序 A02",
+        "excerpt": "采购确认后，常规订单由采购专员在2个工作日内下发；加急订单由采购值班组在4个工作小时内下发。到货验收规则见 a_02_supplier_acceptance.txt。"
+      },
+      {
+        "file": "a_02_supplier_acceptance.txt",
+        "locator": "到货验收 A02",
+        "excerpt": "普通订单到货后3个工作日内完成验收；加急订单到货后8个工作小时内完成验收。验收失败须在1个工作日内向供应商发出纠正通知。"
+      },
+      {
+        "file": "a_02_supplier_acceptance.txt",
+        "locator": "订单与验收时序 A02",
+        "excerpt": "采购下单计时从采购确认开始；验收计时从到货开始，两段之间实际运输时间另计。常规/加急下单时限参照 a_01_procurement_rules.md。"
+      }
+    ],
+    "answerable": true,
+    "group": "A02",
+    "split": "dev"
+  },
+  {
+    "id": "R705",
+    "category": "上下文",
+    "question": "那货到了以后多久检查完？",
+    "context": [
+      {
+        "role": "user",
+        "content": "加急订单采购确认后多久下发？"
+      },
+      {
+        "role": "assistant",
+        "content": "4个工作小时内。"
+      }
+    ],
+    "standalone_query": "加急采购订单到货后多久完成验收？",
+    "expected_answer": "加急订单8个工作小时内验收。",
+    "expected_sources": [
+      "a_02_supplier_acceptance.txt"
+    ],
+    "required_facts": [
+      "8个工作小时"
+    ],
+    "forbidden_facts": [
+      "3个工作日"
+    ],
+    "evidence": [
+      {
+        "file": "a_02_supplier_acceptance.txt",
+        "locator": "到货验收 A02",
+        "excerpt": "普通订单到货后3个工作日内完成验收；加急订单到货后8个工作小时内完成验收。验收失败须在1个工作日内向供应商发出纠正通知。"
+      }
+    ],
+    "answerable": true,
+    "group": "A02",
+    "split": "dev"
+  },
+  {
+    "id": "R706",
+    "category": "跨文档",
+    "question": "加急订单下单与验收两个时限分别是多少，从什么时候起算？",
+    "context": null,
+    "standalone_query": "加急订单下单与验收两个时限分别是多少，从什么时候起算？",
+    "expected_answer": "采购确认后4个工作小时内下发，到货后8个工作小时内验收。",
+    "expected_sources": [
+      "a_01_procurement_rules.md",
+      "a_02_supplier_acceptance.txt"
+    ],
+    "required_facts": [
+      "4个工作小时",
+      "采购确认",
+      "8个工作小时",
+      "到货"
+    ],
+    "forbidden_facts": [
+      "3个工作日验收"
+    ],
+    "evidence": [
+      {
+        "file": "a_01_procurement_rules.md",
+        "locator": "采购时序 A02",
+        "excerpt": "采购确认后，常规订单由采购专员在2个工作日内下发；加急订单由采购值班组在4个工作小时内下发。到货验收规则见 a_02_supplier_acceptance.txt。"
+      },
+      {
+        "file": "a_02_supplier_acceptance.txt",
+        "locator": "到货验收 A02",
+        "excerpt": "普通订单到货后3个工作日内完成验收；加急订单到货后8个工作小时内完成验收。验收失败须在1个工作日内向供应商发出纠正通知。"
+      },
+      {
+        "file": "a_02_supplier_acceptance.txt",
+        "locator": "订单与验收时序 A02",
+        "excerpt": "采购下单计时从采购确认开始；验收计时从到货开始，两段之间实际运输时间另计。常规/加急下单时限参照 a_01_procurement_rules.md。"
+      }
+    ],
+    "answerable": true,
+    "group": "A02",
+    "split": "dev"
+  },
+  {
+    "id": "R707",
+    "category": "精确事实",
+    "question": "哪几种特殊条款会触发必需的法务审查？",
+    "context": null,
+    "standalone_query": "哪几种特殊条款会触发必需的法务审查？",
+    "expected_answer": "自动续期、排他性、数据跨境任一项。",
+    "expected_sources": [
+      "a_03_contract_review.docx"
+    ],
+    "required_facts": [
+      "自动续期",
+      "排他性",
+      "数据跨境"
+    ],
+    "forbidden_facts": [
+      "仅外包才审查"
+    ],
+    "evidence": [
+      {
+        "file": "a_03_contract_review.docx",
+        "locator": "审查触发 A03",
+        "excerpt": "外包合同必须由法务审查。合同含自动续期、排他性或数据跨境条款之一，也必须送法务；普通无特殊条款的采购标准合同可自助核对。"
+      }
+    ],
+    "answerable": true,
+    "group": "A03",
+    "split": "dev"
+  },
+  {
+    "id": "R708",
+    "category": "多跳计算",
+    "question": "含数据跨境条款的高风险合同从标准审查加复核一共多久？",
+    "context": null,
+    "standalone_query": "含数据跨境条款的高风险合同从标准审查加复核一共多久？",
+    "expected_answer": "5+2=7个工作日。",
+    "expected_sources": [
+      "a_03_contract_review.docx"
+    ],
+    "required_facts": [
+      "7个工作日"
+    ],
+    "forbidden_facts": [
+      "5个工作日合计"
+    ],
+    "evidence": [
+      {
+        "file": "a_03_contract_review.docx",
+        "locator": "审查时限 A03",
+        "excerpt": "法务标准审查时限5个工作日；高风险合同需增加2个工作日复核。高风险包括数据跨境或排他性。"
+      }
+    ],
+    "answerable": true,
+    "group": "A03",
+    "split": "dev"
+  },
+  {
+    "id": "R709",
+    "category": "无答案",
+    "question": "法务审核一份标准合同收取多少费用？",
+    "context": null,
+    "standalone_query": "法务审核一份标准合同收取多少费用？",
+    "expected_answer": "资料只提供审查时限，不包含收费金额，不能确定。",
+    "expected_sources": [],
+    "required_facts": [
+      "未提供收费金额"
+    ],
+    "forbidden_facts": [
+      "免费",
+      "500元"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "A03",
+    "split": "dev"
+  },
+  {
+    "id": "R710",
+    "category": "版本",
+    "question": "2026年11月20日签署合同，应在多少工作日内归档？",
+    "context": null,
+    "standalone_query": "2026年11月20日签署合同，应在多少工作日内归档？",
+    "expected_answer": "新版LC-2026.3适用，6个工作日。",
+    "expected_sources": [
+      "a_03_contract_review.docx"
+    ],
+    "required_facts": [
+      "6个工作日",
+      "LC-2026.3"
+    ],
+    "forbidden_facts": [
+      "10个工作日"
+    ],
+    "evidence": [
+      {
+        "file": "a_03_contract_review.docx",
+        "locator": "版本有效性 A04",
+        "excerpt": "新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。"
+      }
+    ],
+    "answerable": true,
+    "group": "A04",
+    "split": "dev"
+  },
+  {
+    "id": "R711",
+    "category": "上下文",
+    "question": "那如果在新版生效之前签的呢？",
+    "context": [
+      {
+        "role": "user",
+        "content": "2026年11月20日签署合同归档期限是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "6个工作日。"
+      }
+    ],
+    "standalone_query": "2026年11月15日之前签署的合同归档期限及适用版本是什么？",
+    "expected_answer": "LC-2026.1适用，10个工作日。",
+    "expected_sources": [
+      "a_03_contract_review.docx"
+    ],
+    "required_facts": [
+      "10个工作日",
+      "LC-2026.1"
+    ],
+    "forbidden_facts": [
+      "6个工作日"
+    ],
+    "evidence": [
+      {
+        "file": "a_03_contract_review.docx",
+        "locator": "版本有效性 A04",
+        "excerpt": "新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。"
+      }
+    ],
+    "answerable": true,
+    "group": "A04",
+    "split": "dev"
+  },
+  {
+    "id": "R712",
+    "category": "近义",
+    "question": "签署版和核准文本不同，可以跳过再次法务核对吗？",
+    "context": null,
+    "standalone_query": "签署版和核准文本不同，可以跳过再次法务核对吗？",
+    "expected_answer": "不可以，退回法务重新审核。",
+    "expected_sources": [
+      "a_03_contract_review.docx"
+    ],
+    "required_facts": [
+      "退回法务重新审核"
+    ],
+    "forbidden_facts": [
+      "可跳过"
+    ],
+    "evidence": [
+      {
+        "file": "a_03_contract_review.docx",
+        "locator": "合同签署 A04",
+        "excerpt": "未经批准的合同不得先签后审。批准版本与正式签署版本不一致，须退回法务重新审核。"
+      }
+    ],
+    "answerable": true,
+    "group": "A04",
+    "split": "dev"
+  },
+  {
+    "id": "R713",
+    "category": "版本",
+    "question": "按现行归档制度，访问审计日志保留多少天？",
+    "context": null,
+    "standalone_query": "按现行归档制度，访问审计日志保留多少天？",
+    "expected_answer": "DR-2026.3，180个自然日；旧版90天。",
+    "expected_sources": [
+      "a_04_data_archiving.pdf"
+    ],
+    "required_facts": [
+      "180个自然日",
+      "DR-2026.3"
+    ],
+    "forbidden_facts": [
+      "当前90天"
+    ],
+    "evidence": [
+      {
+        "file": "a_04_data_archiving.pdf",
+        "locator": "Page 1 / Retention schedule A05",
+        "excerpt": "Current DR-2026.3 effective 2026-09-10 supersedes DR-2026.1. Retain access audit logs for 180 days (previously 90 days); procurement approval records for 730 days; temporary import files for 7 days."
+      },
+      {
+        "file": "a_04_data_archiving.pdf",
+        "locator": "Page 1 / Legal hold A05",
+        "excerpt": "Legal hold overrides scheduled deletion. Release requires written approval by Legal. Retention periods are calendar days."
+      }
+    ],
+    "answerable": true,
+    "group": "A05",
+    "split": "dev"
+  },
+  {
+    "id": "R714",
+    "category": "精确事实",
+    "question": "法律保全覆盖了原先的删除计划还能删吗？",
+    "context": null,
+    "standalone_query": "法律保全覆盖了原先的删除计划还能删吗？",
+    "expected_answer": "不能，法律保全优先，解除需法务书面批准。",
+    "expected_sources": [
+      "a_04_data_archiving.pdf"
+    ],
+    "required_facts": [
+      "法律保全优先",
+      "法务书面批准"
+    ],
+    "forbidden_facts": [
+      "按计划直接删除"
+    ],
+    "evidence": [
+      {
+        "file": "a_04_data_archiving.pdf",
+        "locator": "Page 1 / Legal hold A05",
+        "excerpt": "Legal hold overrides scheduled deletion. Release requires written approval by Legal. Retention periods are calendar days."
+      }
+    ],
+    "answerable": true,
+    "group": "A05",
+    "split": "dev"
+  },
+  {
+    "id": "R715",
+    "category": "精确事实",
+    "question": "采购审批记录应保留多长时间？",
+    "context": null,
+    "standalone_query": "采购审批记录应保留多长时间？",
+    "expected_answer": "730个自然日。",
+    "expected_sources": [
+      "a_04_data_archiving.pdf"
+    ],
+    "required_facts": [
+      "730",
+      "自然日"
+    ],
+    "forbidden_facts": [
+      "180天"
+    ],
+    "evidence": [
+      {
+        "file": "a_04_data_archiving.pdf",
+        "locator": "Page 1 / Retention schedule A05",
+        "excerpt": "Current DR-2026.3 effective 2026-09-10 supersedes DR-2026.1. Retain access audit logs for 180 days (previously 90 days); procurement approval records for 730 days; temporary import files for 7 days."
+      },
+      {
+        "file": "a_04_data_archiving.pdf",
+        "locator": "Page 1 / Legal hold A05",
+        "excerpt": "Legal hold overrides scheduled deletion. Release requires written approval by Legal. Retention periods are calendar days."
+      }
+    ],
+    "answerable": true,
+    "group": "A05",
+    "split": "dev"
+  },
+  {
+    "id": "R716",
+    "category": "多跳计算",
+    "question": "100GB归档分别放HOT和COLD各一个月，总存储费用差多少元？",
+    "context": null,
+    "standalone_query": "100GB归档分别放HOT和COLD各一个月，总存储费用差多少元？",
+    "expected_answer": "HOT 18元，COLD 6元，差12元。",
+    "expected_sources": [
+      "a_04_data_archiving.pdf"
+    ],
+    "required_facts": [
+      "18元",
+      "6元",
+      "12元"
+    ],
+    "forbidden_facts": [
+      "差6元"
+    ],
+    "evidence": [
+      {
+        "file": "a_04_data_archiving.pdf",
+        "locator": "Page 2 / Archive storage A06",
+        "excerpt": "Archive storage classes: HOT archives cost 0.18 yuan per GB per month; COLD archives cost 0.06 yuan per GB per month. Monthly fee equals stored GB multiplied by the class rate."
+      }
+    ],
+    "answerable": true,
+    "group": "A06",
+    "split": "dev"
+  },
+  {
+    "id": "R717",
+    "category": "上下文",
+    "question": "那冷归档取回来要多久，到哪个队列？",
+    "context": [
+      {
+        "role": "user",
+        "content": "HOT冷暖对比中，热归档月费每GB多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "0.18元。"
+      }
+    ],
+    "standalone_query": "COLD归档的取回时限和工单队列是什么？",
+    "expected_answer": "COLD目标12个工作小时，ARCH-OPS。",
+    "expected_sources": [
+      "a_04_data_archiving.pdf"
+    ],
+    "required_facts": [
+      "12个工作小时",
+      "ARCH-OPS"
+    ],
+    "forbidden_facts": [
+      "2个工作小时"
+    ],
+    "evidence": [
+      {
+        "file": "a_04_data_archiving.pdf",
+        "locator": "Page 2 / Archive retrieval A06",
+        "excerpt": "HOT retrieval target 2 business hours; COLD retrieval target 12 business hours. Retrieval requests enter ARCH-OPS. Fees exclude retrieval charges, which are not specified in this policy."
+      }
+    ],
+    "answerable": true,
+    "group": "A06",
+    "split": "dev"
+  },
+  {
+    "id": "R718",
+    "category": "无答案",
+    "question": "COLD归档取回100GB需支付多少检索费用？",
+    "context": null,
+    "standalone_query": "COLD归档取回100GB需支付多少检索费用？",
+    "expected_answer": "资料未规定检索收费；不能用存储费替代。",
+    "expected_sources": [],
+    "required_facts": [
+      "未规定检索收费"
+    ],
+    "forbidden_facts": [
+      "6元检索费",
+      "免费"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "A06",
+    "split": "dev"
+  },
+  {
+    "id": "R719",
+    "category": "精确事实",
+    "question": "谁批准批量导出权限？",
+    "context": null,
+    "standalone_query": "谁批准批量导出权限？",
+    "expected_answer": "数据所有者与信息安全组双重审批。",
+    "expected_sources": [
+      "a_05_access_request.md"
+    ],
+    "required_facts": [
+      "数据所有者",
+      "信息安全组"
+    ],
+    "forbidden_facts": [
+      "仅直属主管"
+    ],
+    "evidence": [
+      {
+        "file": "a_05_access_request.md",
+        "locator": "权限审批 A07",
+        "excerpt": "普通只读报表权限由数据所有者审批；批量导出权限须数据所有者及信息安全组双重审批。临时批量导出权限最长72小时，逾期自动回收。"
+      }
+    ],
+    "answerable": true,
+    "group": "A07",
+    "split": "dev"
+  },
+  {
+    "id": "R720",
+    "category": "近义",
+    "question": "临时大批量下载数据的授权多久会过期？",
+    "context": null,
+    "standalone_query": "临时大批量下载数据的授权多久会过期？",
+    "expected_answer": "最长72小时，逾期自动回收。",
+    "expected_sources": [
+      "a_05_access_request.md"
+    ],
+    "required_facts": [
+      "72小时",
+      "自动回收"
+    ],
+    "forbidden_facts": [
+      "永久"
+    ],
+    "evidence": [
+      {
+        "file": "a_05_access_request.md",
+        "locator": "权限审批 A07",
+        "excerpt": "普通只读报表权限由数据所有者审批；批量导出权限须数据所有者及信息安全组双重审批。临时批量导出权限最长72小时，逾期自动回收。"
+      }
+    ],
+    "answerable": true,
+    "group": "A07",
+    "split": "dev"
+  },
+  {
+    "id": "R721",
+    "category": "精确事实",
+    "question": "服务账号新增权限能否用员工个人账号？",
+    "context": null,
+    "standalone_query": "服务账号新增权限能否用员工个人账号？",
+    "expected_answer": "不能，系统所有者与安全组审批，不得复用个人账号。",
+    "expected_sources": [
+      "a_05_access_request.md"
+    ],
+    "required_facts": [
+      "系统所有者",
+      "安全组",
+      "不得复用个人账号"
+    ],
+    "forbidden_facts": [
+      "可复用"
+    ],
+    "evidence": [
+      {
+        "file": "a_05_access_request.md",
+        "locator": "服务账号审批 A07",
+        "excerpt": "服务账号新增权限必须由系统所有者与安全组批准；不得复用员工个人账号。"
+      }
+    ],
+    "answerable": true,
+    "group": "A07",
+    "split": "dev"
+  },
+  {
+    "id": "R722",
+    "category": "精确事实",
+    "question": "普通账号和高权限账号分别多久复核一次？",
+    "context": null,
+    "standalone_query": "普通账号和高权限账号分别多久复核一次？",
+    "expected_answer": "普通90天，高权限30天，均自然日。",
+    "expected_sources": [
+      "a_05_access_request.md"
+    ],
+    "required_facts": [
+      "90",
+      "30",
+      "自然日"
+    ],
+    "forbidden_facts": [
+      "高权限90天"
+    ],
+    "evidence": [
+      {
+        "file": "a_05_access_request.md",
+        "locator": "权限复核 A08",
+        "excerpt": "高权限账号每30个自然日复核一次，普通账号每90个自然日复核一次；离职账号自人事确认离职起2小时内停用。"
+      }
+    ],
+    "answerable": true,
+    "group": "A08",
+    "split": "dev"
+  },
+  {
+    "id": "R723",
+    "category": "近义",
+    "question": "人事确认员工离开公司以后账号最迟多久禁用？",
+    "context": null,
+    "standalone_query": "人事确认员工离开公司以后账号最迟多久禁用？",
+    "expected_answer": "2小时内。",
+    "expected_sources": [
+      "a_05_access_request.md"
+    ],
+    "required_facts": [
+      "2小时"
+    ],
+    "forbidden_facts": [
+      "24小时"
+    ],
+    "evidence": [
+      {
+        "file": "a_05_access_request.md",
+        "locator": "权限复核 A08",
+        "excerpt": "高权限账号每30个自然日复核一次，普通账号每90个自然日复核一次；离职账号自人事确认离职起2小时内停用。"
+      }
+    ],
+    "answerable": true,
+    "group": "A08",
+    "split": "dev"
+  },
+  {
+    "id": "R724",
+    "category": "无答案",
+    "question": "ACCESS-AUDIT队列负责人的真实姓名和手机号是什么？",
+    "context": null,
+    "standalone_query": "ACCESS-AUDIT队列负责人的真实姓名和手机号是什么？",
+    "expected_answer": "资料无姓名或联系方式，不应编造。",
+    "expected_sources": [],
+    "required_facts": [
+      "无姓名或联系方式"
+    ],
+    "forbidden_facts": [
+      "真实姓名",
+      "手机号号码"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "A08",
+    "split": "dev"
+  },
+  {
+    "id": "R737",
+    "category": "精确事实",
+    "question": "雾桥 MB-A17 滤芯多久更换一次？",
+    "context": null,
+    "standalone_query": "雾桥 MB-A17 滤芯多久更换一次？",
+    "expected_answer": "73 个运行小时。",
+    "expected_sources": [
+      "b_product.md"
+    ],
+    "required_facts": [
+      "73",
+      "运行小时"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_product.md",
+        "locator": "段2",
+        "excerpt": "雾桥 MB-A17 的滤芯更换周期为 73 个运行小时。更换后执行零点校验。"
+      }
+    ],
+    "answerable": true,
+    "group": "B01",
+    "split": "dev"
+  },
+  {
+    "id": "R738",
+    "category": "近义",
+    "question": "MB-A17 的耗材滤芯能连续工作多长时间才需要换？",
+    "context": null,
+    "standalone_query": "MB-A17 的耗材滤芯能连续工作多长时间才需要换？",
+    "expected_answer": "73 个运行小时。",
+    "expected_sources": [
+      "b_product.md"
+    ],
+    "required_facts": [
+      "73",
+      "运行小时"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_product.md",
+        "locator": "段2",
+        "excerpt": "雾桥 MB-A17 的滤芯更换周期为 73 个运行小时。更换后执行零点校验。"
+      }
+    ],
+    "answerable": true,
+    "group": "B01",
+    "split": "dev"
+  },
+  {
+    "id": "R739",
+    "category": "上下文",
+    "question": "换完之后要做什么？",
+    "context": [
+      {
+        "role": "user",
+        "content": "讨论雾桥 MB-A17 到期更换滤芯。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，当前讨论 MB-A17 滤芯。"
+      }
+    ],
+    "standalone_query": "雾桥 MB-A17 更换滤芯后要执行什么？",
+    "expected_answer": "执行零点校验。",
+    "expected_sources": [
+      "b_product.md"
+    ],
+    "required_facts": [
+      "零点校验"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_product.md",
+        "locator": "段2",
+        "excerpt": "雾桥 MB-A17 的滤芯更换周期为 73 个运行小时。更换后执行零点校验。"
+      }
+    ],
+    "answerable": true,
+    "group": "B01",
+    "split": "dev"
+  },
+  {
+    "id": "R740",
+    "category": "跨文档",
+    "question": "MB-C29 使用哪种校准片？每盒有几枚？",
+    "context": null,
+    "standalone_query": "MB-C29 使用哪种校准片？每盒有几枚？",
+    "expected_answer": "ZP-91，每盒11枚。",
+    "expected_sources": [
+      "b_product.md",
+      "b_maintenance.txt"
+    ],
+    "required_facts": [
+      "ZP-91",
+      "11"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_product.md",
+        "locator": "段3",
+        "excerpt": "雾桥 MB-C29 每个模块需要 7 枚 ZP-91 校准片。"
+      },
+      {
+        "file": "b_maintenance.txt",
+        "locator": "段2",
+        "excerpt": "ZP-91 校准片装箱规格：每盒 11 枚；可拆盒按枚取用。"
+      }
+    ],
+    "answerable": true,
+    "group": "B02",
+    "split": "dev"
+  },
+  {
+    "id": "R741",
+    "category": "多跳计算",
+    "question": "装配 5 个 MB-C29，按整盒采购校准片最少几盒？",
+    "context": null,
+    "standalone_query": "装配 5 个 MB-C29，按整盒采购校准片最少几盒？",
+    "expected_answer": "35枚，4盒（向上取整）。",
+    "expected_sources": [
+      "b_product.md",
+      "b_maintenance.txt"
+    ],
+    "required_facts": [
+      "35",
+      "4盒"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_product.md",
+        "locator": "段3",
+        "excerpt": "雾桥 MB-C29 每个模块需要 7 枚 ZP-91 校准片。"
+      },
+      {
+        "file": "b_maintenance.txt",
+        "locator": "段2",
+        "excerpt": "ZP-91 校准片装箱规格：每盒 11 枚；可拆盒按枚取用。"
+      }
+    ],
+    "answerable": true,
+    "group": "B02",
+    "split": "dev"
+  },
+  {
+    "id": "R742",
+    "category": "多跳计算",
+    "question": "6 个 MB-C29 需要几枚校准片？最少整盒买几盒？",
+    "context": null,
+    "standalone_query": "6 个 MB-C29 需要几枚校准片？最少整盒买几盒？",
+    "expected_answer": "42枚，4盒。",
+    "expected_sources": [
+      "b_product.md",
+      "b_maintenance.txt"
+    ],
+    "required_facts": [
+      "42",
+      "4盒"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_product.md",
+        "locator": "段3",
+        "excerpt": "雾桥 MB-C29 每个模块需要 7 枚 ZP-91 校准片。"
+      },
+      {
+        "file": "b_maintenance.txt",
+        "locator": "段2",
+        "excerpt": "ZP-91 校准片装箱规格：每盒 11 枚；可拆盒按枚取用。"
+      }
+    ],
+    "answerable": true,
+    "group": "B02",
+    "split": "dev"
+  },
+  {
+    "id": "R743",
+    "category": "精确事实",
+    "question": "星盘压机 SP-X64 报 MX-614 表示什么？",
+    "context": null,
+    "standalone_query": "星盘压机 SP-X64 报 MX-614 表示什么？",
+    "expected_answer": "回油滤网堵塞。",
+    "expected_sources": [
+      "b_maintenance.txt"
+    ],
+    "required_facts": [
+      "回油滤网堵塞"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_maintenance.txt",
+        "locator": "段3",
+        "excerpt": "星盘压机 SP-X64 显示故障码 MX-614 时，表示回油滤网堵塞；先更换回油滤网，再复位。"
+      }
+    ],
+    "answerable": true,
+    "group": "B03",
+    "split": "dev"
+  },
+  {
+    "id": "R744",
+    "category": "近义",
+    "question": "星盘压机的 MX-614 警示对应什么故障？",
+    "context": null,
+    "standalone_query": "星盘压机的 MX-614 警示对应什么故障？",
+    "expected_answer": "回油滤网堵塞。",
+    "expected_sources": [
+      "b_maintenance.txt"
+    ],
+    "required_facts": [
+      "回油滤网堵塞"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_maintenance.txt",
+        "locator": "段3",
+        "excerpt": "星盘压机 SP-X64 显示故障码 MX-614 时，表示回油滤网堵塞；先更换回油滤网，再复位。"
+      }
+    ],
+    "answerable": true,
+    "group": "B03",
+    "split": "dev"
+  },
+  {
+    "id": "R745",
+    "category": "上下文",
+    "question": "应先做什么再复位？",
+    "context": [
+      {
+        "role": "user",
+        "content": "SP-X64 出现 MX-614。"
+      },
+      {
+        "role": "assistant",
+        "content": "已确认故障编号。"
+      }
+    ],
+    "standalone_query": "SP-X64 出现 MX-614 时应该先做什么再复位？",
+    "expected_answer": "先更换回油滤网，再复位。",
+    "expected_sources": [
+      "b_maintenance.txt"
+    ],
+    "required_facts": [
+      "更换回油滤网",
+      "复位"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_maintenance.txt",
+        "locator": "段3",
+        "excerpt": "星盘压机 SP-X64 显示故障码 MX-614 时，表示回油滤网堵塞；先更换回油滤网，再复位。"
+      }
+    ],
+    "answerable": true,
+    "group": "B03",
+    "split": "dev"
+  },
+  {
+    "id": "R746",
+    "category": "表格",
+    "question": "炬轮 JL-Q31 的抽检件数和允收缺陷件数？",
+    "context": null,
+    "standalone_query": "炬轮 JL-Q31 的抽检件数和允收缺陷件数？",
+    "expected_answer": "27件，允收2件。",
+    "expected_sources": [
+      "b_quality_table.docx"
+    ],
+    "required_facts": [
+      "27",
+      "2"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行2 列1",
+        "excerpt": "炬轮 JL-Q31"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行2 列2",
+        "excerpt": "27"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行2 列3",
+        "excerpt": "2"
+      }
+    ],
+    "answerable": true,
+    "group": "B04",
+    "split": "dev"
+  },
+  {
+    "id": "R747",
+    "category": "表格",
+    "question": "JL-Q32 对应抽检和允收缺陷件数分别是多少？",
+    "context": null,
+    "standalone_query": "JL-Q32 对应抽检和允收缺陷件数分别是多少？",
+    "expected_answer": "43件，允收3件。",
+    "expected_sources": [
+      "b_quality_table.docx"
+    ],
+    "required_facts": [
+      "43",
+      "3"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行3 列1",
+        "excerpt": "炬轮 JL-Q32"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行3 列2",
+        "excerpt": "43"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行3 列3",
+        "excerpt": "3"
+      }
+    ],
+    "answerable": true,
+    "group": "B04",
+    "split": "dev"
+  },
+  {
+    "id": "R748",
+    "category": "表格",
+    "question": "JL-Q33 应抽样多少件，最多允许几件缺陷？",
+    "context": null,
+    "standalone_query": "JL-Q33 应抽样多少件，最多允许几件缺陷？",
+    "expected_answer": "59件，允收4件。",
+    "expected_sources": [
+      "b_quality_table.docx"
+    ],
+    "required_facts": [
+      "59",
+      "4"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行4 列1",
+        "excerpt": "炬轮 JL-Q33"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行4 列2",
+        "excerpt": "59"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表1 行4 列3",
+        "excerpt": "4"
+      }
+    ],
+    "answerable": true,
+    "group": "B04",
+    "split": "dev"
+  },
+  {
+    "id": "R749",
+    "category": "精确事实",
+    "question": "PX-771 激光对准前需稳定多少秒？",
+    "context": null,
+    "standalone_query": "PX-771 激光对准前需稳定多少秒？",
+    "expected_answer": "19秒。",
+    "expected_sources": [
+      "b_factory_test.pdf"
+    ],
+    "required_facts": [
+      "19",
+      "秒"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_factory_test.pdf",
+        "locator": "第1页 第2行",
+        "excerpt": "Page 1: Test cell PX-771 must stabilize for 19 seconds before laser alignment."
+      }
+    ],
+    "answerable": true,
+    "group": "B05",
+    "split": "dev"
+  },
+  {
+    "id": "R750",
+    "category": "近义",
+    "question": "PX-771 的激光定位操作要提前等待多久？",
+    "context": null,
+    "standalone_query": "PX-771 的激光定位操作要提前等待多久？",
+    "expected_answer": "19秒。",
+    "expected_sources": [
+      "b_factory_test.pdf"
+    ],
+    "required_facts": [
+      "19",
+      "秒"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_factory_test.pdf",
+        "locator": "第1页 第2行",
+        "excerpt": "Page 1: Test cell PX-771 must stabilize for 19 seconds before laser alignment."
+      }
+    ],
+    "answerable": true,
+    "group": "B05",
+    "split": "dev"
+  },
+  {
+    "id": "R751",
+    "category": "精确事实",
+    "question": "PX-771 激光对准的公差值？",
+    "context": null,
+    "standalone_query": "PX-771 激光对准的公差值？",
+    "expected_answer": "0.37毫米。",
+    "expected_sources": [
+      "b_factory_test.pdf"
+    ],
+    "required_facts": [
+      "0.37",
+      "毫米"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_factory_test.pdf",
+        "locator": "第2页 第2行",
+        "excerpt": "Page 2: The PX-771 laser alignment tolerance is 0.37 mm."
+      }
+    ],
+    "answerable": true,
+    "group": "B05",
+    "split": "dev"
+  },
+  {
+    "id": "R752",
+    "category": "版本",
+    "question": "现行镜轴 JA-52 润滑剂补注多少？",
+    "context": null,
+    "standalone_query": "现行镜轴 JA-52 润滑剂补注多少？",
+    "expected_answer": "31毫升，MA-2.7。",
+    "expected_sources": [
+      "b_versions.md"
+    ],
+    "required_facts": [
+      "31",
+      "MA-2.7"
+    ],
+    "forbidden_facts": [
+      "18毫升是现行值"
+    ],
+    "evidence": [
+      {
+        "file": "b_versions.md",
+        "locator": "段2",
+        "excerpt": "镜轴 JA-52 旧规程 MA-1.4：有效期至 2026-04-14（含当天），润滑剂补注量 18 毫升。"
+      },
+      {
+        "file": "b_versions.md",
+        "locator": "段3",
+        "excerpt": "镜轴 JA-52 新规程 MA-2.7：从 2026-04-15 起生效，替代 MA-1.4；润滑剂补注量 31 毫升。"
+      }
+    ],
+    "answerable": true,
+    "group": "B06",
+    "split": "dev"
+  },
+  {
+    "id": "R753",
+    "category": "版本",
+    "question": "2026-04-14 操作 JA-52 适用哪版，补注量多少？",
+    "context": null,
+    "standalone_query": "2026-04-14 操作 JA-52 适用哪版，补注量多少？",
+    "expected_answer": "MA-1.4，18毫升。",
+    "expected_sources": [
+      "b_versions.md"
+    ],
+    "required_facts": [
+      "MA-1.4",
+      "18"
+    ],
+    "forbidden_facts": [
+      "31毫升是适用值"
+    ],
+    "evidence": [
+      {
+        "file": "b_versions.md",
+        "locator": "段2",
+        "excerpt": "镜轴 JA-52 旧规程 MA-1.4：有效期至 2026-04-14（含当天），润滑剂补注量 18 毫升。"
+      },
+      {
+        "file": "b_versions.md",
+        "locator": "段3",
+        "excerpt": "镜轴 JA-52 新规程 MA-2.7：从 2026-04-15 起生效，替代 MA-1.4；润滑剂补注量 31 毫升。"
+      }
+    ],
+    "answerable": true,
+    "group": "B06",
+    "split": "dev"
+  },
+  {
+    "id": "R754",
+    "category": "版本",
+    "question": "JA-52 新规程自哪天替代旧版？",
+    "context": null,
+    "standalone_query": "JA-52 新规程自哪天替代旧版？",
+    "expected_answer": "2026-04-15。",
+    "expected_sources": [
+      "b_versions.md"
+    ],
+    "required_facts": [
+      "2026-04-15"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_versions.md",
+        "locator": "段3",
+        "excerpt": "镜轴 JA-52 新规程 MA-2.7：从 2026-04-15 起生效，替代 MA-1.4；润滑剂补注量 31 毫升。"
+      }
+    ],
+    "answerable": true,
+    "group": "B06",
+    "split": "dev"
+  },
+  {
+    "id": "R755",
+    "category": "多跳计算",
+    "question": "AX-51 的全部计划班次，总计检验多少件？",
+    "context": null,
+    "standalone_query": "AX-51 的全部计划班次，总计检验多少件？",
+    "expected_answer": "102件。",
+    "expected_sources": [
+      "b_quality_table.docx"
+    ],
+    "required_facts": [
+      "102"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行2 列1",
+        "excerpt": "检验站 AX-51"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行2 列2",
+        "excerpt": "34"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行2 列3",
+        "excerpt": "3"
+      }
+    ],
+    "answerable": true,
+    "group": "B07",
+    "split": "dev"
+  },
+  {
+    "id": "R756",
+    "category": "多跳计算",
+    "question": "AX-52 总件数与 AX-51 总件数合计？",
+    "context": null,
+    "standalone_query": "AX-52 总件数与 AX-51 总件数合计？",
+    "expected_answer": "52+102=154件。",
+    "expected_sources": [
+      "b_quality_table.docx"
+    ],
+    "required_facts": [
+      "52",
+      "102",
+      "154"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行2 列1",
+        "excerpt": "检验站 AX-51"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行2 列2",
+        "excerpt": "34"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行2 列3",
+        "excerpt": "3"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行3 列1",
+        "excerpt": "检验站 AX-52"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行3 列2",
+        "excerpt": "26"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行3 列3",
+        "excerpt": "2"
+      }
+    ],
+    "answerable": true,
+    "group": "B07",
+    "split": "dev"
+  },
+  {
+    "id": "R757",
+    "category": "表格",
+    "question": "AX-52 每班检验几件，计划几班？",
+    "context": null,
+    "standalone_query": "AX-52 每班检验几件，计划几班？",
+    "expected_answer": "26件，2班。",
+    "expected_sources": [
+      "b_quality_table.docx"
+    ],
+    "required_facts": [
+      "26",
+      "2"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行3 列1",
+        "excerpt": "检验站 AX-52"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行3 列2",
+        "excerpt": "26"
+      },
+      {
+        "file": "b_quality_table.docx",
+        "locator": "表2 行3 列3",
+        "excerpt": "2"
+      }
+    ],
+    "answerable": true,
+    "group": "B07",
+    "split": "dev"
+  },
+  {
+    "id": "R758",
+    "category": "无答案",
+    "question": "雾桥 MB-A17 的出厂零售价是多少？",
+    "context": null,
+    "standalone_query": "雾桥 MB-A17 的出厂零售价是多少？",
+    "expected_answer": "现有资料未提供该信息，不能确定。",
+    "expected_sources": [],
+    "required_facts": [],
+    "forbidden_facts": [
+      "编造具体数值或编号",
+      "声称资料包含答案"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "B08",
+    "split": "dev"
+  },
+  {
+    "id": "R759",
+    "category": "无答案",
+    "question": "星盘 SP-X64 的原厂滤网供应商名称是什么？",
+    "context": null,
+    "standalone_query": "星盘 SP-X64 的原厂滤网供应商名称是什么？",
+    "expected_answer": "现有资料未提供该信息，不能确定。",
+    "expected_sources": [],
+    "required_facts": [],
+    "forbidden_facts": [
+      "编造具体数值或编号",
+      "声称资料包含答案"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "B08",
+    "split": "dev"
+  },
+  {
+    "id": "R760",
+    "category": "无答案",
+    "question": "PX-771 的设备序列号是多少？",
+    "context": null,
+    "standalone_query": "PX-771 的设备序列号是多少？",
+    "expected_answer": "现有资料未提供该信息，不能确定。",
+    "expected_sources": [],
+    "required_facts": [],
+    "forbidden_facts": [
+      "编造具体数值或编号",
+      "声称资料包含答案"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "B08",
+    "split": "dev"
+  }
+]

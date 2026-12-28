@@ -1,0 +1,183 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "reasoning"
+  ],
+  "actual_chain": "L3",
+  "first_token_ms": 6805.9,
+  "end_ms": 6806.4,
+  "elapsed_ms": 6824.5,
+  "delta_events": 1,
+  "answer": "根据分步推理结果，2026年9月普通住宿两晚、完整差旅两天并领取餐补和交通补贴的最高合计金额分析如下：\n\n## 采用版本\n**《差旅报销规范 FIN-2026.3》**（《云岬智造 差旅报销规范 FIN-2026.3》），适用于2026年9月。\n\n## 各项标准\n| 项目 | 标准 | 数量 | 最高金额 |\n|------|------|------|----------|\n| 普通住宿 | 420元/晚 | 2晚 | 840元 |\n| 餐补 | 85元/天 | 2天 | 170元 |\n| 交通补贴 | 40元/天 | 2天 | 80元 |\n\n## 合计计算\n- 住宿费：420 × 2 = **840元**\n- 餐补：85 × 2 = **170元**\n- 交通补贴：40 × 2 = **80元**\n\n**最高合计金额 = 840 + 170 + 80 = 1,090元**\n\n（也可按公式核算：住宿上限 × 住宿晚数 +（85+40）× 完整差旅日数 = 420×2 + 125×2 = 840 + 250 = **1,090元**）\n\n## 说明\n1. 住宿费、餐补和交通补贴标准**可以同时适用**，均依据现行规范 FIN-2026.3。\n2. 本情形为普通住宿（非枢纽城市），住宿上限为420元/晚；如为枢纽城市则为560元/晚，须另行核算。\n3. 补贴按完整差旅日核算，不需餐饮发票；住宿晚数与完整差旅日数应分别核算（本题均为2）。\n4. 若实际住宿或补贴未达上限，按实际合规金额报销，最高不超过上述合计 **1,090元**。",
+  "answer_chars": 675,
+  "source_files": [
+    "09_archived_expense.txt",
+    "02_travel_expense.docx",
+    "01_employee_policy.md",
+    "a_07_quality_dispatch.docx"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 6,
+      "doc": "<isolated-upload>/91ef2122-bd0a-4c30-8e7d-ccc75acda655_09_archived_expense.txt"
+    },
+    {
+      "doc_id": 2,
+      "doc": "<isolated-upload>/90bbca03-a22e-49b4-ba79-cffed92698a4_02_travel_expense.docx"
+    },
+    {
+      "doc_id": 1,
+      "doc": "<isolated-upload>/128453d2-99c8-4ab8-8b7e-317da76d6edb_01_employee_policy.md"
+    },
+    {
+      "doc_id": 16,
+      "doc": "<isolated-upload>/e40205c2-a5f1-4dcf-b960-7c95a806b1db_a_07_quality_dispatch.docx"
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "6",
+    "2",
+    "1",
+    "16"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 50,
+  "qa_log_id": 21,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "14ce9352-5580-4662-b5c2-973893261e28",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "2026年9月适用的差旅住宿费标准版本及普通住宿两晚的最高限额是多少？",
+        "output": {
+          "chain": "L3",
+          "chunk_count": 3,
+          "avg_score": 0.579,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到3个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 48,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 273,
+        "input": "2026年9月适用的差旅住宿费标准版本及普通住宿两晚的最高限额是多少？",
+        "output": {
+          "chunk_count": 3,
+          "avg_score": 0.579
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 948,
+        "input": "请分析2026年9月普通住宿两晚、完整差旅两天并领取餐补和交通补贴的最高合计金额，说明采用哪个版本。",
+        "output": {
+          "intent": "reasoning"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "2026年9月差旅餐补和交通补贴适用的标准版本及完整差旅两天的最高领取金额是多少？",
+        "output": {
+          "chain": "L3",
+          "chunk_count": 3,
+          "avg_score": 0.501,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到3个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 139,
+        "input": "2026年9月差旅餐补和交通补贴适用的标准版本及完整差旅两天的最高领取金额是多少？",
+        "output": {
+          "chunk_count": 3,
+          "avg_score": 0.501
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 148,
+        "input": "该住宿费、餐补和交通补贴标准能否同时适用，合计最高金额如何计算？",
+        "output": {
+          "chunk_count": 3,
+          "avg_score": 0.42
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "该住宿费、餐补和交通补贴标准能否同时适用，合计最高金额如何计算？",
+        "output": {
+          "chain": "L3",
+          "chunk_count": 3,
+          "avg_score": 0.42,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到3个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 1589,
+        "input": "请分析2026年9月普通住宿两晚、完整差旅两天并领取餐补和交通补贴的最高合计金额，说明采用哪个版本。",
+        "output": {
+          "chain": "L3",
+          "answer_length": 675,
+          "has_sources": true,
+          "source_count": 4,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 5,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "phase": "before",
+  "id": "legacy-Q21-L3",
+  "question": "请分析2026年9月普通住宿两晚、完整差旅两天并领取餐补和交通补贴的最高合计金额，说明采用哪个版本。",
+  "expected": "1090元，FIN-2026.3；住宿420×2、餐补85×2、交通40×2；不得把旧版当现行。",
+  "expected_sources": [
+    "02_travel_expense.docx",
+    "09_archived_expense.txt"
+  ],
+  "provider_attempts": {
+    "deepseek": 7,
+    "dashscope": 3
+  }
+}

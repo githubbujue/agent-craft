@@ -1,0 +1,130 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1654.9,
+  "end_ms": 1935.0,
+  "elapsed_ms": 1948.6,
+  "delta_events": 72,
+  "answer": "根据知识库中 CC-OCR-71 的记录，检查间隔是 **23 天**（来源：DEVICE CHECKPOINT: CC-OCR-71，INSPECTION INTERVAL: 23 DAYS）。\n\n顺带一提，另一条 CC-OCR-72 的记录显示间隔为 31 天，供你对照参考。",
+  "answer_chars": 140,
+  "source_files": [
+    "12_ocr_notice.jpg",
+    "11_ocr_notice.png"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 9,
+      "doc": "<isolated-upload>/b44479af-8a76-4f64-bdee-7d01cc1c0fbb_12_ocr_notice.jpg",
+      "page": 1,
+      "chunk_index": null,
+      "score": 0.561227560043335,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 8,
+      "doc": "<isolated-upload>/3396e58e-71fa-48f1-9da4-9c6b6f6b89fb_11_ocr_notice.png",
+      "page": 1,
+      "chunk_index": null,
+      "score": 0.548925518989563,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "9",
+    "8"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 58,
+  "qa_log_id": 25,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "e79e0187-08fe-45de-a18f-4eecca02e3da",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 178,
+        "input": "请从知识库的 CC-OCR-71 通知里确认检查间隔多少天？",
+        "output": {
+          "chunk_count": 2,
+          "avg_score": 0.555
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "请从知识库的 CC-OCR-71 通知里确认检查间隔多少天？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 2,
+          "avg_score": 0.555,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到2个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 1,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 645,
+        "input": "请从知识库的 CC-OCR-71 通知里确认检查间隔多少天？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 685,
+        "input": "请从知识库的 CC-OCR-71 通知里确认检查间隔多少天？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 140,
+          "has_sources": true,
+          "source_count": 2,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 2,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "phase": "route_smoke",
+  "id": "legacy-ocr-boundary",
+  "question": "请从知识库的 CC-OCR-71 通知里确认检查间隔多少天？",
+  "expected": "23天",
+  "expected_sources": [
+    "11_ocr_notice.png"
+  ],
+  "provider_attempts": {
+    "deepseek": 3,
+    "dashscope": 1
+  }
+}

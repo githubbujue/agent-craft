@@ -17,6 +17,8 @@ import time
 
 logger = logging.getLogger(__name__)
 
+_NO_EVIDENCE_ANSWER = "知识库未找到足够证据，无法确认您询问的信息。请提供相关资料或补充问题。"
+
 # 长期偏好抽取规则：只认用户显式表达（如"以后请用中文回答"），不做模型推测。
 # 每条规则 → (memory_key, 正则, source, confidence)；捕获组 1 即偏好值。
 # 显式指令（"以后/请始终…"）记 explicit + 1.0；带推断成分的记 inferred + 0.8~0.9。
@@ -98,7 +100,9 @@ class KnowledgeQAAgent:
                 result = self._ask_l1(question, conversation_id, full_context, user_id)
 
             # 2.5 从用户问题中抽取长期偏好（仅显式/强规则，失败静默，不影响回答）
-            self._maybe_remember(user_id, question, conversation_id)
+            # A deterministic refusal must not schedule a background generation call.
+            if result.get("answer") != _NO_EVIDENCE_ANSWER:
+                self._maybe_remember(user_id, question, conversation_id)
             return result
 
         except Exception as e:
@@ -146,7 +150,8 @@ class KnowledgeQAAgent:
                     conversation_context=full_context,
                     use_rewrite=True,
                     use_rerank=True,
-                    top_k=5,
+                    top_k=config.RAG_TOP_K,
+                    similarity_threshold=config.RAG_SIMILARITY_THRESHOLD,
                 )
             except Exception as e:
                 # Defensive fallback for an unexpected agent failure, before
@@ -161,7 +166,8 @@ class KnowledgeQAAgent:
             else:
                 try:
                     docs = self._normalize_documents(self.vector_store.search(
-                        query=question, k=5, similarity_threshold=0.45, use_rerank=False,
+                        query=question, k=config.RAG_TOP_K,
+                        similarity_threshold=config.RAG_SIMILARITY_THRESHOLD, use_rerank=False,
                     ))
                     sufficiency = evaluate_retrieval(
                         docs, question, chain=chain, search_ms=(time.time() - _t0) * 1000,
@@ -178,7 +184,8 @@ class KnowledgeQAAgent:
                     )
         else:
             docs = self._normalize_documents(self.vector_store.search(
-                query=question, k=5, similarity_threshold=0.45, use_rerank=False,
+                query=question, k=config.RAG_TOP_K,
+                        similarity_threshold=config.RAG_SIMILARITY_THRESHOLD, use_rerank=False,
             ))
             sufficiency = evaluate_retrieval(
                 docs, question, chain=chain, search_ms=(time.time() - _t0) * 1000,
@@ -198,7 +205,9 @@ class KnowledgeQAAgent:
             if config.WEB_SEARCH_MODE == "tool":
                 docs = self._normalize_documents(self._try_web_search(question, chain=chain))
                 used_web = bool(docs)
-            elif config.WEB_SEARCH_MODE == "bailian":
+            elif config.WEB_SEARCH_MODE == "bailian" and (
+                    config.RAG_EVIDENCE_POLICY == "legacy" or
+                    (explicit_web_search(question) and safe_public_query(question))):
                 enable_search = True
                 used_web = True
                 self._publish_bailian_search(question, chain=chain)
@@ -211,10 +220,27 @@ class KnowledgeQAAgent:
                 return "🌐 已结合知识库资料与联网搜索结果，以下回答仅供参考。\n\n"
             return "🌐 知识库中未找到相关资料，以下内容来自联网搜索，仅供参考。\n\n"
         if deepseek_search_mode() and explicit_web_search(question):
+            if config.RAG_EVIDENCE_POLICY == "kb_only":
+                return "🌐 此次未获得可用的联网来源，以下仅基于现有检索资料回答。\n\n"
             return "🌐 此次未获得可用的联网来源，以下仅基于现有资料或通用知识回答。\n\n"
         if docs and not sufficiency.is_sufficient:
             return "❗知识库中相关内容有限，以下回答仅供参考。\n\n"
         return ""
+
+    @staticmethod
+    def _refuse_without_evidence(docs: list, enable_search: bool) -> bool:
+        return config.RAG_EVIDENCE_POLICY == "kb_only" and not docs and not enable_search
+
+    @staticmethod
+    def _grounded_options(docs: list) -> dict:
+        return {"grounded_only": True} if docs and config.RAG_EVIDENCE_POLICY == "kb_only" else {}
+
+    def _refusal_result(self, question, conversation_id, user_id, sufficiency, chain):
+        answer_quality = evaluate_answer(question, _NO_EVIDENCE_ANSWER, [], chain=chain, gen_ms=0)
+        self._save_to_memory(conversation_id, question, _NO_EVIDENCE_ANSWER, user_id)
+        return {"answer": _NO_EVIDENCE_ANSWER, "sources": [], "has_sources": False,
+                "task_type": "knowledge_qa",
+                "evaluation": self._evaluation_meta(sufficiency, answer_quality=answer_quality)}
 
     def _ask_l1(self, question: str, conversation_id: Optional[str],
                 full_context: str, user_id: Optional[str] = None) -> Dict[str, Any]:
@@ -222,6 +248,9 @@ class KnowledgeQAAgent:
         docs, sufficiency, used_web, enable_search = self._prepare_retrieval(
             question, full_context, chain="L1",
         )
+
+        if self._refuse_without_evidence(docs, enable_search):
+            return self._refusal_result(question, conversation_id, user_id, sufficiency, "L1")
 
         if not docs:
             # 兜底策略：知识库无资料仍走 LLM 通用知识回答（而非冷拒绝），
@@ -243,7 +272,8 @@ class KnowledgeQAAgent:
                                                        chain="L1", gen_ms=gen_ms))}
 
         _g0 = time.time()
-        answer = self.llm_service.get_answer(question, docs, full_context)
+        answer = self.llm_service.get_answer(question, docs, full_context,
+                                             **self._grounded_options(docs))
         gen_ms = (time.time() - _g0) * 1000
         # 降级提示分两种, 不能混用一句话:
         #   联网补救 → 如实说明"来自联网搜索"
@@ -271,6 +301,9 @@ class KnowledgeQAAgent:
             question, full_context, chain="L2",
         )
 
+        if self._refuse_without_evidence(docs, enable_search):
+            return self._refusal_result(question, conversation_id, user_id, sufficiency, "L2")
+
         if not docs:
             # 兜底策略：同 L1 —— 知识库无资料仍走 LLM 通用知识回答
             # gen_ms 同 L1: 兜底也是真实 LLM 调用, 不传会让"答案生成"落成 0ms
@@ -289,7 +322,8 @@ class KnowledgeQAAgent:
                                                        chain="L2", gen_ms=gen_ms))}
 
         _g0 = time.time()
-        answer = self.llm_service.get_answer(question, docs, full_context)
+        answer = self.llm_service.get_answer(question, docs, full_context,
+                                             **self._grounded_options(docs))
         gen_ms = (time.time() - _g0) * 1000
         # 降级提示: 同 L1 —— 联网来源必须如实标注, 不能套用"知识库内容有限"
         answer = self._answer_notice(question, docs, sufficiency, used_web) + answer
@@ -670,6 +704,15 @@ class KnowledgeQAAgent:
                 question, full_context, chain,
             )
 
+            if self._refuse_without_evidence(docs, enable_search):
+                yield json.dumps({"type": "start", "content": ""}, ensure_ascii=False)
+                yield json.dumps({"type": "token", "content": _NO_EVIDENCE_ANSWER}, ensure_ascii=False)
+                self._refusal_result(question, conversation_id, user_id, sufficiency, chain)
+                yield json.dumps({"type": "end", "content": _NO_EVIDENCE_ANSWER}, ensure_ascii=False)
+                yield json.dumps({"type": "sources", "sources": [],
+                                  "task_type": "knowledge_qa"}, ensure_ascii=False)
+                return
+
             # 引用、提示和最终答案都基于真正传入模型的同一组文档。
             sources = self._build_sources(docs)
             notice = self._answer_notice(question, docs, sufficiency, used_web)
@@ -684,6 +727,7 @@ class KnowledgeQAAgent:
                 context_docs=docs,
                 conversation_context=full_context,
                 enable_search=enable_search,
+                **self._grounded_options(docs),
             )
             try:
                 for chunk in stream:

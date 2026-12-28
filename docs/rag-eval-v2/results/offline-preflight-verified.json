@@ -1,0 +1,6112 @@
+{
+  "method": "local parser + lexical BM25 diagnostic; NO embedded vectors, NO models, not production",
+  "split": "dev_only",
+  "parser": [
+    {
+      "file": "01_employee_policy.md",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        472
+      ],
+      "total_text_bytes": 472,
+      "elapsed_ms": 0.6,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "02_travel_expense.docx",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        544
+      ],
+      "total_text_bytes": 544,
+      "elapsed_ms": 7.7,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "03_support_sla.pdf",
+      "chunks": 2,
+      "utf8_bytes_per_chunk": [
+        487,
+        90
+      ],
+      "total_text_bytes": 577,
+      "elapsed_ms": 239.5,
+      "pages": [
+        "0"
+      ]
+    },
+    {
+      "file": "04_it_faq.txt",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        619
+      ],
+      "total_text_bytes": 619,
+      "elapsed_ms": 0.4,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "08_release_notes.md",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        511
+      ],
+      "total_text_bytes": 511,
+      "elapsed_ms": 0.3,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "09_archived_expense.txt",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        352
+      ],
+      "total_text_bytes": 352,
+      "elapsed_ms": 0.3,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "10_operations_reference.md",
+      "chunks": 2,
+      "utf8_bytes_per_chunk": [
+        923,
+        593
+      ],
+      "total_text_bytes": 1516,
+      "elapsed_ms": 0.4,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "11_ocr_notice.png",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        105
+      ],
+      "total_text_bytes": 105,
+      "elapsed_ms": 807.3,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "file": "12_ocr_notice.jpg",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        102
+      ],
+      "total_text_bytes": 102,
+      "elapsed_ms": 758.6,
+      "pages": [
+        "1"
+      ]
+    },
+    {
+      "file": "a_01_procurement_rules.md",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        726
+      ],
+      "total_text_bytes": 726,
+      "elapsed_ms": 0.4,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "a_02_supplier_acceptance.txt",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        475
+      ],
+      "total_text_bytes": 475,
+      "elapsed_ms": 0.4,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "a_03_contract_review.docx",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        763
+      ],
+      "total_text_bytes": 763,
+      "elapsed_ms": 0.8,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "a_04_data_archiving.pdf",
+      "chunks": 2,
+      "utf8_bytes_per_chunk": [
+        423,
+        471
+      ],
+      "total_text_bytes": 894,
+      "elapsed_ms": 3.8,
+      "pages": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "file": "a_05_access_request.md",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        703
+      ],
+      "total_text_bytes": 703,
+      "elapsed_ms": 0.9,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "a_06_laboratory_scheduling.md",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        833
+      ],
+      "total_text_bytes": 833,
+      "elapsed_ms": 0.4,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "a_07_quality_dispatch.docx",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        730
+      ],
+      "total_text_bytes": 730,
+      "elapsed_ms": 0.9,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "b_product.md",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        243
+      ],
+      "total_text_bytes": 243,
+      "elapsed_ms": 0.3,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "b_maintenance.txt",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        242
+      ],
+      "total_text_bytes": 242,
+      "elapsed_ms": 0.3,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "b_quality_table.docx",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        408
+      ],
+      "total_text_bytes": 408,
+      "elapsed_ms": 1.1,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "b_factory_test.pdf",
+      "chunks": 2,
+      "utf8_bytes_per_chunk": [
+        129,
+        107
+      ],
+      "total_text_bytes": 236,
+      "elapsed_ms": 2.1,
+      "pages": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "file": "b_versions.md",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        280
+      ],
+      "total_text_bytes": 280,
+      "elapsed_ms": 0.3,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "b_facility.txt",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        565
+      ],
+      "total_text_bytes": 565,
+      "elapsed_ms": 0.3,
+      "pages": [
+        "None"
+      ]
+    },
+    {
+      "file": "b_ocr_label.png",
+      "chunks": 1,
+      "utf8_bytes_per_chunk": [
+        78
+      ],
+      "total_text_bytes": 78,
+      "elapsed_ms": 775.5,
+      "pages": [
+        "1"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "mode": "direct",
+      "k": 3,
+      "answerable_count": 42,
+      "hit": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "mrr": 0.8769841269841269,
+      "unanswerable_nonempty": 6,
+      "unanswerable_count": 6
+    },
+    {
+      "mode": "direct",
+      "k": 5,
+      "answerable_count": 42,
+      "hit": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "mrr": 0.8769841269841269,
+      "unanswerable_nonempty": 6,
+      "unanswerable_count": 6
+    },
+    {
+      "mode": "direct",
+      "k": 10,
+      "answerable_count": 42,
+      "hit": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "mrr": 0.8769841269841269,
+      "unanswerable_nonempty": 6,
+      "unanswerable_count": 6
+    },
+    {
+      "mode": "oracle",
+      "k": 3,
+      "answerable_count": 42,
+      "hit": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "mrr": 0.8769841269841269,
+      "unanswerable_nonempty": 6,
+      "unanswerable_count": 6
+    },
+    {
+      "mode": "oracle",
+      "k": 5,
+      "answerable_count": 42,
+      "hit": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "mrr": 0.8769841269841269,
+      "unanswerable_nonempty": 6,
+      "unanswerable_count": 6
+    },
+    {
+      "mode": "oracle",
+      "k": 10,
+      "answerable_count": 42,
+      "hit": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "mrr": 0.8769841269841269,
+      "unanswerable_nonempty": 6,
+      "unanswerable_count": 6
+    }
+  ],
+  "rows": [
+    {
+      "id": "R701",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.470300532877445
+    },
+    {
+      "id": "R701",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "01_employee_policy.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.470300532877445
+    },
+    {
+      "id": "R701",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "01_employee_policy.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx",
+        "a_02_supplier_acceptance.txt",
+        "a_05_access_request.md",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.470300532877445
+    },
+    {
+      "id": "R701",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3232996463775635
+    },
+    {
+      "id": "R701",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "01_employee_policy.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3232996463775635
+    },
+    {
+      "id": "R701",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "01_employee_policy.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx",
+        "a_02_supplier_acceptance.txt",
+        "a_05_access_request.md",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3232996463775635
+    },
+    {
+      "id": "R702",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1508997306227684
+    },
+    {
+      "id": "R702",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1508997306227684
+    },
+    {
+      "id": "R702",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "b_versions.md",
+        "a_05_access_request.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1508997306227684
+    },
+    {
+      "id": "R702",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1436000242829323
+    },
+    {
+      "id": "R702",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1436000242829323
+    },
+    {
+      "id": "R702",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "b_versions.md",
+        "a_05_access_request.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1436000242829323
+    },
+    {
+      "id": "R703",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0791999995708466
+    },
+    {
+      "id": "R703",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0791999995708466
+    },
+    {
+      "id": "R703",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx",
+        "01_employee_policy.md",
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0791999995708466
+    },
+    {
+      "id": "R703",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.17990018427372
+    },
+    {
+      "id": "R703",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.17990018427372
+    },
+    {
+      "id": "R703",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx",
+        "01_employee_policy.md",
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.17990018427372
+    },
+    {
+      "id": "R704",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2317999973893166
+    },
+    {
+      "id": "R704",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2317999973893166
+    },
+    {
+      "id": "R704",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "02_travel_expense.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2317999973893166
+    },
+    {
+      "id": "R704",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2193994373083115
+    },
+    {
+      "id": "R704",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2193994373083115
+    },
+    {
+      "id": "R704",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "02_travel_expense.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2193994373083115
+    },
+    {
+      "id": "R705",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "b_facility.txt",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0855003967881203
+    },
+    {
+      "id": "R705",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "b_facility.txt",
+        "08_release_notes.md",
+        "a_03_contract_review.docx",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0855003967881203
+    },
+    {
+      "id": "R705",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "b_facility.txt",
+        "08_release_notes.md",
+        "a_03_contract_review.docx",
+        "a_01_procurement_rules.md",
+        "09_archived_expense.txt",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "a_07_quality_dispatch.docx",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0855003967881203
+    },
+    {
+      "id": "R705",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1072998642921448
+    },
+    {
+      "id": "R705",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1072998642921448
+    },
+    {
+      "id": "R705",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "01_employee_policy.md",
+        "b_facility.txt",
+        "b_quality_table.docx",
+        "b_product.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1072998642921448
+    },
+    {
+      "id": "R706",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1352004259824753
+    },
+    {
+      "id": "R706",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1352004259824753
+    },
+    {
+      "id": "R706",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md",
+        "10_operations_reference.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt",
+        "b_versions.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1352004259824753
+    },
+    {
+      "id": "R706",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1470002830028534
+    },
+    {
+      "id": "R706",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1470002830028534
+    },
+    {
+      "id": "R706",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md",
+        "10_operations_reference.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt",
+        "b_versions.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1470002830028534
+    },
+    {
+      "id": "R707",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.536400221288204
+    },
+    {
+      "id": "R707",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.536400221288204
+    },
+    {
+      "id": "R707",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md",
+        "08_release_notes.md",
+        "09_archived_expense.txt",
+        "b_product.md",
+        "10_operations_reference.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.536400221288204
+    },
+    {
+      "id": "R707",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2223005071282387
+    },
+    {
+      "id": "R707",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2223005071282387
+    },
+    {
+      "id": "R707",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md",
+        "08_release_notes.md",
+        "09_archived_expense.txt",
+        "b_product.md",
+        "10_operations_reference.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2223005071282387
+    },
+    {
+      "id": "R708",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1661007776856422
+    },
+    {
+      "id": "R708",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1661007776856422
+    },
+    {
+      "id": "R708",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1661007776856422
+    },
+    {
+      "id": "R708",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.248300239443779
+    },
+    {
+      "id": "R708",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.248300239443779
+    },
+    {
+      "id": "R708",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "b_facility.txt",
+        "02_travel_expense.docx",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.248300239443779
+    },
+    {
+      "id": "R709",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1140994504094124
+    },
+    {
+      "id": "R709",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1140994504094124
+    },
+    {
+      "id": "R709",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "01_employee_policy.md",
+        "04_it_faq.txt",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "b_maintenance.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1140994504094124
+    },
+    {
+      "id": "R709",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.0980006083846092
+    },
+    {
+      "id": "R709",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.0980006083846092
+    },
+    {
+      "id": "R709",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "01_employee_policy.md",
+        "04_it_faq.txt",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "b_maintenance.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.0980006083846092
+    },
+    {
+      "id": "R710",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2245002910494804
+    },
+    {
+      "id": "R710",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2245002910494804
+    },
+    {
+      "id": "R710",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "10_operations_reference.md",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2245002910494804
+    },
+    {
+      "id": "R710",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.571200020611286
+    },
+    {
+      "id": "R710",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.571200020611286
+    },
+    {
+      "id": "R710",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_07_quality_dispatch.docx",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "10_operations_reference.md",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.571200020611286
+    },
+    {
+      "id": "R711",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2537996992468834
+    },
+    {
+      "id": "R711",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_06_laboratory_scheduling.md",
+        "b_versions.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2537996992468834
+    },
+    {
+      "id": "R711",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "01_employee_policy.md",
+        "a_06_laboratory_scheduling.md",
+        "b_versions.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "b_facility.txt",
+        "a_05_access_request.md",
+        "02_travel_expense.docx",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2537996992468834
+    },
+    {
+      "id": "R711",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2565992549061775
+    },
+    {
+      "id": "R711",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2565992549061775
+    },
+    {
+      "id": "R711",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "02_travel_expense.docx",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2565992549061775
+    },
+    {
+      "id": "R712",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.138799987733364
+    },
+    {
+      "id": "R712",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.138799987733364
+    },
+    {
+      "id": "R712",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md",
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "b_maintenance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.138799987733364
+    },
+    {
+      "id": "R712",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.7330992743372917
+    },
+    {
+      "id": "R712",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.7330992743372917
+    },
+    {
+      "id": "R712",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_03_contract_review.docx",
+        "a_07_quality_dispatch.docx",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md",
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "b_maintenance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.7330992743372917
+    },
+    {
+      "id": "R713",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.079099416732788
+    },
+    {
+      "id": "R713",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.079099416732788
+    },
+    {
+      "id": "R713",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.079099416732788
+    },
+    {
+      "id": "R713",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0743003115057945
+    },
+    {
+      "id": "R713",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0743003115057945
+    },
+    {
+      "id": "R713",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0743003115057945
+    },
+    {
+      "id": "R714",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_facility.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.4872999638319016
+    },
+    {
+      "id": "R714",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_facility.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.4872999638319016
+    },
+    {
+      "id": "R714",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_facility.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "10_operations_reference.md",
+        "04_it_faq.txt",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "b_maintenance.txt",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.4872999638319016
+    },
+    {
+      "id": "R714",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_facility.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.14570015668869
+    },
+    {
+      "id": "R714",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_facility.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.14570015668869
+    },
+    {
+      "id": "R714",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_facility.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "10_operations_reference.md",
+        "04_it_faq.txt",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "b_maintenance.txt",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.14570015668869
+    },
+    {
+      "id": "R715",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0976997911930084
+    },
+    {
+      "id": "R715",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0976997911930084
+    },
+    {
+      "id": "R715",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "04_it_faq.txt",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "01_employee_policy.md",
+        "a_07_quality_dispatch.docx",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0976997911930084
+    },
+    {
+      "id": "R715",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1213004365563393
+    },
+    {
+      "id": "R715",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1213004365563393
+    },
+    {
+      "id": "R715",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "04_it_faq.txt",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "01_employee_policy.md",
+        "a_07_quality_dispatch.docx",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1213004365563393
+    },
+    {
+      "id": "R716",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3773005232214928
+    },
+    {
+      "id": "R716",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "01_employee_policy.md",
+        "03_support_sla.pdf",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3773005232214928
+    },
+    {
+      "id": "R716",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "01_employee_policy.md",
+        "03_support_sla.pdf",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3773005232214928
+    },
+    {
+      "id": "R716",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.257700078189373
+    },
+    {
+      "id": "R716",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "01_employee_policy.md",
+        "03_support_sla.pdf",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.257700078189373
+    },
+    {
+      "id": "R716",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "01_employee_policy.md",
+        "03_support_sla.pdf",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.257700078189373
+    },
+    {
+      "id": "R717",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0963000133633614
+    },
+    {
+      "id": "R717",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "a_05_access_request.md",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0963000133633614
+    },
+    {
+      "id": "R717",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "a_05_access_request.md",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "b_facility.txt",
+        "b_maintenance.txt",
+        "a_01_procurement_rules.md",
+        "b_product.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0963000133633614
+    },
+    {
+      "id": "R717",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "04_it_faq.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.909800201654434
+    },
+    {
+      "id": "R717",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "04_it_faq.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "09_archived_expense.txt",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.909800201654434
+    },
+    {
+      "id": "R717",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "04_it_faq.txt",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md",
+        "09_archived_expense.txt",
+        "a_07_quality_dispatch.docx",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.909800201654434
+    },
+    {
+      "id": "R718",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "10_operations_reference.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 3.9010997861623764
+    },
+    {
+      "id": "R718",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "10_operations_reference.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 3.9010997861623764
+    },
+    {
+      "id": "R718",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "10_operations_reference.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "03_support_sla.pdf",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "02_travel_expense.docx",
+        "a_04_data_archiving.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 3.9010997861623764
+    },
+    {
+      "id": "R718",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "10_operations_reference.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 3.969799727201462
+    },
+    {
+      "id": "R718",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "10_operations_reference.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 3.969799727201462
+    },
+    {
+      "id": "R718",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "10_operations_reference.md",
+        "a_04_data_archiving.pdf",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "03_support_sla.pdf",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "02_travel_expense.docx",
+        "a_04_data_archiving.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 3.969799727201462
+    },
+    {
+      "id": "R719",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "02_travel_expense.docx",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.714900463819504
+    },
+    {
+      "id": "R719",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "02_travel_expense.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.714900463819504
+    },
+    {
+      "id": "R719",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "02_travel_expense.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.714900463819504
+    },
+    {
+      "id": "R719",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "02_travel_expense.docx",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.806699998676777
+    },
+    {
+      "id": "R719",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "02_travel_expense.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.806699998676777
+    },
+    {
+      "id": "R719",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "02_travel_expense.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "a_01_procurement_rules.md",
+        "b_facility.txt",
+        "a_02_supplier_acceptance.txt",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.806699998676777
+    },
+    {
+      "id": "R720",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.596200443804264
+    },
+    {
+      "id": "R720",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.596200443804264
+    },
+    {
+      "id": "R720",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "04_it_faq.txt",
+        "a_03_contract_review.docx",
+        "a_02_supplier_acceptance.txt",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.596200443804264
+    },
+    {
+      "id": "R720",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1593002602458
+    },
+    {
+      "id": "R720",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1593002602458
+    },
+    {
+      "id": "R720",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "04_it_faq.txt",
+        "a_03_contract_review.docx",
+        "a_02_supplier_acceptance.txt",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "02_travel_expense.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1593002602458
+    },
+    {
+      "id": "R721",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1384991705417633
+    },
+    {
+      "id": "R721",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1384991705417633
+    },
+    {
+      "id": "R721",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "b_quality_table.docx",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1384991705417633
+    },
+    {
+      "id": "R721",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.30299960821867
+    },
+    {
+      "id": "R721",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.30299960821867
+    },
+    {
+      "id": "R721",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "04_it_faq.txt",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "b_quality_table.docx",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.30299960821867
+    },
+    {
+      "id": "R722",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.442500554025173
+    },
+    {
+      "id": "R722",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.442500554025173
+    },
+    {
+      "id": "R722",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.442500554025173
+    },
+    {
+      "id": "R722",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.324400469660759
+    },
+    {
+      "id": "R722",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.324400469660759
+    },
+    {
+      "id": "R722",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.324400469660759
+    },
+    {
+      "id": "R723",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "01_employee_policy.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.276499755680561
+    },
+    {
+      "id": "R723",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "01_employee_policy.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.276499755680561
+    },
+    {
+      "id": "R723",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "01_employee_policy.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "09_archived_expense.txt",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.276499755680561
+    },
+    {
+      "id": "R723",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "01_employee_policy.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.149900421500206
+    },
+    {
+      "id": "R723",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "01_employee_policy.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.149900421500206
+    },
+    {
+      "id": "R723",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "01_employee_policy.md",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "09_archived_expense.txt",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.149900421500206
+    },
+    {
+      "id": "R724",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_04_data_archiving.pdf",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.2411998361349106
+    },
+    {
+      "id": "R724",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_04_data_archiving.pdf",
+        "04_it_faq.txt",
+        "a_01_procurement_rules.md",
+        "03_support_sla.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.2411998361349106
+    },
+    {
+      "id": "R724",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_04_data_archiving.pdf",
+        "04_it_faq.txt",
+        "a_01_procurement_rules.md",
+        "03_support_sla.pdf",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "a_04_data_archiving.pdf",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.2411998361349106
+    },
+    {
+      "id": "R724",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_04_data_archiving.pdf",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.21910048276186
+    },
+    {
+      "id": "R724",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_04_data_archiving.pdf",
+        "04_it_faq.txt",
+        "a_01_procurement_rules.md",
+        "03_support_sla.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.21910048276186
+    },
+    {
+      "id": "R724",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_05_access_request.md",
+        "a_04_data_archiving.pdf",
+        "04_it_faq.txt",
+        "a_01_procurement_rules.md",
+        "03_support_sla.pdf",
+        "a_07_quality_dispatch.docx",
+        "01_employee_policy.md",
+        "a_04_data_archiving.pdf",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.21910048276186
+    },
+    {
+      "id": "R737",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_maintenance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.18260008841753
+    },
+    {
+      "id": "R737",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_maintenance.txt",
+        "08_release_notes.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.18260008841753
+    },
+    {
+      "id": "R737",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_maintenance.txt",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "b_versions.md",
+        "01_employee_policy.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.18260008841753
+    },
+    {
+      "id": "R737",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_maintenance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2189998999238014
+    },
+    {
+      "id": "R737",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_maintenance.txt",
+        "08_release_notes.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2189998999238014
+    },
+    {
+      "id": "R737",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_maintenance.txt",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "a_05_access_request.md",
+        "a_07_quality_dispatch.docx",
+        "b_versions.md",
+        "01_employee_policy.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2189998999238014
+    },
+    {
+      "id": "R738",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2237002849578857
+    },
+    {
+      "id": "R738",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2237002849578857
+    },
+    {
+      "id": "R738",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2237002849578857
+    },
+    {
+      "id": "R738",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.217300236225128
+    },
+    {
+      "id": "R738",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.217300236225128
+    },
+    {
+      "id": "R738",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "01_employee_policy.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.217300236225128
+    },
+    {
+      "id": "R739",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.055899240076542
+    },
+    {
+      "id": "R739",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_maintenance.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.055899240076542
+    },
+    {
+      "id": "R739",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "a_02_supplier_acceptance.txt",
+        "a_03_contract_review.docx",
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "01_employee_policy.md",
+        "02_travel_expense.docx",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.055899240076542
+    },
+    {
+      "id": "R739",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.17990018427372
+    },
+    {
+      "id": "R739",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.17990018427372
+    },
+    {
+      "id": "R739",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "a_07_quality_dispatch.docx",
+        "b_versions.md",
+        "01_employee_policy.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.17990018427372
+    },
+    {
+      "id": "R740",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.137400209903717
+    },
+    {
+      "id": "R740",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.137400209903717
+    },
+    {
+      "id": "R740",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "a_03_contract_review.docx",
+        "a_01_procurement_rules.md",
+        "01_employee_policy.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.137400209903717
+    },
+    {
+      "id": "R740",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.154700458049774
+    },
+    {
+      "id": "R740",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.154700458049774
+    },
+    {
+      "id": "R740",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_05_access_request.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "a_03_contract_review.docx",
+        "a_01_procurement_rules.md",
+        "01_employee_policy.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.154700458049774
+    },
+    {
+      "id": "R741",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2126995027065277
+    },
+    {
+      "id": "R741",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2126995027065277
+    },
+    {
+      "id": "R741",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx",
+        "08_release_notes.md",
+        "a_02_supplier_acceptance.txt",
+        "02_travel_expense.docx",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2126995027065277
+    },
+    {
+      "id": "R741",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1724002435803413
+    },
+    {
+      "id": "R741",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1724002435803413
+    },
+    {
+      "id": "R741",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_01_procurement_rules.md",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx",
+        "08_release_notes.md",
+        "a_02_supplier_acceptance.txt",
+        "02_travel_expense.docx",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1724002435803413
+    },
+    {
+      "id": "R742",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1667005494236946
+    },
+    {
+      "id": "R742",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1667005494236946
+    },
+    {
+      "id": "R742",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx",
+        "a_05_access_request.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1667005494236946
+    },
+    {
+      "id": "R742",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1709995344281197
+    },
+    {
+      "id": "R742",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1709995344281197
+    },
+    {
+      "id": "R742",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "b_maintenance.txt",
+        "b_facility.txt",
+        "a_06_laboratory_scheduling.md",
+        "a_03_contract_review.docx",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx",
+        "a_05_access_request.md",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1709995344281197
+    },
+    {
+      "id": "R743",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1612001582980156
+    },
+    {
+      "id": "R743",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "b_facility.txt",
+        "b_quality_table.docx",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1612001582980156
+    },
+    {
+      "id": "R743",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "b_facility.txt",
+        "b_quality_table.docx",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "b_factory_test.pdf",
+        "03_support_sla.pdf",
+        "b_versions.md",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1612001582980156
+    },
+    {
+      "id": "R743",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.171299420297146
+    },
+    {
+      "id": "R743",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "b_facility.txt",
+        "b_quality_table.docx",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.171299420297146
+    },
+    {
+      "id": "R743",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "b_facility.txt",
+        "b_quality_table.docx",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "b_factory_test.pdf",
+        "03_support_sla.pdf",
+        "b_versions.md",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.171299420297146
+    },
+    {
+      "id": "R744",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1470999345183372
+    },
+    {
+      "id": "R744",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1470999345183372
+    },
+    {
+      "id": "R744",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_03_contract_review.docx",
+        "b_versions.md",
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1470999345183372
+    },
+    {
+      "id": "R744",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.8852997347712517
+    },
+    {
+      "id": "R744",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.8852997347712517
+    },
+    {
+      "id": "R744",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_03_contract_review.docx",
+        "b_versions.md",
+        "a_02_supplier_acceptance.txt",
+        "a_01_procurement_rules.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.8852997347712517
+    },
+    {
+      "id": "R745",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1174000576138496
+    },
+    {
+      "id": "R745",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1174000576138496
+    },
+    {
+      "id": "R745",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md",
+        "b_quality_table.docx",
+        "a_03_contract_review.docx",
+        "a_02_supplier_acceptance.txt",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1174000576138496
+    },
+    {
+      "id": "R745",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.186800353229046
+    },
+    {
+      "id": "R745",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.186800353229046
+    },
+    {
+      "id": "R745",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "a_02_supplier_acceptance.txt",
+        "a_07_quality_dispatch.docx",
+        "10_operations_reference.md",
+        "a_03_contract_review.docx",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.186800353229046
+    },
+    {
+      "id": "R746",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1682996302843094
+    },
+    {
+      "id": "R746",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "b_versions.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1682996302843094
+    },
+    {
+      "id": "R746",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "b_versions.md",
+        "09_archived_expense.txt",
+        "12_ocr_notice.jpg",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1682996302843094
+    },
+    {
+      "id": "R746",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.169799990952015
+    },
+    {
+      "id": "R746",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "b_versions.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.169799990952015
+    },
+    {
+      "id": "R746",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "b_versions.md",
+        "09_archived_expense.txt",
+        "12_ocr_notice.jpg",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.169799990952015
+    },
+    {
+      "id": "R747",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1497998386621475
+    },
+    {
+      "id": "R747",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1497998386621475
+    },
+    {
+      "id": "R747",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "04_it_faq.txt",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1497998386621475
+    },
+    {
+      "id": "R747",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.130799926817417
+    },
+    {
+      "id": "R747",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.130799926817417
+    },
+    {
+      "id": "R747",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "a_01_procurement_rules.md",
+        "a_02_supplier_acceptance.txt",
+        "04_it_faq.txt",
+        "a_05_access_request.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.130799926817417
+    },
+    {
+      "id": "R748",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.4434002116322517
+    },
+    {
+      "id": "R748",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "a_05_access_request.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.4434002116322517
+    },
+    {
+      "id": "R748",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "a_05_access_request.md",
+        "04_it_faq.txt",
+        "b_versions.md",
+        "03_support_sla.pdf",
+        "a_02_supplier_acceptance.txt",
+        "12_ocr_notice.jpg",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.4434002116322517
+    },
+    {
+      "id": "R748",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1406998857855797
+    },
+    {
+      "id": "R748",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "a_05_access_request.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1406998857855797
+    },
+    {
+      "id": "R748",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "a_05_access_request.md",
+        "04_it_faq.txt",
+        "b_versions.md",
+        "03_support_sla.pdf",
+        "a_02_supplier_acceptance.txt",
+        "12_ocr_notice.jpg",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1406998857855797
+    },
+    {
+      "id": "R749",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.124500460922718
+    },
+    {
+      "id": "R749",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.124500460922718
+    },
+    {
+      "id": "R749",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "09_archived_expense.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.124500460922718
+    },
+    {
+      "id": "R749",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": 0.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.146100625395775
+    },
+    {
+      "id": "R749",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.146100625395775
+    },
+    {
+      "id": "R749",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "08_release_notes.md",
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "b_maintenance.txt",
+        "04_it_faq.txt",
+        "09_archived_expense.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.146100625395775
+    },
+    {
+      "id": "R750",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2221002727746964
+    },
+    {
+      "id": "R750",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "09_archived_expense.txt",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2221002727746964
+    },
+    {
+      "id": "R750",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "09_archived_expense.txt",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "10_operations_reference.md",
+        "b_maintenance.txt",
+        "01_employee_policy.md",
+        "b_product.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2221002727746964
+    },
+    {
+      "id": "R750",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.137100324034691
+    },
+    {
+      "id": "R750",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "09_archived_expense.txt",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.137100324034691
+    },
+    {
+      "id": "R750",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "a_06_laboratory_scheduling.md",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "09_archived_expense.txt",
+        "08_release_notes.md",
+        "10_operations_reference.md",
+        "10_operations_reference.md",
+        "b_maintenance.txt",
+        "01_employee_policy.md",
+        "b_product.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.137100324034691
+    },
+    {
+      "id": "R751",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0945006981492043
+    },
+    {
+      "id": "R751",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0945006981492043
+    },
+    {
+      "id": "R751",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "09_archived_expense.txt",
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.0945006981492043
+    },
+    {
+      "id": "R751",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1894006058573723
+    },
+    {
+      "id": "R751",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1894006058573723
+    },
+    {
+      "id": "R751",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "b_factory_test.pdf",
+        "01_employee_policy.md",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "09_archived_expense.txt",
+        "b_maintenance.txt",
+        "10_operations_reference.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1894006058573723
+    },
+    {
+      "id": "R752",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.113400027155876
+    },
+    {
+      "id": "R752",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "b_quality_table.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.113400027155876
+    },
+    {
+      "id": "R752",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "b_quality_table.docx",
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.113400027155876
+    },
+    {
+      "id": "R752",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.126099541783333
+    },
+    {
+      "id": "R752",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "b_quality_table.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.126099541783333
+    },
+    {
+      "id": "R752",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "b_quality_table.docx",
+        "a_03_contract_review.docx",
+        "02_travel_expense.docx",
+        "a_01_procurement_rules.md",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.126099541783333
+    },
+    {
+      "id": "R753",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.215099520981312
+    },
+    {
+      "id": "R753",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.215099520981312
+    },
+    {
+      "id": "R753",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx",
+        "10_operations_reference.md",
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.215099520981312
+    },
+    {
+      "id": "R753",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.257600426673889
+    },
+    {
+      "id": "R753",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.257600426673889
+    },
+    {
+      "id": "R753",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_versions.md",
+        "a_06_laboratory_scheduling.md",
+        "09_archived_expense.txt",
+        "a_03_contract_review.docx",
+        "10_operations_reference.md",
+        "a_01_procurement_rules.md",
+        "02_travel_expense.docx",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.257600426673889
+    },
+    {
+      "id": "R754",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_versions.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1198997274041176
+    },
+    {
+      "id": "R754",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_versions.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1198997274041176
+    },
+    {
+      "id": "R754",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_versions.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "a_01_procurement_rules.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "10_operations_reference.md",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1198997274041176
+    },
+    {
+      "id": "R754",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_versions.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.269900403916836
+    },
+    {
+      "id": "R754",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_versions.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.269900403916836
+    },
+    {
+      "id": "R754",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_versions.md",
+        "02_travel_expense.docx",
+        "a_03_contract_review.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "a_01_procurement_rules.md",
+        "09_archived_expense.txt",
+        "01_employee_policy.md",
+        "10_operations_reference.md",
+        "b_quality_table.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.269900403916836
+    },
+    {
+      "id": "R755",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3808004334568977
+    },
+    {
+      "id": "R755",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3808004334568977
+    },
+    {
+      "id": "R755",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "09_archived_expense.txt",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.3808004334568977
+    },
+    {
+      "id": "R755",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.8347002118825912
+    },
+    {
+      "id": "R755",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "09_archived_expense.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.8347002118825912
+    },
+    {
+      "id": "R755",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "10_operations_reference.md",
+        "09_archived_expense.txt",
+        "a_07_quality_dispatch.docx",
+        "08_release_notes.md",
+        "a_01_procurement_rules.md",
+        "a_05_access_request.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 3.8347002118825912
+    },
+    {
+      "id": "R756",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.5562001392245293
+    },
+    {
+      "id": "R756",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.5562001392245293
+    },
+    {
+      "id": "R756",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.5562001392245293
+    },
+    {
+      "id": "R756",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1932004019618034
+    },
+    {
+      "id": "R756",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1932004019618034
+    },
+    {
+      "id": "R756",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "a_07_quality_dispatch.docx",
+        "a_03_contract_review.docx",
+        "09_archived_expense.txt",
+        "10_operations_reference.md",
+        "a_06_laboratory_scheduling.md",
+        "08_release_notes.md",
+        "02_travel_expense.docx",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1932004019618034
+    },
+    {
+      "id": "R757",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1170005202293396
+    },
+    {
+      "id": "R757",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1170005202293396
+    },
+    {
+      "id": "R757",
+      "answerable": true,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_02_supplier_acceptance.txt",
+        "09_archived_expense.txt",
+        "b_versions.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.1170005202293396
+    },
+    {
+      "id": "R757",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2321008145809174
+    },
+    {
+      "id": "R757",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2321008145809174
+    },
+    {
+      "id": "R757",
+      "answerable": true,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_quality_table.docx",
+        "b_facility.txt",
+        "a_07_quality_dispatch.docx",
+        "a_06_laboratory_scheduling.md",
+        "10_operations_reference.md",
+        "08_release_notes.md",
+        "a_02_supplier_acceptance.txt",
+        "09_archived_expense.txt",
+        "b_versions.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": 1.0,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "negative_evidence_fp": null,
+      "bm25_ms": 2.2321008145809174
+    },
+    {
+      "id": "R758",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1660001948475838
+    },
+    {
+      "id": "R758",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1660001948475838
+    },
+    {
+      "id": "R758",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx",
+        "b_versions.md",
+        "a_05_access_request.md",
+        "09_archived_expense.txt",
+        "b_factory_test.pdf",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1660001948475838
+    },
+    {
+      "id": "R758",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1771006286144257
+    },
+    {
+      "id": "R758",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1771006286144257
+    },
+    {
+      "id": "R758",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_product.md",
+        "a_06_laboratory_scheduling.md",
+        "b_facility.txt",
+        "08_release_notes.md",
+        "a_07_quality_dispatch.docx",
+        "b_versions.md",
+        "a_05_access_request.md",
+        "09_archived_expense.txt",
+        "b_factory_test.pdf",
+        "a_01_procurement_rules.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1771006286144257
+    },
+    {
+      "id": "R759",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1658996120095253
+    },
+    {
+      "id": "R759",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1658996120095253
+    },
+    {
+      "id": "R759",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt",
+        "10_operations_reference.md",
+        "04_it_faq.txt",
+        "b_product.md",
+        "03_support_sla.pdf",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1658996120095253
+    },
+    {
+      "id": "R759",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.139199525117874
+    },
+    {
+      "id": "R759",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.139199525117874
+    },
+    {
+      "id": "R759",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_maintenance.txt",
+        "a_01_procurement_rules.md",
+        "10_operations_reference.md",
+        "a_02_supplier_acceptance.txt",
+        "10_operations_reference.md",
+        "04_it_faq.txt",
+        "b_product.md",
+        "03_support_sla.pdf",
+        "b_factory_test.pdf",
+        "b_factory_test.pdf"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.139199525117874
+    },
+    {
+      "id": "R760",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 3,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.117299474775791
+    },
+    {
+      "id": "R760",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 5,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "b_factory_test.pdf",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.117299474775791
+    },
+    {
+      "id": "R760",
+      "answerable": false,
+      "query_mode": "direct",
+      "top_k": 10,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "b_factory_test.pdf",
+        "08_release_notes.md",
+        "09_archived_expense.txt",
+        "b_facility.txt",
+        "b_quality_table.docx",
+        "a_05_access_request.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.117299474775791
+    },
+    {
+      "id": "R760",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 3,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1150000393390656
+    },
+    {
+      "id": "R760",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 5,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "b_factory_test.pdf",
+        "08_release_notes.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1150000393390656
+    },
+    {
+      "id": "R760",
+      "answerable": false,
+      "query_mode": "oracle",
+      "top_k": 10,
+      "ranked_files": [
+        "b_factory_test.pdf",
+        "a_06_laboratory_scheduling.md",
+        "04_it_faq.txt",
+        "b_factory_test.pdf",
+        "08_release_notes.md",
+        "09_archived_expense.txt",
+        "b_facility.txt",
+        "b_quality_table.docx",
+        "a_05_access_request.md",
+        "10_operations_reference.md"
+      ],
+      "literal_evidence_coverage": null,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "negative_evidence_fp": 1,
+      "bm25_ms": 2.1150000393390656
+    }
+  ]
+}

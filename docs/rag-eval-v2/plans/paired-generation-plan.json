@@ -1,0 +1,161 @@
+{
+  "kind": "stage7-paired-v1",
+  "dataset_sha256": "560b859f8f2653f160c501ffc12bf09149a09ac7609a8f4f5366b00461059438",
+  "seed": "stage7-paired-v1",
+  "samples": {
+    "dev": [
+      {
+        "id": "R757",
+        "category": "表格",
+        "group": "B07",
+        "split": "dev"
+      },
+      {
+        "id": "R753",
+        "category": "版本",
+        "group": "B06",
+        "split": "dev"
+      },
+      {
+        "id": "R705",
+        "category": "上下文",
+        "group": "A02",
+        "split": "dev"
+      },
+      {
+        "id": "R715",
+        "category": "精确事实",
+        "group": "A05",
+        "split": "dev"
+      },
+      {
+        "id": "R724",
+        "category": "无答案",
+        "group": "A08",
+        "split": "dev"
+      },
+      {
+        "id": "R744",
+        "category": "近义",
+        "group": "B03",
+        "split": "dev"
+      },
+      {
+        "id": "R708",
+        "category": "多跳计算",
+        "group": "A03",
+        "split": "dev"
+      },
+      {
+        "id": "R740",
+        "category": "跨文档",
+        "group": "B02",
+        "split": "dev"
+      },
+      {
+        "id": "R747",
+        "category": "表格",
+        "group": "B04",
+        "split": "dev"
+      },
+      {
+        "id": "R701",
+        "category": "版本",
+        "group": "A01",
+        "split": "dev"
+      },
+      {
+        "id": "R711",
+        "category": "上下文",
+        "group": "A04",
+        "split": "dev"
+      },
+      {
+        "id": "R719",
+        "category": "精确事实",
+        "group": "A07",
+        "split": "dev"
+      }
+    ],
+    "heldout": [
+      {
+        "id": "R733",
+        "category": "精确事实",
+        "group": "A11",
+        "split": "heldout"
+      },
+      {
+        "id": "R726",
+        "category": "上下文",
+        "group": "A09",
+        "split": "heldout"
+      },
+      {
+        "id": "R769",
+        "category": "OCR",
+        "group": "B11",
+        "split": "heldout"
+      },
+      {
+        "id": "R762",
+        "category": "近义",
+        "group": "B09",
+        "split": "heldout"
+      },
+      {
+        "id": "R730",
+        "category": "多跳计算",
+        "group": "A10",
+        "split": "heldout"
+      },
+      {
+        "id": "R734",
+        "category": "表格",
+        "group": "A12",
+        "split": "heldout"
+      },
+      {
+        "id": "R772",
+        "category": "无答案",
+        "group": "B12",
+        "split": "heldout"
+      },
+      {
+        "id": "R764",
+        "category": "版本",
+        "group": "B10",
+        "split": "heldout"
+      },
+      {
+        "id": "R731",
+        "category": "精确事实",
+        "group": "A11",
+        "split": "heldout"
+      },
+      {
+        "id": "R763",
+        "category": "上下文",
+        "group": "B09",
+        "split": "heldout"
+      },
+      {
+        "id": "R768",
+        "category": "OCR",
+        "group": "B11",
+        "split": "heldout"
+      },
+      {
+        "id": "R732",
+        "category": "近义",
+        "group": "A11",
+        "split": "heldout"
+      }
+    ]
+  },
+  "arms": [
+    "baseline",
+    "optimized"
+  ],
+  "max_sse_requests": 48,
+  "failure_abort": 2
+}

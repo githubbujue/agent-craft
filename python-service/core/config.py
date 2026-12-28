@@ -1,4 +1,5 @@
 import os
+import math
 import logging
 from typing import Dict, Any
 from urllib.parse import urlsplit
@@ -16,6 +17,28 @@ class ConfigManager:
     
     def _load_config(self):
         """加载配置项"""
+        # L1/L2 experiment controls. Defaults retain the legacy production path.
+        try:
+            self.RAG_SIMILARITY_THRESHOLD = float(os.getenv("RAG_SIMILARITY_THRESHOLD", "0.45"))
+            if not math.isfinite(self.RAG_SIMILARITY_THRESHOLD) or not 0 <= self.RAG_SIMILARITY_THRESHOLD <= 1:
+                raise ValueError
+        except ValueError:
+            raise ValueError("RAG_SIMILARITY_THRESHOLD must be a finite number in [0, 1]") from None
+        try:
+            self.RAG_TOP_K = int(os.getenv("RAG_TOP_K", "5"))
+            if not 1 <= self.RAG_TOP_K <= 10:
+                raise ValueError
+        except ValueError:
+            raise ValueError("RAG_TOP_K must be an integer in [1, 10]") from None
+        self.RAG_EVIDENCE_POLICY = os.getenv("RAG_EVIDENCE_POLICY", "legacy")
+        if self.RAG_EVIDENCE_POLICY not in {"legacy", "kb_only"}:
+            raise ValueError("RAG_EVIDENCE_POLICY must be legacy or kb_only")
+        self.RAG_L3_EVIDENCE_POLICY = os.getenv("RAG_L3_EVIDENCE_POLICY", "legacy")
+        if self.RAG_L3_EVIDENCE_POLICY not in {"legacy", "verified"}:
+            raise ValueError("RAG_L3_EVIDENCE_POLICY must be legacy or verified")
+        self.RAG_RETRIEVAL_POLICY = os.getenv("RAG_RETRIEVAL_POLICY", "vector")
+        if self.RAG_RETRIEVAL_POLICY != "vector":
+            raise ValueError("RAG_RETRIEVAL_POLICY must be vector")
         # AI Embeddings
         self.DASHSCOPE_API_KEY = os.getenv("DASHSCOPE_API_KEY", "")
         # Embedding模型选择: "dashscope" 使用云端API, "local" 使用本地中文模型
@@ -160,6 +183,11 @@ class ConfigManager:
             "LLM_MODEL": self.LLM_MODEL,
             "LLM_BASE_URL": self.LLM_BASE_URL,
             "RERANKER_TYPE": self.RERANKER_TYPE,
+            "RAG_SIMILARITY_THRESHOLD": self.RAG_SIMILARITY_THRESHOLD,
+            "RAG_TOP_K": self.RAG_TOP_K,
+            "RAG_EVIDENCE_POLICY": self.RAG_EVIDENCE_POLICY,
+            "RAG_L3_EVIDENCE_POLICY": self.RAG_L3_EVIDENCE_POLICY,
+            "RAG_RETRIEVAL_POLICY": self.RAG_RETRIEVAL_POLICY,
             "WEB_SEARCH_ENABLED": self.WEB_SEARCH_ENABLED,
             "WEB_SEARCH_MODE": self.WEB_SEARCH_MODE,
             "WEB_SEARCH_PROVIDER": self.WEB_SEARCH_PROVIDER,

@@ -1,0 +1,261 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1371.0,
+  "end_ms": 1939.6,
+  "elapsed_ms": 1956.5,
+  "delta_events": 56,
+  "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n根据《云岬智造 员工制度 CC-HR-2026.2》，正式员工每自然月最多可以申请 **4 天**远程办公。记得提前一个工作日 17:00 前提交申请哦，紧急情况可以由直属主管审批。",
+  "answer_chars": 114,
+  "source_files": [
+    "01_employee_policy.md"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 1,
+      "doc": "<isolated-upload>/128453d2-99c8-4ab8-8b7e-317da76d6edb_01_employee_policy.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.6775531768798828,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "1"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 62,
+  "qa_log_id": 27,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "a822640d-f419-4887-95c9-d230cc80b64a",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 286,
+        "input": "正式员工每月最多远程办公几天？",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.678
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 560,
+        "input": "正式员工每月最多远程办公几天？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 38,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "run_metrics",
+        "status": "COMPLETED",
+        "duration_ms": 1495,
+        "input": null,
+        "output": {
+          "route": "knowledge_qa",
+          "stream": true,
+          "status": "COMPLETED",
+          "elapsed_ms": 1495.311,
+          "ttft_ms": 921.327,
+          "stream_complete": true,
+          "provider_calls_scope": "observed during this Python QA run; no separate title/summary/embed jobs or hidden HTTP retries",
+          "provider_groups": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "kind": "generation",
+              "sdk_logical_calls": 2,
+              "failed_calls": 0,
+              "observed_retry_callbacks": 0,
+              "provider_http_attempts": null,
+              "known_usage_subtotal": {
+                "input_tokens": 571,
+                "output_tokens": 102,
+                "total_tokens": 673
+              },
+              "missing_usage_calls": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0
+              },
+              "complete_usage_totals": {
+                "input_tokens": 571,
+                "output_tokens": 102,
+                "total_tokens": 673
+              }
+            },
+            {
+              "provider": "dashscope",
+              "model": "text-embedding-v1",
+              "kind": "embedding",
+              "sdk_logical_calls": 1,
+              "failed_calls": 0,
+              "observed_retry_callbacks": 0,
+              "provider_http_attempts": null,
+              "known_usage_subtotal": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 8
+              },
+              "missing_usage_calls": {
+                "input_tokens": 1,
+                "output_tokens": 1,
+                "total_tokens": 0
+              },
+              "complete_usage_totals": {
+                "input_tokens": null,
+                "output_tokens": null,
+                "total_tokens": 8
+              }
+            }
+          ],
+          "observed_sdk_calls": 3
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 280,
+        "input": null,
+        "output": {
+          "provider": "dashscope",
+          "model": "text-embedding-v1",
+          "kind": "embedding",
+          "status": "COMPLETED",
+          "elapsed_ms": 279.975,
+          "ttft_ms": null,
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": 8
+          },
+          "usage_source": "sdk_embedding_usage",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "embedding_text_count": 1,
+          "cost_estimate": null
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "正式员工每月最多远程办公几天？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 1,
+          "avg_score": 0.678,
+          "is_sufficient": false,
+          "confidence": 0.7,
+          "reasoning": "检索结果覆盖度较低（0.30）"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 6,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 552,
+        "input": "正式员工每月最多远程办公几天？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 114,
+          "has_sources": true,
+          "source_count": 1,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 543,
+        "input": null,
+        "output": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "kind": "generation",
+          "status": "COMPLETED",
+          "elapsed_ms": 543.207,
+          "ttft_ms": 221.967,
+          "usage": {
+            "input_tokens": 374,
+            "output_tokens": 56,
+            "total_tokens": 430
+          },
+          "usage_source": "sdk_normalized_usage_metadata",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "cost_estimate": null,
+          "error_category": null
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 554,
+        "input": null,
+        "output": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "kind": "generation",
+          "status": "COMPLETED",
+          "elapsed_ms": 554.442,
+          "ttft_ms": 384.085,
+          "usage": {
+            "input_tokens": 197,
+            "output_tokens": 46,
+            "total_tokens": 243
+          },
+          "usage_source": "sdk_normalized_usage_metadata",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "cost_estimate": null,
+          "error_category": null
+        }
+      }
+    ]
+  },
+  "phase": "usage_smoke",
+  "id": "legacy-usage",
+  "question": "正式员工每月最多远程办公几天？",
+  "expected": "4天",
+  "expected_sources": [
+    "01_employee_policy.md"
+  ],
+  "provider_attempts": {
+    "deepseek": 3,
+    "dashscope": 1
+  }
+}

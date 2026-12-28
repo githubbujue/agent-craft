@@ -1,0 +1,3 @@
+# Local deployment evidence only; source is tracked directly.
+stage7-source-bundle.zip
+stage7-source.patch

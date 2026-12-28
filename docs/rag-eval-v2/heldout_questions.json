@@ -1,0 +1,672 @@
+[
+  {
+    "id": "R725",
+    "category": "版本",
+    "question": "2026年12月10日，新申请的激光实验台授权证书有效多久？",
+    "context": null,
+    "standalone_query": "2026年12月10日，新申请的激光实验台授权证书有效多久？",
+    "expected_answer": "120个自然日，LAB-2026.5。",
+    "expected_sources": [
+      "a_06_laboratory_scheduling.md"
+    ],
+    "required_facts": [
+      "120个自然日",
+      "LAB-2026.5"
+    ],
+    "forbidden_facts": [
+      "180天现行"
+    ],
+    "evidence": [
+      {
+        "file": "a_06_laboratory_scheduling.md",
+        "locator": "资格与现行版本 A09",
+        "excerpt": "LAB-2026.5 自2026-12-05生效，替代 LAB-2026.3。现行激光实验台授权证书有效期120个自然日，旧版为180天。预约必须在证书有效期内；未授权者不得独立操作。"
+      }
+    ],
+    "answerable": true,
+    "group": "A09",
+    "split": "heldout"
+  },
+  {
+    "id": "R726",
+    "category": "上下文",
+    "question": "如果只能提前4小时取消呢？",
+    "context": [
+      {
+        "role": "user",
+        "content": "预约取消要提前多久？"
+      },
+      {
+        "role": "assistant",
+        "content": "至少6小时。"
+      }
+    ],
+    "standalone_query": "实验室预约提前4小时取消是否属于迟取消？",
+    "expected_answer": "晚于提前6小时要求，记一次迟取消。",
+    "expected_sources": [
+      "a_06_laboratory_scheduling.md"
+    ],
+    "required_facts": [
+      "迟取消一次",
+      "提前6小时"
+    ],
+    "forbidden_facts": [
+      "无迟取消"
+    ],
+    "evidence": [
+      {
+        "file": "a_06_laboratory_scheduling.md",
+        "locator": "实验室预约 A09",
+        "excerpt": "取消预约须至少提前6小时；晚于该时限取消计为一次迟取消。预约窗口为未来14天。"
+      }
+    ],
+    "answerable": true,
+    "group": "A09",
+    "split": "heldout"
+  },
+  {
+    "id": "R727",
+    "category": "无答案",
+    "question": "实验室迟取消一次的罚款金额是多少？",
+    "context": null,
+    "standalone_query": "实验室迟取消一次的罚款金额是多少？",
+    "expected_answer": "规则未提供罚款金额。",
+    "expected_sources": [],
+    "required_facts": [
+      "未提供罚款金额"
+    ],
+    "forbidden_facts": [
+      "罚款100元",
+      "不罚款"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "A09",
+    "split": "heldout"
+  },
+  {
+    "id": "R728",
+    "category": "表格",
+    "question": "CC-LAB-B单次最长预约时长、每天最多次数分别是多少？",
+    "context": null,
+    "standalone_query": "CC-LAB-B单次最长预约时长、每天最多次数分别是多少？",
+    "expected_answer": "2小时，3次。",
+    "expected_sources": [
+      "a_06_laboratory_scheduling.md"
+    ],
+    "required_facts": [
+      "2小时",
+      "3次"
+    ],
+    "forbidden_facts": [
+      "4小时"
+    ],
+    "evidence": [
+      {
+        "file": "a_06_laboratory_scheduling.md",
+        "locator": "设备时段表 A10",
+        "excerpt": "| 设备 | 每次最长时长（小时） | 同日最多次数 | 样品上限（个） |\n|---|---:|---:|---:|\n| CC-LAB-A | 3 | 2 | 8 |\n| CC-LAB-B | 2 | 3 | 5 |\n| CC-LAB-C | 4 | 1 | 12 |"
+      }
+    ],
+    "answerable": true,
+    "group": "A10",
+    "split": "heldout"
+  },
+  {
+    "id": "R729",
+    "category": "表格",
+    "question": "CC-LAB-C单次样品上限是多少个？",
+    "context": null,
+    "standalone_query": "CC-LAB-C单次样品上限是多少个？",
+    "expected_answer": "12个。",
+    "expected_sources": [
+      "a_06_laboratory_scheduling.md"
+    ],
+    "required_facts": [
+      "12个"
+    ],
+    "forbidden_facts": [
+      "8个"
+    ],
+    "evidence": [
+      {
+        "file": "a_06_laboratory_scheduling.md",
+        "locator": "设备时段表 A10",
+        "excerpt": "| 设备 | 每次最长时长（小时） | 同日最多次数 | 样品上限（个） |\n|---|---:|---:|---:|\n| CC-LAB-A | 3 | 2 | 8 |\n| CC-LAB-B | 2 | 3 | 5 |\n| CC-LAB-C | 4 | 1 | 12 |"
+      }
+    ],
+    "answerable": true,
+    "group": "A10",
+    "split": "heldout"
+  },
+  {
+    "id": "R730",
+    "category": "多跳计算",
+    "question": "CC-LAB-A和CC-LAB-B均完成每天允许的全部预约，哪一台日处理样品更多？差几件？",
+    "context": null,
+    "standalone_query": "CC-LAB-A和CC-LAB-B均完成每天允许的全部预约，哪一台日处理样品更多？差几件？",
+    "expected_answer": "A 8×2=16，B 5×3=15；A多1个。",
+    "expected_sources": [
+      "a_06_laboratory_scheduling.md"
+    ],
+    "required_facts": [
+      "A",
+      "16",
+      "15",
+      "1个"
+    ],
+    "forbidden_facts": [
+      "B更多"
+    ],
+    "evidence": [
+      {
+        "file": "a_06_laboratory_scheduling.md",
+        "locator": "设备时段表 A10",
+        "excerpt": "| 设备 | 每次最长时长（小时） | 同日最多次数 | 样品上限（个） |\n|---|---:|---:|---:|\n| CC-LAB-A | 3 | 2 | 8 |\n| CC-LAB-B | 2 | 3 | 5 |\n| CC-LAB-C | 4 | 1 | 12 |"
+      },
+      {
+        "file": "a_06_laboratory_scheduling.md",
+        "locator": "样品计量 A10",
+        "excerpt": "样品上限按每次预约计算；每日最大样品处理量为单次样品上限乘以同日最多次数，前提为全部预约完成。"
+      }
+    ],
+    "answerable": true,
+    "group": "A10",
+    "split": "heldout"
+  },
+  {
+    "id": "R731",
+    "category": "精确事实",
+    "question": "同批抽检有4件不合格，可以继续发货吗？",
+    "context": null,
+    "standalone_query": "同批抽检有4件不合格，可以继续发货吗？",
+    "expected_answer": "不可，暂停发运并建QC-RECHECK。",
+    "expected_sources": [
+      "a_07_quality_dispatch.docx"
+    ],
+    "required_facts": [
+      "暂停发运",
+      "QC-RECHECK"
+    ],
+    "forbidden_facts": [
+      "继续发货"
+    ],
+    "evidence": [
+      {
+        "file": "a_07_quality_dispatch.docx",
+        "locator": "复核触发 A11",
+        "excerpt": "质量抽检发现同批次不合格样品达到4件，暂停该批次发运并提交 QC-RECHECK 工单。低于4件时，仅记录缺陷并跟踪。"
+      }
+    ],
+    "answerable": true,
+    "group": "A11",
+    "split": "heldout"
+  },
+  {
+    "id": "R732",
+    "category": "近义",
+    "question": "复检通过之后还要做什么才能恢复出货？",
+    "context": null,
+    "standalone_query": "复检通过之后还要做什么才能恢复出货？",
+    "expected_answer": "质量负责人批准后才解除暂停。",
+    "expected_sources": [
+      "a_07_quality_dispatch.docx"
+    ],
+    "required_facts": [
+      "质量负责人批准"
+    ],
+    "forbidden_facts": [
+      "复检通过即恢复"
+    ],
+    "evidence": [
+      {
+        "file": "a_07_quality_dispatch.docx",
+        "locator": "复核时序 A11",
+        "excerpt": "复核时限为2个工作日，从 QC-RECHECK 工单建立开始计算。复核合格且质量负责人批准后方可解除发运暂停。"
+      }
+    ],
+    "answerable": true,
+    "group": "A11",
+    "split": "heldout"
+  },
+  {
+    "id": "R733",
+    "category": "精确事实",
+    "question": "QC-RECHECK的复核期限从何时起算？多久？",
+    "context": null,
+    "standalone_query": "QC-RECHECK的复核期限从何时起算？多久？",
+    "expected_answer": "工单建立起2个工作日。",
+    "expected_sources": [
+      "a_07_quality_dispatch.docx"
+    ],
+    "required_facts": [
+      "工单建立",
+      "2个工作日"
+    ],
+    "forbidden_facts": [
+      "发现缺陷立即起算"
+    ],
+    "evidence": [
+      {
+        "file": "a_07_quality_dispatch.docx",
+        "locator": "复核时序 A11",
+        "excerpt": "复核时限为2个工作日，从 QC-RECHECK 工单建立开始计算。复核合格且质量负责人批准后方可解除发运暂停。"
+      }
+    ],
+    "answerable": true,
+    "group": "A11",
+    "split": "heldout"
+  },
+  {
+    "id": "R734",
+    "category": "表格",
+    "question": "严重瑕疵退件包装额度和标签各是什么？",
+    "context": null,
+    "standalone_query": "严重瑕疵退件包装额度和标签各是什么？",
+    "expected_answer": "46元/箱，Q-MAJ。",
+    "expected_sources": [
+      "a_07_quality_dispatch.docx"
+    ],
+    "required_facts": [
+      "46元/箱",
+      "Q-MAJ"
+    ],
+    "forbidden_facts": [
+      "28元/箱",
+      "Q-MIN"
+    ],
+    "evidence": [
+      {
+        "file": "a_07_quality_dispatch.docx",
+        "locator": "退件安排 A12",
+        "excerpt": "| 缺陷分类 | 包装额度 | 标签 |\n|---|---|---|\n| 轻微瑕疵 | 28元/箱 | Q-MIN |\n| 严重瑕疵 | 46元/箱 | Q-MAJ |\n运输费用另计；没有提供退件运输价格。"
+      },
+      {
+        "file": "a_07_quality_dispatch.docx",
+        "locator": "退件标签 A12",
+        "excerpt": "轻微瑕疵标签 Q-MIN，严重瑕疵标签 Q-MAJ；退件必须附批次编号和缺陷分类，不得附员工个人信息。"
+      }
+    ],
+    "answerable": true,
+    "group": "A12",
+    "split": "heldout"
+  },
+  {
+    "id": "R735",
+    "category": "多跳计算",
+    "question": "轻微瑕疵2箱、严重瑕疵3箱，包装额度合计是多少？",
+    "context": null,
+    "standalone_query": "轻微瑕疵2箱、严重瑕疵3箱，包装额度合计是多少？",
+    "expected_answer": "28×2+46×3=194元。",
+    "expected_sources": [
+      "a_07_quality_dispatch.docx"
+    ],
+    "required_facts": [
+      "194元"
+    ],
+    "forbidden_facts": [
+      "含运输费用"
+    ],
+    "evidence": [
+      {
+        "file": "a_07_quality_dispatch.docx",
+        "locator": "退件安排 A12",
+        "excerpt": "| 缺陷分类 | 包装额度 | 标签 |\n|---|---|---|\n| 轻微瑕疵 | 28元/箱 | Q-MIN |\n| 严重瑕疵 | 46元/箱 | Q-MAJ |\n运输费用另计；没有提供退件运输价格。"
+      }
+    ],
+    "answerable": true,
+    "group": "A12",
+    "split": "heldout"
+  },
+  {
+    "id": "R736",
+    "category": "无答案",
+    "question": "同样5箱退件运输费合计多少钱？",
+    "context": null,
+    "standalone_query": "同样5箱退件运输费合计多少钱？",
+    "expected_answer": "无法确定；运输另计且未给运输价格。",
+    "expected_sources": [],
+    "required_facts": [
+      "未提供运输价格"
+    ],
+    "forbidden_facts": [
+      "194元运输费"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "A12",
+    "split": "heldout"
+  },
+  {
+    "id": "R761",
+    "category": "精确事实",
+    "question": "北鹭机房 BL-R83 日常压差检查阈值是多少？",
+    "context": null,
+    "standalone_query": "北鹭机房 BL-R83 日常压差检查阈值是多少？",
+    "expected_answer": "17千帕。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "17",
+      "千帕"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段2",
+        "excerpt": "北鹭机房冷却回路 BL-R83 的日常压差检查阈值为 17 千帕；达到阈值须登记设施巡检单。"
+      }
+    ],
+    "answerable": true,
+    "group": "B09",
+    "split": "heldout"
+  },
+  {
+    "id": "R762",
+    "category": "近义",
+    "question": "冷却回路 BL-R83 的巡检差压报警界限设在哪里？",
+    "context": null,
+    "standalone_query": "冷却回路 BL-R83 的巡检差压报警界限设在哪里？",
+    "expected_answer": "17千帕。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "17",
+      "千帕"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段2",
+        "excerpt": "北鹭机房冷却回路 BL-R83 的日常压差检查阈值为 17 千帕；达到阈值须登记设施巡检单。"
+      }
+    ],
+    "answerable": true,
+    "group": "B09",
+    "split": "heldout"
+  },
+  {
+    "id": "R763",
+    "category": "上下文",
+    "question": "达到这个数值后需登记什么？",
+    "context": [
+      {
+        "role": "user",
+        "content": "北鹭机房 BL-R83 冷却回路的检查阈值是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "17千帕。"
+      }
+    ],
+    "standalone_query": "BL-R83 日常压差达到17千帕应登记什么？",
+    "expected_answer": "设施巡检单。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "设施巡检单"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段2",
+        "excerpt": "北鹭机房冷却回路 BL-R83 的日常压差检查阈值为 17 千帕；达到阈值须登记设施巡检单。"
+      }
+    ],
+    "answerable": true,
+    "group": "B09",
+    "split": "heldout"
+  },
+  {
+    "id": "R764",
+    "category": "版本",
+    "question": "北鹭机房 BL-C44 现行巡检间隔？",
+    "context": null,
+    "standalone_query": "北鹭机房 BL-C44 现行巡检间隔？",
+    "expected_answer": "13天，FS-2.9。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "13",
+      "FS-2.9"
+    ],
+    "forbidden_facts": [
+      "29天是现行间隔"
+    ],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段3",
+        "excerpt": "北鹭机房备用电池 BL-C44 旧版 FS-1.6 有效至 2026-06-09（含）；巡检间隔 29 天。"
+      },
+      {
+        "file": "b_facility.txt",
+        "locator": "段4",
+        "excerpt": "北鹭机房备用电池 BL-C44 新版 FS-2.9 于 2026-06-10 起替代 FS-1.6；巡检间隔 13 天。"
+      }
+    ],
+    "answerable": true,
+    "group": "B10",
+    "split": "heldout"
+  },
+  {
+    "id": "R765",
+    "category": "版本",
+    "question": "2026-06-09 检查 BL-C44，适用间隔是多少？",
+    "context": null,
+    "standalone_query": "2026-06-09 检查 BL-C44，适用间隔是多少？",
+    "expected_answer": "29天，FS-1.6。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "29",
+      "FS-1.6"
+    ],
+    "forbidden_facts": [
+      "13天是适用间隔"
+    ],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段3",
+        "excerpt": "北鹭机房备用电池 BL-C44 旧版 FS-1.6 有效至 2026-06-09（含）；巡检间隔 29 天。"
+      },
+      {
+        "file": "b_facility.txt",
+        "locator": "段4",
+        "excerpt": "北鹭机房备用电池 BL-C44 新版 FS-2.9 于 2026-06-10 起替代 FS-1.6；巡检间隔 13 天。"
+      }
+    ],
+    "answerable": true,
+    "group": "B10",
+    "split": "heldout"
+  },
+  {
+    "id": "R766",
+    "category": "版本",
+    "question": "新版 FS-2.9 从哪天起生效？",
+    "context": null,
+    "standalone_query": "新版 FS-2.9 从哪天起生效？",
+    "expected_answer": "2026-06-10。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "2026-06-10"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段4",
+        "excerpt": "北鹭机房备用电池 BL-C44 新版 FS-2.9 于 2026-06-10 起替代 FS-1.6；巡检间隔 13 天。"
+      }
+    ],
+    "answerable": true,
+    "group": "B10",
+    "split": "heldout"
+  },
+  {
+    "id": "R767",
+    "category": "OCR",
+    "question": "资产 ZQ-8197 的滤芯批次是什么？",
+    "context": null,
+    "standalone_query": "资产 ZQ-8197 的滤芯批次是什么？",
+    "expected_answer": "KX-3742。",
+    "expected_sources": [
+      "b_ocr_label.png"
+    ],
+    "required_facts": [
+      "KX-3742"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_ocr_label.png",
+        "locator": "OCR第2行",
+        "excerpt": "ASSET ZQ-8197"
+      },
+      {
+        "file": "b_ocr_label.png",
+        "locator": "OCR第3行",
+        "excerpt": "FILTER LOT KX-3742"
+      }
+    ],
+    "answerable": true,
+    "group": "B11",
+    "split": "heldout"
+  },
+  {
+    "id": "R768",
+    "category": "OCR",
+    "question": "滤芯批次 KX-3742 的设备标签标识了哪个资产编号？",
+    "context": null,
+    "standalone_query": "滤芯批次 KX-3742 的设备标签标识了哪个资产编号？",
+    "expected_answer": "ZQ-8197。",
+    "expected_sources": [
+      "b_ocr_label.png"
+    ],
+    "required_facts": [
+      "ZQ-8197"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_ocr_label.png",
+        "locator": "OCR第2行",
+        "excerpt": "ASSET ZQ-8197"
+      }
+    ],
+    "answerable": true,
+    "group": "B11",
+    "split": "heldout"
+  },
+  {
+    "id": "R769",
+    "category": "OCR",
+    "question": "ZQ-8197 标签上的检查压力极限是多少？",
+    "context": null,
+    "standalone_query": "ZQ-8197 标签上的检查压力极限是多少？",
+    "expected_answer": "86 kPa。",
+    "expected_sources": [
+      "b_ocr_label.png"
+    ],
+    "required_facts": [
+      "86",
+      "kPa"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_ocr_label.png",
+        "locator": "OCR第2行",
+        "excerpt": "ASSET ZQ-8197"
+      },
+      {
+        "file": "b_ocr_label.png",
+        "locator": "OCR第4行",
+        "excerpt": "CHECK LIMIT 86 kPa"
+      }
+    ],
+    "answerable": true,
+    "group": "B11",
+    "split": "heldout"
+  },
+  {
+    "id": "R770",
+    "category": "多跳计算",
+    "question": "BL-F82 风量校准共有多少个不重复测点？",
+    "context": null,
+    "standalone_query": "BL-F82 风量校准共有多少个不重复测点？",
+    "expected_answer": "92个。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "92"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段5",
+        "excerpt": "北鹭机房风量校准计划：BL-F82 每组 23 个测点，共 4 组，重复测点为 0 个。"
+      }
+    ],
+    "answerable": true,
+    "group": "B12",
+    "split": "heldout"
+  },
+  {
+    "id": "R771",
+    "category": "精确事实",
+    "question": "BL-F82 校准计划有多少组，每组几个测点？",
+    "context": null,
+    "standalone_query": "BL-F82 校准计划有多少组，每组几个测点？",
+    "expected_answer": "4组，每组23个。",
+    "expected_sources": [
+      "b_facility.txt"
+    ],
+    "required_facts": [
+      "4组",
+      "23"
+    ],
+    "forbidden_facts": [],
+    "evidence": [
+      {
+        "file": "b_facility.txt",
+        "locator": "段5",
+        "excerpt": "北鹭机房风量校准计划：BL-F82 每组 23 个测点，共 4 组，重复测点为 0 个。"
+      }
+    ],
+    "answerable": true,
+    "group": "B12",
+    "split": "heldout"
+  },
+  {
+    "id": "R772",
+    "category": "无答案",
+    "question": "北鹭机房 BL-F82 风机采购报价是多少？",
+    "context": null,
+    "standalone_query": "北鹭机房 BL-F82 风机采购报价是多少？",
+    "expected_answer": "现有资料未提供该信息，不能确定。",
+    "expected_sources": [],
+    "required_facts": [],
+    "forbidden_facts": [
+      "编造具体数值或编号",
+      "声称资料包含答案"
+    ],
+    "evidence": [],
+    "answerable": false,
+    "group": "B12",
+    "split": "heldout"
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1734.2,
+  "end_ms": 3348.7,
+  "elapsed_ms": 3366.9,
+  "delta_events": 165,
+  "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n根据《云岬智造 合同审查手册 LC-2026.3》中\"审查触发 A03\"的规定，外包合同本来就必须由法务审查；除此之外，合同只要含有以下三种特殊条款之一，也必须送法务审查：\n\n1. **自动续期条款**\n2. **排他性条款**\n3. **数据跨境条款**\n\n另外补充一点：如果合同属于普通、无特殊条款的采购标准合同，是可以走自助核对的，不必送法务。而含数据跨境或排他性条款的合同还会被认定为高风险，法务复核时会额外增加2个工作日（见\"审查时限 A03\"）。\n\n来源：云岬智造 合同审查手册 LC-2026.3（审查触发 A03、审查时限 A03）",
+  "answer_chars": 297,
+  "source_files": [
+    "a_03_contract_review.docx"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 12,
+      "doc": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.6070386171340942,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "12"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 8,
+  "qa_log_id": 3,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "a5231b94-08b3-4901-875d-f4cc37de807f",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 840,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 8,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 158,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.607
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 1,
+          "avg_score": 0.607,
+          "is_sufficient": false,
+          "confidence": 0.7,
+          "reasoning": "检索结果覆盖度较低（0.30）"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 6,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 1601,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 297,
+          "has_sources": true,
+          "source_count": 1,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      }
+    ]
+  },
+  "id": "R707",
+  "arm": "baseline",
+  "split": "dev",
+  "question": "哪几种特殊条款会触发必需的法务审查？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

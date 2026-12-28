@@ -1,10 +1,13 @@
 import os
 from urllib.parse import urlsplit, unquote
 
-SUPPORTED_EXTENSIONS = frozenset({'.txt', '.md', '.pdf', '.docx', '.png', '.jpg',
+SUPPORTED_EXTENSIONS = frozenset({'.txt', '.md', '.pdf', '.docx', '.csv', '.png', '.jpg',
                                   '.jpeg', '.gif', '.bmp', '.tiff', '.tif'})
 
 class UnsupportedDocument(ValueError):
+    pass
+
+class DocumentLimit(ValueError):
     pass
 
 class EmptyDocument(ValueError):

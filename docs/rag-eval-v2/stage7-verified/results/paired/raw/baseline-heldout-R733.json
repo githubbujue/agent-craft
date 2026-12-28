@@ -1,0 +1,151 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1690.9,
+  "end_ms": 2148.3,
+  "elapsed_ms": 2162.7,
+  "delta_events": 92,
+  "answer": "根据《云岬智造 质量复核与退件流程 QD-2026.2》中的“复核时序 A11”条款：\n\nQC-RECHECK 工单的复核时限为 **2个工作日**，从 **QC-RECHECK 工单建立时** 开始计算。\n\n另外提醒一下：复核合格并且经质量负责人批准后，才能解除发运暂停哦。如果还有其他流程上的疑问，随时问我～",
+  "answer_chars": 156,
+  "source_files": [
+    "a_07_quality_dispatch.docx",
+    "12_ocr_notice.jpg",
+    "a_03_contract_review.docx",
+    "11_ocr_notice.png"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 16,
+      "doc": "<isolated-upload>/e40205c2-a5f1-4dcf-b960-7c95a806b1db_a_07_quality_dispatch.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.5363414883613586,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 9,
+      "doc": "<isolated-upload>/b44479af-8a76-4f64-bdee-7d01cc1c0fbb_12_ocr_notice.jpg",
+      "page": 1,
+      "chunk_index": null,
+      "score": 0.48317259550094604,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 12,
+      "doc": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4713471233844757,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 8,
+      "doc": "<isolated-upload>/3396e58e-71fa-48f1-9da4-9c6b6f6b89fb_11_ocr_notice.png",
+      "page": 1,
+      "chunk_index": null,
+      "score": 0.4516040086746216,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "16",
+    "9",
+    "12",
+    "8"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 32,
+  "qa_log_id": 13,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "5af91ca9-b78c-4124-9935-529d2b126395",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 702,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 4,
+          "avg_score": 0.486,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到4个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 6,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 157,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "chunk_count": 4,
+          "avg_score": 0.486
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 4,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 821,
+        "input": "QC-RECHECK的复核期限从何时起算？多久？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 156,
+          "has_sources": true,
+          "source_count": 4,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      }
+    ]
+  },
+  "id": "R733",
+  "arm": "baseline",
+  "split": "heldout",
+  "question": "QC-RECHECK的复核期限从何时起算？多久？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

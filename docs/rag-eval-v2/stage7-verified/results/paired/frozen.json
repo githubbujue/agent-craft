@@ -1,0 +1,7 @@
+{
+  "plan_sha256": "191d2881165265eb5e25c162ec34bd8efdfd2ec6a3a25be183c45b0a43984624",
+  "arm_hashes": {
+    "baseline": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+    "optimized": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892"
+  }
+}

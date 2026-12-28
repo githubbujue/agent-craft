@@ -1,0 +1,140 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L2",
+  "first_token_ms": 1290.2,
+  "end_ms": 1815.6,
+  "elapsed_ms": 1832.4,
+  "delta_events": 47,
+  "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n达到 17 千帕这个日常压差检查阈值后，需要登记**设施巡检单**。\n\n来源：云岬智造虚构演示资料——北鹭机房设施记录（冷却回路 BL-R83 部分）。",
+  "answer_chars": 99,
+  "source_files": [
+    "b_facility.txt"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 22,
+      "doc": "<isolated-upload>/6053aa50-8f3d-4ccf-af1b-ae3beb950cba_b_facility.txt",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.8218910694122314,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "22"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 30,
+  "qa_log_id": 12,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "f7f23947-6989-49f7-ae54-20245acf4b2b",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 2,
+        "input": "",
+        "output": {
+          "message_count": 2,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 557,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "question_rewritten",
+        "status": "COMPLETED",
+        "duration_ms": 460,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "rewritten": "北鹭机房 BL-R83 冷却回路检查阈值达到 17 千帕后需要登记什么？"
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 175,
+        "input": "北鹭机房 BL-R83 冷却回路检查阈值达到 17 千帕后需要登记什么？",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.822
+        }
+      },
+      {
+        "step_type": "rerank_completed",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "",
+        "output": {
+          "candidates": 1,
+          "kept": 1
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "chain": "L2",
+          "chunk_count": 1,
+          "avg_score": 0.822,
+          "is_sufficient": false,
+          "confidence": 0.7,
+          "reasoning": "检索结果覆盖度较低（0.30）"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 9,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 501,
+        "input": "达到这个数值后需登记什么？",
+        "output": {
+          "chain": "L2",
+          "answer_length": 99,
+          "has_sources": true,
+          "source_count": 1,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      }
+    ]
+  },
+  "id": "R763",
+  "arm": "baseline",
+  "split": "heldout",
+  "question": "达到这个数值后需登记什么？",
+  "context_sha256": "be2e532ed63ea00fb7f0077a770573468c8946edbc99816257bb25f78e1d6a4f",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

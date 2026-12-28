@@ -19,13 +19,13 @@ import static org.mockito.Mockito.*;
 
 class KnowledgeUploadPolicyTest {
     @ParameterizedTest
-    @ValueSource(strings={"a.TXT","a.Md","a.pdf","a.docx","a.png","a.JPG","a.jpeg","a.gif","a.bmp","a.tiff","a.tif"})
+    @ValueSource(strings={"a.TXT","a.Md","a.pdf","a.docx","a.png","a.JPG","a.jpeg","a.gif","a.bmp","a.tiff","a.tif","a.csv","a.CSV"})
     void permittedNames(String name) {
         assertEquals(name, KnowledgeUploadPolicy.validate(new MockMultipartFile("file", name, null, new byte[]{1})));
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"a.doc","a.exe","a.zip","without_extension",".txt"})
+    @ValueSource(strings={"a.doc","a.exe","a.zip","a.xlsx","a.pptx","without_extension",".txt"})
     void unsupportedNeverReachesStorage(String name) {
         assertRejected(name, new byte[]{1}, HttpStatus.UNSUPPORTED_MEDIA_TYPE);
     }
@@ -34,6 +34,29 @@ class KnowledgeUploadPolicyTest {
     @ValueSource(strings={""," ","../a.txt","..\\a.txt","C:\\a.txt","a?.txt","a#.txt","a.txt ","a%2f.txt"})
     void unsafeNamesNeverReachStorage(String name) {
         assertRejected(name, new byte[]{1}, HttpStatus.BAD_REQUEST);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"text/csv", "text/plain", "application/vnd.ms-excel", "application/octet-stream"})
+    void validUtf8CsvAcceptsBrowserMimeVariants(String mime) {
+        byte[] csv = ("\uFEFF编号,备注\r\n" + "SYN-001,\"示例,数据\"\r\n")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        assertEquals("样例.CSV", KnowledgeUploadPolicy.validate(
+                new MockMultipartFile("file", "样例.CSV", mime, csv)));
+    }
+
+    @Test
+    void csvMimeDoesNotPermitUnsupportedExtension() {
+        assertEquals(HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+                assertThrows(KnowledgeUploadException.class,
+                        () -> KnowledgeUploadPolicy.validate(new MockMultipartFile(
+                                "file", "synthetic.xlsx", "text/csv", new byte[]{1}))).getStatus());
+    }
+
+    @Test
+    void csvEmptyAndUnsafeNamesNeverReachStorage() {
+        assertRejected("empty.csv", new byte[0], HttpStatus.BAD_REQUEST);
+        assertRejected("../synthetic.csv", new byte[]{1}, HttpStatus.BAD_REQUEST);
     }
 
     @Test

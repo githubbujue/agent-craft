@@ -57,7 +57,7 @@ export default function KnowledgeManagement() {
       document.getElementById('admin-file-input').value = '';
       loadDocuments();
       setMessageModalTitle('成功');
-      setMessageModalContent('上传成功');
+      setMessageModalContent('文件上传已接收，请在文档列表查看解析状态。');
       setShowMessageModal(true);
     } catch (err) {
       setMessageModalTitle('错误');
@@ -164,7 +164,7 @@ export default function KnowledgeManagement() {
         </div>
 
         <p style={{ fontSize: '12px', color: '#999', margin: '8px 0 0 0' }}>
-          支持格式: TXT、MD、PDF、DOCX、PNG、JPG、JPEG（图片需启用 OCR 且包含可识别文字）
+          支持格式: TXT、MD、PDF、DOCX、CSV（UTF-8 编码）、PNG、JPG、JPEG（图片需启用 OCR 且包含可识别文字）。默认上传上限 50 MB，实际受服务端配置和请求体大小限制。
         </p>
       </div>
 

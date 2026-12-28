@@ -1,0 +1,51 @@
+{
+  "http": 200,
+  "success": false,
+  "routed": [
+    "admin_copilot"
+  ],
+  "actual_chain": "non-RAG:admin_copilot",
+  "first_token_ms": 1182.6,
+  "end_ms": 2886.9,
+  "elapsed_ms": 2900.7,
+  "delta_events": 290,
+  "answer": "📊 系统统计信息\n\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📚 知识库：\n- 文档数量：23\n- 知识片段：27\n\n💬 问答系统：\n- 总问答次数：0\n- 未命中问题：0\n\n👥 用户管理：\n- 注册用户：2\n\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n💡 提示：\n- 说\"知识缺口分析\"可以查看知识缺口（P4-3功能）\n- 说\"完整运营报告\"可以获取完整分析（P4-3功能）\n\n\n## 🤖 智能解读\n\n## 核心结论\n\n- 知识库已沉淀23份文档、27个片段，但问答次数为0，说明内容建设与用户使用完全脱节，系统尚未产生实际服务价值。\n- 注册用户仅2人且无任何问答行为，产品处于冷启动或未上线状态，缺乏真实使用验证。\n- 文档与片段比例接近1:1.17，知识切分粒度偏粗，可能影响后续检索命中效果。\n\n## 风险与异常\n\n- **数据矛盾点**：知识库有内容但问答为0、未命中也为0，无法判断是“无人使用”还是“统计未接入”，需先确认埋点是否正常。\n- 用户基数过小（2人），任何比率指标都无统计意义，当前数据不足以支撑运营决策。\n- 27个片段对应23份文档，平均每份仅约1个片段，存在文档未被有效解析或切分的风险。\n\n## 行动建议\n\n1. 先核查问答统计埋点是否生效，排除“有使用但未记录”的技术性零值。\n2. 组织2名注册用户完成一轮真实问答测试，验证检索链路并收集未命中问题。\n3. 对23份文档做切分质量抽检，重点检查仅生成1个片段的文档，必要时重新解析以提升召回。",
+  "answer_chars": 653,
+  "source_files": [],
+  "raw_sources": [],
+  "unmapped_sources": [],
+  "source_doc_ids": [],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 36,
+  "qa_log_id": 15,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "17572e8c-5542-47d3-b371-ca05c93ecbf7",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 640,
+        "input": "资产 ZQ-8197 的滤芯批次是什么？",
+        "output": {
+          "intent": "admin_copilot"
+        }
+      }
+    ]
+  },
+  "id": "R767",
+  "arm": "baseline",
+  "split": "heldout",
+  "question": "资产 ZQ-8197 的滤芯批次是什么？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 0
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

@@ -1,0 +1,6 @@
+# Preserve exact release patch/archive and compressed/raw CSV evidence.
+release/*.patch binary
+release/*.zip binary
+results/*.gz binary
+results/paired/*.csv -text
+results/*.csv -text

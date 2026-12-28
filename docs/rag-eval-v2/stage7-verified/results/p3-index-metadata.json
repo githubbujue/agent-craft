@@ -1,0 +1,108 @@
+[
+  {
+    "metadata": {
+      "file_type": "csv",
+      "row": 1,
+      "structured_row": true,
+      "chunk_index": 0,
+      "total_chunks": 2,
+      "doc_id": 24
+    },
+    "text": "CSV row 1\nasset_code: CC-P3-CSV-41\nzone: East, wing\nretention_days: 17\nnotes: First line\nSecond line",
+    "sha256": "34480bc287f0ffec5cee422ab73ae9c34ce9fc89a3da05b1ce64dd040f7e6c25"
+  },
+  {
+    "metadata": {
+      "file_type": "csv",
+      "row": 2,
+      "structured_row": true,
+      "chunk_index": 1,
+      "total_chunks": 2,
+      "doc_id": 24
+    },
+    "text": "CSV row 2\nasset_code: CC-P3-CSV-42\nzone: West wing\nretention_days: 29\nnotes: Normal inspection",
+    "sha256": "2032cda027a07c45cdb0f8611dc4acf34a06324021a1e63ece524e7fe5588119"
+  },
+  {
+    "metadata": {
+      "file_type": "docx",
+      "chunk_index": 0,
+      "total_chunks": 5,
+      "doc_id": 25
+    },
+    "text": "P3 synthetic quality dispatch",
+    "sha256": "ddfd5e6931af8e307f85de0307bd34b62012db19c6ac3435e75cffed6d8fd633"
+  },
+  {
+    "metadata": {
+      "file_type": "docx",
+      "chunk_index": 1,
+      "total_chunks": 5,
+      "doc_id": 25
+    },
+    "text": "Table effective version CC-P3-DOCX-10.",
+    "sha256": "43c0d08f9dacb71620703fe34d3db69a5735e1e57d36bcc70b0b7223961518a9"
+  },
+  {
+    "metadata": {
+      "file_type": "docx",
+      "table": 1,
+      "row": 1,
+      "structured_row": true,
+      "chunk_index": 2,
+      "total_chunks": 5,
+      "doc_id": 25
+    },
+    "text": "Table 1 row 1\ndispatch_code: CC-P3-DOCX-41\ninspection_minutes: 12\nsample_count: 4\nresponsible_team: North desk",
+    "sha256": "ea6eb0af9fb737dac6051645b760d566f79698d3320dc5024b644c17097fbac4"
+  },
+  {
+    "metadata": {
+      "file_type": "docx",
+      "table": 1,
+      "row": 2,
+      "structured_row": true,
+      "chunk_index": 3,
+      "total_chunks": 5,
+      "doc_id": 25
+    },
+    "text": "Table 1 row 2\ndispatch_code: CC-P3-DOCX-42\ninspection_minutes: 35\nsample_count: 9\nresponsible_team: South desk",
+    "sha256": "4a4787d4734a9427a8fc35eb1e07972dfe59d8fc1b8f7bc9b2c47b5cb8674626"
+  },
+  {
+    "metadata": {
+      "file_type": "docx",
+      "chunk_index": 4,
+      "total_chunks": 5,
+      "doc_id": 25
+    },
+    "text": "Post-table approval CC-P3-DOCX-99.",
+    "sha256": "8e4f3828801ec405823f50ea9bfb6c97063f56b3a20ae0c666754f8611f09858"
+  },
+  {
+    "metadata": {
+      "file_type": "pdf",
+      "page": 0,
+      "page_number": 1,
+      "parse_method": "text",
+      "chunk_index": 0,
+      "total_chunks": 2,
+      "doc_id": 26
+    },
+    "text": "CC-P3-PDF-41 Retention 18 days",
+    "sha256": "f460a90a225d36cc70e08f86065855c3c9714a5d19e35f9bca6b1093eabc950c"
+  },
+  {
+    "metadata": {
+      "file_type": "pdf",
+      "page": 1,
+      "page_number": 2,
+      "parse_method": "ocr",
+      "chunk_index": 1,
+      "total_chunks": 2,
+      "doc_id": 26
+    },
+    "text": "CC-P3-PDF-42\nRetention 37 days",
+    "sha256": "a762b4f78bd0ea9f72a865d5dbe8a2a6fc55e4367861b6af488ad8ec3bb986cc"
+  }
+]

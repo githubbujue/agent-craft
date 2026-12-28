@@ -1,0 +1,131 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1520.0,
+  "end_ms": 1925.8,
+  "elapsed_ms": 1949.4,
+  "delta_events": 84,
+  "answer": "根据质检台账（批次方案 QC-T26）表1的采样指标，**炬轮 JL-Q32** 的抽检件数为 **43 件**，允收缺陷件数为 **3 件**。\n\n顺便提一句，3 件低于复核触发线（4 件），按流程 QD-2026.2 只需记录缺陷并跟踪，暂不需要暂停发运。",
+  "answer_chars": 130,
+  "source_files": [
+    "b_quality_table.docx",
+    "a_07_quality_dispatch.docx"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 19,
+      "doc": "<isolated-upload>/7d8f367e-fcda-4111-bd99-64cea6a2ad56_b_quality_table.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.6443789005279541,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 16,
+      "doc": "<isolated-upload>/e40205c2-a5f1-4dcf-b960-7c95a806b1db_a_07_quality_dispatch.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.6078263521194458,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "19",
+    "16"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 12,
+  "qa_log_id": 5,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "e74c9eec-cc1b-429b-b7ad-5de59a282a73",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "JL-Q32 对应抽检和允收缺陷件数分别是多少？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 2,
+          "avg_score": 0.626,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到2个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 646,
+        "input": "JL-Q32 对应抽检和允收缺陷件数分别是多少？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 156,
+        "input": "JL-Q32 对应抽检和允收缺陷件数分别是多少？",
+        "output": {
+          "chunk_count": 2,
+          "avg_score": 0.626
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 656,
+        "input": "JL-Q32 对应抽检和允收缺陷件数分别是多少？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 130,
+          "has_sources": true,
+          "source_count": 2,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 8,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "id": "R747",
+  "arm": "baseline",
+  "split": "dev",
+  "question": "JL-Q32 对应抽检和允收缺陷件数分别是多少？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

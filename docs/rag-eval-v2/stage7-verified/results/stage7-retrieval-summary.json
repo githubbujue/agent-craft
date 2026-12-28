@@ -1,0 +1,54 @@
+{
+  "dev": {
+    "baseline": {
+      "n": 48,
+      "answerable": 42,
+      "unanswerable": 6,
+      "hit": 0.8095238095238095,
+      "recall": 0.7738095238095238,
+      "mrr": 0.8095238095238095,
+      "literal_evidence_recall": 0.7738095238095238,
+      "negative_nonempty_count": 5,
+      "threshold": 0.45,
+      "top_k": 5
+    },
+    "candidate": {
+      "n": 48,
+      "answerable": 42,
+      "unanswerable": 6,
+      "hit": 0.8571428571428571,
+      "recall": 0.8214285714285714,
+      "mrr": 0.8373015873015873,
+      "literal_evidence_recall": 0.7976190476190477,
+      "negative_nonempty_count": 5,
+      "threshold": 0.4,
+      "top_k": 10
+    }
+  },
+  "heldout": {
+    "baseline": {
+      "n": 24,
+      "answerable": 21,
+      "unanswerable": 3,
+      "hit": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 0.6666666666666666,
+      "literal_evidence_recall": 0.5952380952380952,
+      "negative_nonempty_count": 2,
+      "threshold": 0.45,
+      "top_k": 5
+    },
+    "candidate": {
+      "n": 24,
+      "answerable": 21,
+      "unanswerable": 3,
+      "hit": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "mrr": 0.8174603174603174,
+      "literal_evidence_recall": 0.8333333333333334,
+      "negative_nonempty_count": 3,
+      "threshold": 0.4,
+      "top_k": 10
+    }
+  }
+}

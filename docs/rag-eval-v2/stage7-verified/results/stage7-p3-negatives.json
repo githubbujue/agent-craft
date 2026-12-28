@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "file": "bad_columns.csv",
+      "entry": "Python private parse",
+      "http": 422,
+      "unchanged": true
+    },
+    {
+      "file": "bad_encoding.csv",
+      "entry": "Python private parse",
+      "http": 422,
+      "unchanged": true
+    },
+    {
+      "file": "bad_quotes.csv",
+      "entry": "Python private parse",
+      "http": 422,
+      "unchanged": true
+    },
+    {
+      "file": "05_incident_runbook.pptx",
+      "entry": "Frontend proxy Java upload",
+      "http": 415,
+      "unchanged": true
+    }
+  ],
+  "before": {
+    "docs": 26,
+    "chunks": 36,
+    "index_sha": "7d5248e179e8eba1b040129e22e74783ce32d290924e92ee8659b22ed03cca11",
+    "metadata_sha": "4e7864b2f168b89c00af9d0510139f5462a6dec4d024e68c5eb96af2cc8a296c"
+  },
+  "after": {
+    "docs": 26,
+    "chunks": 36,
+    "index_sha": "7d5248e179e8eba1b040129e22e74783ce32d290924e92ee8659b22ed03cca11",
+    "metadata_sha": "4e7864b2f168b89c00af9d0510139f5462a6dec4d024e68c5eb96af2cc8a296c"
+  },
+  "provider_attempts_before": {
+    "dashscope": 155,
+    "deepseek": 109
+  },
+  "provider_attempts_after": {
+    "dashscope": 155,
+    "deepseek": 109
+  }
+}

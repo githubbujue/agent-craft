@@ -1,0 +1,141 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1687.8,
+  "end_ms": 2201.6,
+  "elapsed_ms": 2217.0,
+  "delta_events": 118,
+  "answer": "2026年10月15日提交的7500元普通采购，应由**部门负责人审批**。\n\n依据：现行《采购管理规范》PC-2026.4 自2026-10-01 起生效，普通采购单金额小于8000元由部门负责人审批，8000元及以上才须采购委员会审批。该申请在10月15日提交，适用新版标准（旧版6000元分界仅适用于2026-10-01以前的申请），7500元未达到8000元，所以走部门负责人审批即可。",
+  "answer_chars": 197,
+  "source_files": [
+    "a_01_procurement_rules.md",
+    "a_03_contract_review.docx",
+    "a_02_supplier_acceptance.txt"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 10,
+      "doc": "<isolated-upload>/92fba4f1-99c1-4e37-8330-c15106c23141_a_01_procurement_rules.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.7136239409446716,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 12,
+      "doc": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.47369498014450073,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 11,
+      "doc": "<isolated-upload>/dad5de64-9388-458c-a890-ce733793cd34_a_02_supplier_acceptance.txt",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4688129723072052,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "10",
+    "12",
+    "11"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 10,
+  "qa_log_id": 4,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "7a2ce10c-a42c-4dad-8dae-7ea5c8c24219",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 160,
+        "input": "2026年10月15日提交7500元普通采购，谁审批？",
+        "output": {
+          "chunk_count": 3,
+          "avg_score": 0.552
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 687,
+        "input": "2026年10月15日提交7500元普通采购，谁审批？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "2026年10月15日提交7500元普通采购，谁审批？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 3,
+          "avg_score": 0.552,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到3个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 6,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 4,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 861,
+        "input": "2026年10月15日提交7500元普通采购，谁审批？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 197,
+          "has_sources": true,
+          "source_count": 3,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      }
+    ]
+  },
+  "id": "R701",
+  "arm": "baseline",
+  "split": "dev",
+  "question": "2026年10月15日提交7500元普通采购，谁审批？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "ecbb7880f80eb75cf8fce03531690f9a9bdfd9054079987c94e88b7f45e6f5d4",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

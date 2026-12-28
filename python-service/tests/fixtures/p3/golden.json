@@ -1,0 +1,62 @@
+{
+  "csv": {
+    "file": "p3_inventory.csv",
+    "header": [
+      "asset_code",
+      "zone",
+      "retention_days",
+      "notes"
+    ],
+    "rows": [
+      {
+        "asset_code": "CC-P3-CSV-41",
+        "zone": "East, wing",
+        "retention_days": "17",
+        "notes": "First line\nSecond line"
+      },
+      {
+        "asset_code": "CC-P3-CSV-42",
+        "zone": "West wing",
+        "retention_days": "29",
+        "notes": "Normal inspection"
+      }
+    ]
+  },
+  "docx": {
+    "file": "p3_quality.docx",
+    "table": 1,
+    "rows": [
+      {
+        "dispatch_code": "CC-P3-DOCX-41",
+        "inspection_minutes": "12",
+        "sample_count": "4",
+        "responsible_team": "North desk"
+      },
+      {
+        "dispatch_code": "CC-P3-DOCX-42",
+        "inspection_minutes": "35",
+        "sample_count": "9",
+        "responsible_team": "South desk"
+      }
+    ],
+    "before": "CC-P3-DOCX-10",
+    "after": "CC-P3-DOCX-99"
+  },
+  "pdf": {
+    "file": "p3_mixed.pdf",
+    "pages": [
+      {
+        "page": 1,
+        "marker": "CC-P3-PDF-41",
+        "retention_days": 18,
+        "method": "text"
+      },
+      {
+        "page": 2,
+        "marker": "CC-P3-PDF-42",
+        "retention_days": 37,
+        "method": "ocr"
+      }
+    ]
+  }
+}

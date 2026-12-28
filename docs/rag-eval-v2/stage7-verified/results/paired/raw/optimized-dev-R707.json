@@ -1,0 +1,131 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1662.6,
+  "end_ms": 1999.7,
+  "elapsed_ms": 2014.1,
+  "delta_events": 78,
+  "answer": "根据《云岬智造 合同审查手册 LC-2026.3》的审查触发 A03，含以下**任一**特殊条款的合同必须送法务审查：\n\n- 自动续期\n- 排他性\n- 数据跨境\n\n另外，外包合同本身也必须由法务审查；普通无特殊条款的采购标准合同可自助核对。",
+  "answer_chars": 120,
+  "source_files": [
+    "a_03_contract_review.docx",
+    "a_05_access_request.md"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 12,
+      "doc": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.6070386171340942,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 14,
+      "doc": "<isolated-upload>/f50be6c5-cfee-43ff-8e6f-c37b02650edb_a_05_access_request.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.41920459270477295,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "12",
+    "14"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 20,
+  "qa_log_id": 8,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "4abb74e5-d366-4513-983f-912e0ee4e7db",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 1,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 171,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "chunk_count": 2,
+          "avg_score": 0.513
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 615,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 2,
+          "avg_score": 0.513,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到2个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 672,
+        "input": "哪几种特殊条款会触发必需的法务审查？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 120,
+          "has_sources": true,
+          "source_count": 2,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      }
+    ]
+  },
+  "id": "R707",
+  "arm": "optimized",
+  "split": "dev",
+  "question": "哪几种特殊条款会触发必需的法务审查？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

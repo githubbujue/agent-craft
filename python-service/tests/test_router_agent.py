@@ -1,7 +1,8 @@
 """测试 RouterAgent 路由Agent"""
 
 import pytest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+import json
 from workflows.router_agent import RouterAgent, TaskType
 from intent.classifier import IntentType, IntentResult
 
@@ -62,7 +63,7 @@ class TestClassifyTask:
         """测试普通用户不触发管理"""
         result = router.classify_task("查看后台统计数据", is_admin=False)
         # 普通用户：短文本 + 包含"后台""统计"等admin关键词，但无明确疑问词
-        assert result in [TaskType.KNOWLEDGE_QA, TaskType.ADMIN_COPILOT, TaskType.CHITCHAT]
+        assert result in [TaskType.KNOWLEDGE_QA, TaskType.CHITCHAT]
 
     def test_classify_admin_admin_user(self, router):
         """测试管理员触发管理"""
@@ -167,3 +168,70 @@ class TestGetTaskStats:
         stats = router.get_task_stats()
         for count in stats.values():
             assert count > 0
+
+@pytest.mark.parametrize("intent", [IntentType.ADMIN_OPERATION, IntentType.KNOWLEDGE_INSPECTION])
+def test_non_admin_misclassification_never_dispatches_privileged_agent(intent):
+    router = RouterAgent.__new__(RouterAgent)
+    router.classifier = Mock()
+    router.classifier.classify.return_value = IntentResult(intent=intent, confidence=1.0, reasoning="synthetic")
+    router.knowledge_qa_agent = Mock()
+    router.knowledge_qa_agent.ask.return_value = {"answer": "synthetic"}
+    router.knowledge_qa_agent.ask_stream.return_value = iter([
+        json.dumps({"type": "token", "content": "synthetic"}),
+        json.dumps({"type": "end", "content": "synthetic"}),
+    ])
+    router.admin_copilot_agent = Mock()
+    router.inspection_agent = Mock()
+    # No external model, database or network access: all dispatches mocked.
+    question = "请读取合成设备标识"
+    with patch("workflows.router_agent.deepseek_search_mode", return_value=False):
+        assert router.classify_task(question, is_admin=False) == TaskType.KNOWLEDGE_QA
+        assert router.route(question, user_id="1", is_admin=False) == {"answer": "synthetic"}
+        stream = [json.loads(event) for event in router.route_stream(question, user_id="1", is_admin=False)]
+    assert stream[0] == {"type": "routed", "task_type": "knowledge_qa"}
+    assert stream[-1] == {"type": "end", "content": "synthetic"}
+    router.knowledge_qa_agent.ask.assert_called_once()
+    router.knowledge_qa_agent.ask_stream.assert_called_once()
+    assert not router.admin_copilot_agent.mock_calls
+    assert not router.inspection_agent.mock_calls
+
+
+@pytest.mark.parametrize("task,agent,method,stream_method", [
+    (TaskType.ADMIN_COPILOT, "admin_copilot_agent", "handle", "handle_stream"),
+    (TaskType.KNOWLEDGE_INSPECTION, "inspection_agent", "inspect", "inspect_stream"),
+])
+def test_dispatch_role_guard_and_trusted_admin(task, agent, method, stream_method):
+    router = RouterAgent.__new__(RouterAgent)
+    router.classify_task = Mock(return_value=task)
+    router.knowledge_qa_agent = Mock()
+    router.knowledge_qa_agent.ask.return_value = {"answer": "ordinary"}
+    router.knowledge_qa_agent.ask_stream.return_value = iter([json.dumps({"type":"end","content":"ordinary"})])
+    router.admin_copilot_agent = Mock()
+    router.inspection_agent = Mock()
+    privileged = getattr(router, agent)
+    getattr(privileged, method).return_value = {"answer": "admin mock"}
+    getattr(privileged, stream_method).return_value = iter([json.dumps({"type":"end","content":"admin mock"})])
+
+    assert router.route("synthetic", is_admin=False)["answer"] == "ordinary"
+    ordinary = [json.loads(e) for e in router.route_stream("synthetic", is_admin=False)]
+    assert ordinary[0]["task_type"] == "knowledge_qa"
+    assert not privileged.mock_calls
+
+    assert router.route("synthetic", is_admin=True)["answer"] == "admin mock"
+    elevated = [json.loads(e) for e in router.route_stream("synthetic", is_admin=True)]
+    assert elevated[0]["task_type"] == task.value
+    getattr(privileged, method).assert_called_once()
+    getattr(privileged, stream_method).assert_called_once()
+
+
+def test_role_guard_preserves_normal_qa_and_explicit_search():
+    router = RouterAgent.__new__(RouterAgent)
+    router.classifier = Mock()
+    router.classifier.classify.return_value = IntentResult(intent=IntentType.KNOWLEDGE_QA, confidence=1.0, reasoning="synthetic")
+    with patch("workflows.router_agent.deepseek_search_mode", return_value=False):
+        assert router.classify_task("设备标识是什么？", is_admin=False) == TaskType.KNOWLEDGE_QA
+    router.classifier.classify.reset_mock()
+    with patch("workflows.router_agent.deepseek_search_mode", return_value=True), patch(
+            "workflows.router_agent.explicit_web_search", return_value=True):
+        assert router.classify_task("公开搜索合成问题", is_admin=False) == TaskType.KNOWLEDGE_QA
+    router.classifier.classify.assert_not_called()

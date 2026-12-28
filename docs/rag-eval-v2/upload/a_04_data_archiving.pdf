@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 7 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 529 >>
+stream
+BT /F1 12 Tf 50 780 Td 17 TL (CloudCape Demo Data Retention DR-2026.3) Tj
+T* () Tj
+T* (Page 1 / Retention schedule A05) Tj
+T* (Current DR-2026.3 effective 2026-09-10 supersedes DR-2026.1. Retain access audit) Tj
+T* (logs for 180 days \(previously 90 days\); procurement approval records for 730 days;) Tj
+T* (temporary import files for 7 days.) Tj
+T* () Tj
+T* (Page 1 / Legal hold A05) Tj
+T* (Legal hold overrides scheduled deletion. Release requires written approval by) Tj
+T* (Legal. Retention periods are calendar days.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Length 582 >>
+stream
+BT /F1 12 Tf 50 780 Td 17 TL (CloudCape Demo Data Retention DR-2026.3) Tj
+T* () Tj
+T* (Page 2 / Archive storage A06) Tj
+T* (Archive storage classes: HOT archives cost 0.18 yuan per GB per month; COLD) Tj
+T* (archives cost 0.06 yuan per GB per month. Monthly fee equals stored GB multiplied) Tj
+T* (by the class rate.) Tj
+T* () Tj
+T* (Page 2 / Archive retrieval A06) Tj
+T* (HOT retrieval target 2 business hours; COLD retrieval target 12 business hours.) Tj
+T* (Retrieval requests enter ARCH-OPS. Fees exclude retrieval charges, which are not) Tj
+T* (specified in this policy.) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000373 00000 n 
+0000000443 00000 n 
+0000001023 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1656
+%%EOF

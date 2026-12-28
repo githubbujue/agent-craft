@@ -1,0 +1,271 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1718.4,
+  "end_ms": 1876.3,
+  "elapsed_ms": 1900.2,
+  "delta_events": 36,
+  "answer": "根据知识库记录，**CC-P3-PDF-42** 的 Retention 是 **37 天**。\n\n（来源：CC-P3-PDF-42）",
+  "answer_chars": 67,
+  "source_files": [
+    "p3_mixed.pdf",
+    "a_04_data_archiving.pdf"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 26,
+      "doc": "<isolated-upload>/12d987b9-7b2b-448a-8fc3-8bf596e12eb6_p3_mixed.pdf",
+      "page": 1,
+      "chunk_index": 1,
+      "score": 0.7677310705184937,
+      "chunk_count": 2
+    },
+    {
+      "doc_id": 13,
+      "doc": "<isolated-upload>/a9fcb636-9341-4f8e-b50b-301d7abd8296_a_04_data_archiving.pdf",
+      "page": 0,
+      "chunk_index": 0,
+      "score": 0.5130624175071716,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "26",
+    "13"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 66,
+  "qa_log_id": 29,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "e51b6c48-9148-4f18-a3be-5f542f833e42",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 618,
+        "input": null,
+        "output": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "kind": "generation",
+          "status": "COMPLETED",
+          "elapsed_ms": 618.26,
+          "ttft_ms": 236.474,
+          "usage": {
+            "input_tokens": 206,
+            "output_tokens": 75,
+            "total_tokens": 281
+          },
+          "usage_source": "sdk_normalized_usage_metadata",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "cost_estimate": null,
+          "error_category": null
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 627,
+        "input": "扫描页记录 CC-P3-PDF-42 的 Retention 是多少天？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 1,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 414,
+        "input": null,
+        "output": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "kind": "generation",
+          "status": "COMPLETED",
+          "elapsed_ms": 414.45,
+          "ttft_ms": 280.727,
+          "usage": {
+            "input_tokens": 383,
+            "output_tokens": 36,
+            "total_tokens": 419
+          },
+          "usage_source": "sdk_normalized_usage_metadata",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "cost_estimate": null,
+          "error_category": null
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 427,
+        "input": "扫描页记录 CC-P3-PDF-42 的 Retention 是多少天？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 67,
+          "has_sources": true,
+          "source_count": 2,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "扫描页记录 CC-P3-PDF-42 的 Retention 是多少天？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 3,
+          "avg_score": 0.682,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到3个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 165,
+        "input": null,
+        "output": {
+          "provider": "dashscope",
+          "model": "text-embedding-v1",
+          "kind": "embedding",
+          "status": "COMPLETED",
+          "elapsed_ms": 164.855,
+          "ttft_ms": null,
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": 16
+          },
+          "usage_source": "sdk_embedding_usage",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "embedding_text_count": 1,
+          "cost_estimate": null
+        }
+      },
+      {
+        "step_type": "run_metrics",
+        "status": "COMPLETED",
+        "duration_ms": 1282,
+        "input": null,
+        "output": {
+          "route": "knowledge_qa",
+          "stream": true,
+          "status": "COMPLETED",
+          "elapsed_ms": 1281.627,
+          "ttft_ms": 1117.337,
+          "stream_complete": true,
+          "provider_calls_scope": "observed during this Python QA run; no separate title/summary/embed jobs or hidden HTTP retries",
+          "provider_groups": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "kind": "generation",
+              "sdk_logical_calls": 2,
+              "failed_calls": 0,
+              "observed_retry_callbacks": 0,
+              "provider_http_attempts": null,
+              "known_usage_subtotal": {
+                "input_tokens": 589,
+                "output_tokens": 111,
+                "total_tokens": 700
+              },
+              "missing_usage_calls": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0
+              },
+              "complete_usage_totals": {
+                "input_tokens": 589,
+                "output_tokens": 111,
+                "total_tokens": 700
+              }
+            },
+            {
+              "provider": "dashscope",
+              "model": "text-embedding-v1",
+              "kind": "embedding",
+              "sdk_logical_calls": 1,
+              "failed_calls": 0,
+              "observed_retry_callbacks": 0,
+              "provider_http_attempts": null,
+              "known_usage_subtotal": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 16
+              },
+              "missing_usage_calls": {
+                "input_tokens": 1,
+                "output_tokens": 1,
+                "total_tokens": 0
+              },
+              "complete_usage_totals": {
+                "input_tokens": null,
+                "output_tokens": null,
+                "total_tokens": 16
+              }
+            }
+          ],
+          "observed_sdk_calls": 3
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 172,
+        "input": "扫描页记录 CC-P3-PDF-42 的 Retention 是多少天？",
+        "output": {
+          "chunk_count": 3,
+          "avg_score": 0.682
+        }
+      }
+    ]
+  },
+  "phase": "p3_smoke",
+  "id": "p3-pdf-scan",
+  "question": "扫描页记录 CC-P3-PDF-42 的 Retention 是多少天？",
+  "expected": "37天，来源p3_mixed.pdf第2页OCR。",
+  "expected_sources": [
+    "p3_mixed.pdf"
+  ],
+  "provider_attempts": {
+    "deepseek": 3,
+    "dashscope": 1
+  }
+}

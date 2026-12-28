@@ -1,0 +1,22 @@
+{
+  "isolated": true,
+  "database": "agentcraft_demo",
+  "db_user": "demo_test",
+  "mysql_port": 33319,
+  "redis_port": 36380,
+  "uploads_sha256": "884720431619536bac86c59aa778df295db8168507478c1b5014bd472f1eb303",
+  "index_sha256": {
+    "index.faiss": "a440029b1c5009684404d3746a476dce552ac8eed20525096b5e58157d8bd57a",
+    "index.pkl": "9c1e695c3d4ad83701d8bd90075b3230340c6740e427463918872144289feeb2"
+  },
+  "corpus_sha256": "cd36b9d0c6d01c1cdbf36c57399db4a4444f3a852e685affd4866f45708660d6",
+  "chunk_config": {
+    "strategy": "semantic",
+    "size": 500,
+    "overlap": 50,
+    "min_chunk_size": 100
+  },
+  "embedding_provider_model": "text-embedding-v1",
+  "generation_model": "deepseek-flash",
+  "reranker": "simple"
+}

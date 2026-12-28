@@ -1,0 +1,1401 @@
+[
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/01_employee_policy.md",
+    "manifest_path": "01_employee_policy.md",
+    "file": "01_employee_policy.md",
+    "upload_name": "01_employee_policy.md",
+    "sha256": "6984ee0173de4ec584cc6131da950ff5a17d49e292c51e77c672d8146fcf003d",
+    "bytes": 482,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 1,
+    "uploaded_path": "java-uploads\\128453d2-99c8-4ab8-8b7e-317da76d6edb_01_employee_policy.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "PROCESSING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 1,
+    "matched_facts": [
+      "虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。",
+      "正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。",
+      "新员工试用期 90 天；入职后 7 个自然日内完成安全培训。",
+      "标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 1,
+        "chunk_index": 0,
+        "text": "# 云岬智造 员工制度 CC-HR-2026.2\n\n虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。\n\n正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。\n\n新员工试用期 90 天；入职后 7 个自然日内完成安全培训。\n\n标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。",
+        "text_sha256": "c5de44f68c71bdba9c28165ed6f33ac961268c3fb84827499c18ca826a0b520e"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 1,
+        "source": "<isolated-upload>/128453d2-99c8-4ab8-8b7e-317da76d6edb_01_employee_policy.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 1357
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/02_travel_expense.docx",
+    "manifest_path": "02_travel_expense.docx",
+    "file": "02_travel_expense.docx",
+    "upload_name": "02_travel_expense.docx",
+    "sha256": "6bf612635c60faa2f0857b6e4844d403515e850d9bc143a1fd0a22e55a3a5811",
+    "bytes": 37053,
+    "format": ".docx",
+    "http": 200,
+    "doc_id": 2,
+    "uploaded_path": "java-uploads\\90bbca03-a22e-49b4-ba79-cffed92698a4_02_travel_expense.docx",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 2,
+    "matched_facts": [
+      "虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。",
+      "国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。",
+      "差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。",
+      "差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 2,
+        "chunk_index": 0,
+        "text": "云岬智造 差旅报销规范 FIN-2026.3\n\n虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。\n\n国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。\n\n差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。\n\n差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。",
+        "text_sha256": "f96f1092c2bc40e1a5d692d608e97ab160763798b4f537bff482b7f9e091737a"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 2,
+        "source": "<isolated-upload>/90bbca03-a22e-49b4-ba79-cffed92698a4_02_travel_expense.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 568
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/03_support_sla.pdf",
+    "manifest_path": "03_support_sla.pdf",
+    "file": "03_support_sla.pdf",
+    "upload_name": "03_support_sla.pdf",
+    "sha256": "55234a799e62ff3387d31349bc52b822a64691d8bd7609321942176dbefbe538",
+    "bytes": 1273,
+    "format": ".pdf",
+    "http": 200,
+    "doc_id": 3,
+    "uploaded_path": "java-uploads\\d26fec6f-9067-44b9-ab30-61e1ac068d45_03_support_sla.pdf",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "PROCESSING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 4,
+    "matched_facts": [
+      "FICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.",
+      "Gold support: P1 initial response 15 minutes; service restoration target 2 hours. P2 initial response 2 hours; restoration target 8 hours.",
+      "Silver support: P1 initial response 45 minutes; service restoration target 6 hours. P2 initial response 4 hours; restoration target 16 hours.",
+      "Support coverage: Gold 24x7; Silver 09:00-18:00 on business days. P1 means total production outage; P2 means major feature degradation. Follow incident runbook CC-OPS-7."
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 3,
+        "chunk_index": 0,
+        "text": "CloudCape Demo Customer Support SLA v3.2\n\nFICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.\n\nGold support: P1 initial response 15 minutes; service restoration target 2 hours. P2\n\ninitial response 2 hours; restoration target 8 hours.\n\nSilver support: P1 initial response 45 minutes; service restoration target 6 hours.\n\nP2 initial response 4 hours; restoration target 16 hours.\n\nSupport coverage: Gold 24x7; Silver 09:00-18:00 on business days. P1 means total",
+        "text_sha256": "4717e5d7f61fbd669755c91a9f844d32a29b29c8db55c4f5ebf755de792014e7"
+      },
+      {
+        "id": 4,
+        "chunk_index": 1,
+        "text": "production outage; P2 means major feature degradation. Follow incident runbook CC-\n\nOPS-7.",
+        "text_sha256": "cbfdefb5b80b750caa196de7ee49673f9e2471c71a0313cc9ec9ddca8259ee65"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 3,
+        "source": "<isolated-upload>/d26fec6f-9067-44b9-ab30-61e1ac068d45_03_support_sla.pdf",
+        "page": 0,
+        "page_label": "1",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": 3,
+        "source": "<isolated-upload>/d26fec6f-9067-44b9-ab30-61e1ac068d45_03_support_sla.pdf",
+        "page": 0,
+        "page_label": "1",
+        "chunk_index": 1
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 1071
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/04_it_faq.txt",
+    "manifest_path": "04_it_faq.txt",
+    "file": "04_it_faq.txt",
+    "upload_name": "04_it_faq.txt",
+    "sha256": "9a447043d2073f51c92c5f097cec60efea61b4b8bacc280df6a80c557505512e",
+    "bytes": 631,
+    "format": ".txt",
+    "http": 200,
+    "doc_id": 4,
+    "uploaded_path": "java-uploads\\14f320ca-9057-41f4-9005-38c2daf32cf6_04_it_faq.txt",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 5,
+    "matched_facts": [
+      "虚构企业演示数据。版本 IT-2026.4。",
+      "VPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。",
+      "错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。",
+      "备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。",
+      "密码重置请求需通过双因素身份核验。禁止在工单中附上传统密码或令牌；SLA 级别参见 03_support_sla.pdf。"
+    ],
+    "matched_fact_count": 5,
+    "expected_fact_count": 5,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 5,
+        "chunk_index": 0,
+        "text": "云岬智造 IT 运维 FAQ IT-2026.4\n\n虚构企业演示数据。版本 IT-2026.4。\n\nVPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。\n\n错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。\n\n备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。\n\n密码重置请求需通过双因素身份核验。禁止在工单中附上传统密码或令牌；SLA 级别参见 03_support_sla.pdf。",
+        "text_sha256": "8414b4ac061dc9a8e544fa4aa2fb3885796dc20066dd1c2b70adff80f8fc00d5"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 4,
+        "source": "<isolated-upload>/14f320ca-9057-41f4-9005-38c2daf32cf6_04_it_faq.txt",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 564
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/08_release_notes.md",
+    "manifest_path": "08_release_notes.md",
+    "file": "08_release_notes.md",
+    "upload_name": "08_release_notes.md",
+    "sha256": "1a8a21832d3c6a87fc5daa12454df1c479400424151c111d5bb3e742cfa312d0",
+    "bytes": 521,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 5,
+    "uploaded_path": "java-uploads\\4b91467c-86e3-4ea7-97b0-c83ccb028f30_08_release_notes.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 6,
+    "matched_facts": [
+      "虚构企业演示数据；发布说明 REL-2026.12。",
+      "稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。",
+      "轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。",
+      "升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NET-OPS 工单。"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 6,
+        "chunk_index": 0,
+        "text": "# 云岬智造 网关软件版本说明 REL-2026.12\n\n虚构企业演示数据；发布说明 REL-2026.12。\n\n稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。\n\n轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。\n\n升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NET-OPS 工单。",
+        "text_sha256": "3a3d7fb81756ef38d7bb7198fb6524b7009cde0c837ad9e21fee8723e24aee56"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 5,
+        "source": "<isolated-upload>/4b91467c-86e3-4ea7-97b0-c83ccb028f30_08_release_notes.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 546
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/09_archived_expense.txt",
+    "manifest_path": "09_archived_expense.txt",
+    "file": "09_archived_expense.txt",
+    "upload_name": "09_archived_expense.txt",
+    "sha256": "1fb1b2fa13e96efb913a5c2f123adab036584a458a4ae59ab17157cd7cc05dd8",
+    "bytes": 360,
+    "format": ".txt",
+    "http": 200,
+    "doc_id": 6,
+    "uploaded_path": "java-uploads\\91ef2122-bd0a-4c30-8e7d-ccc75acda655_09_archived_expense.txt",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 7,
+    "matched_facts": [
+      "虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。",
+      "FIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。",
+      "此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。"
+    ],
+    "matched_fact_count": 3,
+    "expected_fact_count": 3,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 7,
+        "chunk_index": 0,
+        "text": "云岬智造 历史差旅规范 FIN-2025.1\n\n虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。\n\nFIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。\n\n此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。",
+        "text_sha256": "c1a1771d6abb89ebe652515d725b00b0896529fa12c72a5b45bb786c5d24ddc8"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 6,
+        "source": "<isolated-upload>/91ef2122-bd0a-4c30-8e7d-ccc75acda655_09_archived_expense.txt",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 547
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/10_operations_reference.md",
+    "manifest_path": "10_operations_reference.md",
+    "file": "10_operations_reference.md",
+    "upload_name": "10_operations_reference.md",
+    "sha256": "869ef7a1e00e4aa2bb2444278f0062962d2125160018469e6f39ebc0760cc557",
+    "bytes": 1538,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 7,
+    "uploaded_path": "java-uploads\\20f4883d-0837-4172-9e47-5e771e0a8a1d_10_operations_reference.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 9,
+    "matched_facts": [
+      "虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。",
+      "## 重大故障处置 CC-OPS-7",
+      "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+      "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+      "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+      "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。",
+      "## 产品规格 CAT-2026.5\n| 型号 | 名称 | 最大节点数 | 标准功耗_W | 工作温度_C | 支持等级 |\n|---|---|---|---|---|---|\n| CC-GW110 | 云岬网关轻量版 | 32 | 18 | 0~40 | Silver |\n| CC-GW240 | 云岬网关专业版 | 128 | 42 | -10~50 | Gold |\n| CC-GW520 | 云岬网关集群版 | 512 | 96 | -20~60 | Gold |",
+      "## 仓储快照 INV-2026.12.20\n| 型号 | 仓库 | 现货数量 | 补货周期_工作日 |\n|---|---|---|---|\n| CC-GW110 | 东区演示仓 | 37 | 5 |\n| CC-GW240 | 东区演示仓 | 12 | 8 |\n| CC-GW520 | 东区演示仓 | 3 | 13 |\n| CC-GW110 | 西区演示仓 | 20 | 6 |\n| CC-GW240 | 西区演示仓 | 8 | 9 |\n| CC-GW520 | 西区演示仓 | 1 | 15 |",
+      "产品规格中的支持等级对应 03_support_sla.pdf；库存数量单位台，周期单位工作日。"
+    ],
+    "matched_fact_count": 9,
+    "expected_fact_count": 9,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 8,
+        "chunk_index": 0,
+        "text": "# 云岬智造 运维与产品表格参考（可检索副本）\n\n虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。\n\n## 重大故障处置 CC-OPS-7\n\n虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。\n\nP1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。\n\nP2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。\n\n恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。\n\n## 产品规格 CAT-2026.5\n\n| 型号 | 名称 | 最大节点数 | 标准功耗_W | 工作温度_C | 支持等级 |\n\n|---|---|---|---|---|---|\n\n| CC-GW110 | 云岬网关轻量版 | 32 | 18 | 0~40 | Silver |",
+        "text_sha256": "41df84b4fe575a684dbfef4a422dcafd79570ddd8adb5c0d912f09c4d7de378c"
+      },
+      {
+        "id": 9,
+        "chunk_index": 1,
+        "text": "| CC-GW240 | 云岬网关专业版 | 128 | 42 | -10~50 | Gold |\n\n| CC-GW520 | 云岬网关集群版 | 512 | 96 | -20~60 | Gold |\n\n## 仓储快照 INV-2026.12.20\n\n| 型号 | 仓库 | 现货数量 | 补货周期_工作日 |\n\n|---|---|---|---|\n\n| CC-GW110 | 东区演示仓 | 37 | 5 |\n\n| CC-GW240 | 东区演示仓 | 12 | 8 |\n\n| CC-GW520 | 东区演示仓 | 3 | 13 |\n\n| CC-GW110 | 西区演示仓 | 20 | 6 |\n\n| CC-GW240 | 西区演示仓 | 8 | 9 |\n\n| CC-GW520 | 西区演示仓 | 1 | 15 |\n\n产品规格中的支持等级对应 03_support_sla.pdf；库存数量单位台，周期单位工作日。",
+        "text_sha256": "078ed12986c14d2551f18651b0edde8fe42467cacf1e8a9eb9403921b2f4a474"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 7,
+        "source": "<isolated-upload>/20f4883d-0837-4172-9e47-5e771e0a8a1d_10_operations_reference.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      },
+      {
+        "doc_id": 7,
+        "source": "<isolated-upload>/20f4883d-0837-4172-9e47-5e771e0a8a1d_10_operations_reference.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 1
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 571
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/11_ocr_notice.png",
+    "manifest_path": "11_ocr_notice.png",
+    "file": "11_ocr_notice.png",
+    "upload_name": "11_ocr_notice.png",
+    "sha256": "674d8a38aeaa80e3fd82061e6f68b11d6ba847c53fbd173642614bbb5f16ded9",
+    "bytes": 41632,
+    "format": ".png",
+    "http": 200,
+    "doc_id": 8,
+    "uploaded_path": "java-uploads\\3396e58e-71fa-48f1-9da4-9c6b6f6b89fb_11_ocr_notice.png",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "PROCESSING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 10,
+    "matched_facts": [
+      "FICTIONAL DEMO DATA",
+      "DEVICE CHECKPOINT: CC-OCR-71",
+      "INSPECTION INTERVAL: 23 DAYS",
+      "REPORT QUEUE: FIELD-VERIFY"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 10,
+        "chunk_index": 0,
+        "text": "FICTIONAL DEMO DATA\n\nDEVICE CHECKPOINT: CC-OCR-71\nINSPECTION INTERVAL: 23 DAYS\nREPORT QUEUE: FIELD-VERIFY",
+        "text_sha256": "04532539246e00eb6205aff0fe8cf4bf40448b80543532b7f2907e162d77f60b"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 8,
+        "source": "<isolated-upload>/3396e58e-71fa-48f1-9da4-9c6b6f6b89fb_11_ocr_notice.png",
+        "page": 1,
+        "page_label": null,
+        "chunk_index": null
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 2120
+  },
+  {
+    "group": "legacy",
+    "stable_source_id": "legacy/12_ocr_notice.jpg",
+    "manifest_path": "12_ocr_notice.jpg",
+    "file": "12_ocr_notice.jpg",
+    "upload_name": "12_ocr_notice.jpg",
+    "sha256": "7730fbef29dcb88a03dabc76011e94491ed10b35b24b35fdb8766db9a96955c1",
+    "bytes": 99309,
+    "format": ".jpg",
+    "http": 200,
+    "doc_id": 9,
+    "uploaded_path": "java-uploads\\b44479af-8a76-4f64-bdee-7d01cc1c0fbb_12_ocr_notice.jpg",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "PROCESSING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 11,
+    "matched_facts": [
+      "FICTIONAL DEMO DATA",
+      "DEVICE CHECKPOINT: CC-OCR-72",
+      "INSPECTION INTERVAL: 31 DAYS",
+      "REPORT QUEUE: QA-VERIFY"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 11,
+        "chunk_index": 0,
+        "text": "FICTIONAL DEMO DATA\n\nDEVICE CHECKPOINT: CC-OCR-72\nINSPECTION INTERVAL: 31 DAYS\nREPORT QUEUE: QA-VERIFY",
+        "text_sha256": "ab26188b83a6b70c6c4771c530d8db0666d95181a026c8b6a9a0cecbab75e273"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 9,
+        "source": "<isolated-upload>/b44479af-8a76-4f64-bdee-7d01cc1c0fbb_12_ocr_notice.jpg",
+        "page": 1,
+        "page_label": null,
+        "chunk_index": null
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 1604
+  },
+  {
+    "group": "A",
+    "stable_source_id": "A/a_01_procurement_rules.md",
+    "manifest_path": "a_01_procurement_rules.md",
+    "file": "a_01_procurement_rules.md",
+    "upload_name": "a_01_procurement_rules.md",
+    "sha256": "87442e71d2e04ee9c1a3b0b37481566b1e9a1814ace2b8bbbc6e531eec6c4f87",
+    "bytes": 736,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 10,
+    "uploaded_path": "java-uploads\\92fba4f1-99c1-4e37-8330-c15106c23141_a_01_procurement_rules.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 12,
+    "matched_facts": [
+      "版本 PC-2026.4 自2026-10-01生效并替代 PC-2026.2。现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。旧版审批分界为6000元，仅适用于2026-10-01以前申请。",
+      "单笔采购达到12000元须提供3家有效报价；单一来源采购必须提交原因说明和采购委员会书面批准，不适用常规比价规则。",
+      "采购确认后，常规订单由采购专员在2个工作日内下发；加急订单由采购值班组在4个工作小时内下发。到货验收规则见 a_02_supplier_acceptance.txt。"
+    ],
+    "matched_fact_count": 3,
+    "expected_fact_count": 3,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 12,
+        "chunk_index": 0,
+        "text": "# 云岬智造 采购管理规范 PC-2026.4\n\n虚构企业演示数据。\n\n## 采购审批 A01\n\n版本 PC-2026.4 自2026-10-01生效并替代 PC-2026.2。现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。旧版审批分界为6000元，仅适用于2026-10-01以前申请。\n\n## 供应商比价 A01\n\n单笔采购达到12000元须提供3家有效报价；单一来源采购必须提交原因说明和采购委员会书面批准，不适用常规比价规则。\n\n## 采购时序 A02\n\n采购确认后，常规订单由采购专员在2个工作日内下发；加急订单由采购值班组在4个工作小时内下发。到货验收规则见 a_02_supplier_acceptance.txt。",
+        "text_sha256": "8486f243a024c699e023eb3877ccd8392e39912dbfbfe1e2ad76dcb0323d6629"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 10,
+        "source": "<isolated-upload>/92fba4f1-99c1-4e37-8330-c15106c23141_a_01_procurement_rules.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 536
+  },
+  {
+    "group": "A",
+    "stable_source_id": "A/a_02_supplier_acceptance.txt",
+    "manifest_path": "a_02_supplier_acceptance.txt",
+    "file": "a_02_supplier_acceptance.txt",
+    "upload_name": "a_02_supplier_acceptance.txt",
+    "sha256": "06ba771176407cf84c7f6b3e29c5a368358e8b782295c711f4412894ca009cc5",
+    "bytes": 483,
+    "format": ".txt",
+    "http": 200,
+    "doc_id": 11,
+    "uploaded_path": "java-uploads\\dad5de64-9388-458c-a890-ce733793cd34_a_02_supplier_acceptance.txt",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 13,
+    "matched_facts": [
+      "普通订单到货后3个工作日内完成验收；加急订单到货后8个工作小时内完成验收。验收失败须在1个工作日内向供应商发出纠正通知。",
+      "采购下单计时从采购确认开始；验收计时从到货开始，两段之间实际运输时间另计。常规/加急下单时限参照 a_01_procurement_rules.md。"
+    ],
+    "matched_fact_count": 2,
+    "expected_fact_count": 2,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 13,
+        "chunk_index": 0,
+        "text": "# 云岬智造 供应商交付验收 SA-2026.1\n\n虚构企业演示数据。\n\n## 到货验收 A02\n\n普通订单到货后3个工作日内完成验收；加急订单到货后8个工作小时内完成验收。验收失败须在1个工作日内向供应商发出纠正通知。\n\n## 订单与验收时序 A02\n\n采购下单计时从采购确认开始；验收计时从到货开始，两段之间实际运输时间另计。常规/加急下单时限参照 a_01_procurement_rules.md。",
+        "text_sha256": "fb81a915db312c277b1a2fd57460846a30fa8ff2b9ad8d01060c62384d4d0e7b"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 11,
+        "source": "<isolated-upload>/dad5de64-9388-458c-a890-ce733793cd34_a_02_supplier_acceptance.txt",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 541
+  },
+  {
+    "group": "A",
+    "stable_source_id": "A/a_03_contract_review.docx",
+    "manifest_path": "a_03_contract_review.docx",
+    "file": "a_03_contract_review.docx",
+    "upload_name": "a_03_contract_review.docx",
+    "sha256": "da039818b9eeeb54abd883c9509b3dc7f5a664143a52c4cb23716139306a6cc5",
+    "bytes": 37161,
+    "format": ".docx",
+    "http": 200,
+    "doc_id": 12,
+    "uploaded_path": "java-uploads\\53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 14,
+    "matched_facts": [
+      "外包合同必须由法务审查。合同含自动续期、排他性或数据跨境条款之一，也必须送法务；普通无特殊条款的采购标准合同可自助核对。",
+      "法务标准审查时限5个工作日；高风险合同需增加2个工作日复核。高风险包括数据跨境或排他性。",
+      "新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。",
+      "未经批准的合同不得先签后审。批准版本与正式签署版本不一致，须退回法务重新审核。"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 14,
+        "chunk_index": 0,
+        "text": "云岬智造 合同审查手册 LC-2026.3\n\n虚构企业演示数据。\n\n审查触发 A03\n\n外包合同必须由法务审查。合同含自动续期、排他性或数据跨境条款之一，也必须送法务；普通无特殊条款的采购标准合同可自助核对。\n\n审查时限 A03\n\n法务标准审查时限5个工作日；高风险合同需增加2个工作日复核。高风险包括数据跨境或排他性。\n\n版本有效性 A04\n\n新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。\n\n合同签署 A04\n\n未经批准的合同不得先签后审。批准版本与正式签署版本不一致，须退回法务重新审核。",
+        "text_sha256": "74592adeb7fe616272c02b1b94643d75c7174b023d130bc5ef54ad51ac911ebf"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 12,
+        "source": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 543
+  },
+  {
+    "group": "A",
+    "stable_source_id": "A/a_04_data_archiving.pdf",
+    "manifest_path": "a_04_data_archiving.pdf",
+    "file": "a_04_data_archiving.pdf",
+    "upload_name": "a_04_data_archiving.pdf",
+    "sha256": "bc996378fe3409fa1cbab1f76103732c2393569d42774b484dc78aaed9fd9b07",
+    "bytes": 1880,
+    "format": ".pdf",
+    "http": 200,
+    "doc_id": 13,
+    "uploaded_path": "java-uploads\\a9fcb636-9341-4f8e-b50b-301d7abd8296_a_04_data_archiving.pdf",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 16,
+    "matched_facts": [
+      "Current DR-2026.3 effective 2026-09-10 supersedes DR-2026.1. Retain access audit logs for 180 days (previously 90 days); procurement approval records for 730 days; temporary import files for 7 days.",
+      "Legal hold overrides scheduled deletion. Release requires written approval by Legal. Retention periods are calendar days.",
+      "Archive storage classes: HOT archives cost 0.18 yuan per GB per month; COLD archives cost 0.06 yuan per GB per month. Monthly fee equals stored GB multiplied by the class rate.",
+      "HOT retrieval target 2 business hours; COLD retrieval target 12 business hours. Retrieval requests enter ARCH-OPS. Fees exclude retrieval charges, which are not specified in this policy."
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 15,
+        "chunk_index": 0,
+        "text": "CloudCape Demo Data Retention DR-2026.3\n\nPage 1 / Retention schedule A05\n\nCurrent DR-2026.3 effective 2026-09-10 supersedes DR-2026.1. Retain access audit\n\nlogs for 180 days (previously 90 days); procurement approval records for 730 days;\n\ntemporary import files for 7 days.\n\nPage 1 / Legal hold A05\n\nLegal hold overrides scheduled deletion. Release requires written approval by\n\nLegal. Retention periods are calendar days.",
+        "text_sha256": "8c0ca6942b6b386288fbda6b9b0d5208256a109045167407089e3729a96a2667"
+      },
+      {
+        "id": 16,
+        "chunk_index": 0,
+        "text": "CloudCape Demo Data Retention DR-2026.3\n\nPage 2 / Archive storage A06\n\nArchive storage classes: HOT archives cost 0.18 yuan per GB per month; COLD\n\narchives cost 0.06 yuan per GB per month. Monthly fee equals stored GB multiplied\n\nby the class rate.\n\nPage 2 / Archive retrieval A06\n\nHOT retrieval target 2 business hours; COLD retrieval target 12 business hours.\n\nRetrieval requests enter ARCH-OPS. Fees exclude retrieval charges, which are not\n\nspecified in this policy.",
+        "text_sha256": "9e8299d2ca2b20d0e2c465d3940c646cd2390cba7a81e9705b82d170b9868f34"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 13,
+        "source": "<isolated-upload>/a9fcb636-9341-4f8e-b50b-301d7abd8296_a_04_data_archiving.pdf",
+        "page": 0,
+        "page_label": "1",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": 13,
+        "source": "<isolated-upload>/a9fcb636-9341-4f8e-b50b-301d7abd8296_a_04_data_archiving.pdf",
+        "page": 1,
+        "page_label": "2",
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 546
+  },
+  {
+    "group": "A",
+    "stable_source_id": "A/a_05_access_request.md",
+    "manifest_path": "a_05_access_request.md",
+    "file": "a_05_access_request.md",
+    "upload_name": "a_05_access_request.md",
+    "sha256": "d50acd3cd9be4d85da2ccd9475c25f9c231ba1ef58b962211ebec10bd4811b39",
+    "bytes": 715,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 14,
+    "uploaded_path": "java-uploads\\f50be6c5-cfee-43ff-8e6f-c37b02650edb_a_05_access_request.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 17,
+    "matched_facts": [
+      "普通只读报表权限由数据所有者审批；批量导出权限须数据所有者及信息安全组双重审批。临时批量导出权限最长72小时，逾期自动回收。",
+      "服务账号新增权限必须由系统所有者与安全组批准；不得复用员工个人账号。",
+      "高权限账号每30个自然日复核一次，普通账号每90个自然日复核一次；离职账号自人事确认离职起2小时内停用。",
+      "权限复核结果保存至队列 ACCESS-AUDIT；复核未通过的高权限账号应立即冻结。"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 17,
+        "chunk_index": 0,
+        "text": "# 云岬智造 权限审批与回收 AC-2026.2\n\n虚构企业演示数据。\n\n## 权限审批 A07\n\n普通只读报表权限由数据所有者审批；批量导出权限须数据所有者及信息安全组双重审批。临时批量导出权限最长72小时，逾期自动回收。\n\n## 服务账号审批 A07\n\n服务账号新增权限必须由系统所有者与安全组批准；不得复用员工个人账号。\n\n## 权限复核 A08\n\n高权限账号每30个自然日复核一次，普通账号每90个自然日复核一次；离职账号自人事确认离职起2小时内停用。\n\n## 复核记录 A08\n\n权限复核结果保存至队列 ACCESS-AUDIT；复核未通过的高权限账号应立即冻结。",
+        "text_sha256": "d24d9f2f3eb459a0b2e8c8ad1079e82c2ee4441b1ee40e99a6c008a31949dc46"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 14,
+        "source": "<isolated-upload>/f50be6c5-cfee-43ff-8e6f-c37b02650edb_a_05_access_request.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 534
+  },
+  {
+    "group": "A",
+    "stable_source_id": "A/a_06_laboratory_scheduling.md",
+    "manifest_path": "a_06_laboratory_scheduling.md",
+    "file": "a_06_laboratory_scheduling.md",
+    "upload_name": "a_06_laboratory_scheduling.md",
+    "sha256": "793a740ddd5fda4652cb98630164df43e405c1c4c19cd246a26b5a26bed04169",
+    "bytes": 845,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 15,
+    "uploaded_path": "java-uploads\\8c075bae-bdc9-4a64-abea-10b4e9710173_a_06_laboratory_scheduling.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 18,
+    "matched_facts": [
+      "LAB-2026.5 自2026-12-05生效，替代 LAB-2026.3。现行激光实验台授权证书有效期120个自然日，旧版为180天。预约必须在证书有效期内；未授权者不得独立操作。",
+      "取消预约须至少提前6小时；晚于该时限取消计为一次迟取消。预约窗口为未来14天。",
+      "| 设备 | 每次最长时长（小时） | 同日最多次数 | 样品上限（个） |\n|---|---:|---:|---:|\n| CC-LAB-A | 3 | 2 | 8 |\n| CC-LAB-B | 2 | 3 | 5 |\n| CC-LAB-C | 4 | 1 | 12 |",
+      "样品上限按每次预约计算；每日最大样品处理量为单次样品上限乘以同日最多次数，前提为全部预约完成。"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 18,
+        "chunk_index": 0,
+        "text": "# 云岬智造 实验室预约与样品管理 LAB-2026.5\n\n虚构企业演示数据。\n\n## 资格与现行版本 A09\n\nLAB-2026.5 自2026-12-05生效，替代 LAB-2026.3。现行激光实验台授权证书有效期120个自然日，旧版为180天。预约必须在证书有效期内；未授权者不得独立操作。\n\n## 实验室预约 A09\n\n取消预约须至少提前6小时；晚于该时限取消计为一次迟取消。预约窗口为未来14天。\n\n## 设备时段表 A10\n\n| 设备 | 每次最长时长（小时） | 同日最多次数 | 样品上限（个） |\n\n|---|---:|---:|---:|\n\n| CC-LAB-A | 3 | 2 | 8 |\n\n| CC-LAB-B | 2 | 3 | 5 |\n\n| CC-LAB-C | 4 | 1 | 12 |\n\n## 样品计量 A10\n\n样品上限按每次预约计算；每日最大样品处理量为单次样品上限乘以同日最多次数，前提为全部预约完成。",
+        "text_sha256": "0329932567b1bf8006ec2fb6d1d2d4a90e3b4d283baa8f8c933f54af7820a1b1"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 15,
+        "source": "<isolated-upload>/8c075bae-bdc9-4a64-abea-10b4e9710173_a_06_laboratory_scheduling.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 539
+  },
+  {
+    "group": "A",
+    "stable_source_id": "A/a_07_quality_dispatch.docx",
+    "manifest_path": "a_07_quality_dispatch.docx",
+    "file": "a_07_quality_dispatch.docx",
+    "upload_name": "a_07_quality_dispatch.docx",
+    "sha256": "aec7e4e29815311192c77a2b2b68800fb78d81ace5ae5db5f1444933fcfce40a",
+    "bytes": 37336,
+    "format": ".docx",
+    "http": 200,
+    "doc_id": 16,
+    "uploaded_path": "java-uploads\\e40205c2-a5f1-4dcf-b960-7c95a806b1db_a_07_quality_dispatch.docx",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 19,
+    "matched_facts": [
+      "质量抽检发现同批次不合格样品达到4件，暂停该批次发运并提交 QC-RECHECK 工单。低于4件时，仅记录缺陷并跟踪。",
+      "复核时限为2个工作日，从 QC-RECHECK 工单建立开始计算。复核合格且质量负责人批准后方可解除发运暂停。",
+      "轻微瑕疵标签 Q-MIN，严重瑕疵标签 Q-MAJ；退件必须附批次编号和缺陷分类，不得附员工个人信息。"
+    ],
+    "matched_fact_count": 3,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 19,
+        "chunk_index": 0,
+        "text": "云岬智造 质量复核与退件流程 QD-2026.2\n\n虚构企业演示数据。\n\n复核触发 A11\n\n质量抽检发现同批次不合格样品达到4件，暂停该批次发运并提交 QC-RECHECK 工单。低于4件时，仅记录缺陷并跟踪。\n\n复核时序 A11\n\n复核时限为2个工作日，从 QC-RECHECK 工单建立开始计算。复核合格且质量负责人批准后方可解除发运暂停。\n\n退件安排 A12\n\n缺陷分类\n\n包装额度\n\n标签\n\n轻微瑕疵\n\n28元/箱\n\nQ-MIN\n\n严重瑕疵\n\n46元/箱\n\nQ-MAJ\n\n运输费用另计；没有提供退件运输价格。\n\n退件标签 A12\n\n轻微瑕疵标签 Q-MIN，严重瑕疵标签 Q-MAJ；退件必须附批次编号和缺陷分类，不得附员工个人信息。",
+        "text_sha256": "78e8ca65d959bfc5fb380b8d9cf6260889ed0befcc9d5c94011b892819866c72"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 16,
+        "source": "<isolated-upload>/e40205c2-a5f1-4dcf-b960-7c95a806b1db_a_07_quality_dispatch.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 534
+  },
+  {
+    "group": "B",
+    "stable_source_id": "B/b_product.md",
+    "manifest_path": "b_product.md",
+    "file": "b_product.md",
+    "upload_name": "b_product.md",
+    "sha256": "d0449eece593060b908cd4f42d62ba8a58d0fbc1b952d419d81d6794a3b9a3c5",
+    "bytes": 249,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 17,
+    "uploaded_path": "java-uploads\\56548835-a120-4a2d-8552-9902374668db_b_product.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 20,
+    "matched_facts": [
+      "雾桥 MB-A17 的滤芯更换周期为 73 个运行小时。更换后执行零点校验。",
+      "雾桥 MB-C29 每个模块需要 7 枚 ZP-91 校准片。"
+    ],
+    "matched_fact_count": 2,
+    "expected_fact_count": 2,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 20,
+        "chunk_index": 0,
+        "text": "云岬智造虚构演示资料：新品雾桥模块说明 MB-2026。所有编号为合成。\n\n雾桥 MB-A17 的滤芯更换周期为 73 个运行小时。更换后执行零点校验。\n\n雾桥 MB-C29 每个模块需要 7 枚 ZP-91 校准片。",
+        "text_sha256": "ffe2a1b4686076831f4c85a6d54f198ffedde59adf870890fc7237f3e43e634b"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 17,
+        "source": "<isolated-upload>/56548835-a120-4a2d-8552-9902374668db_b_product.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 570
+  },
+  {
+    "group": "B",
+    "stable_source_id": "B/b_maintenance.txt",
+    "manifest_path": "b_maintenance.txt",
+    "file": "b_maintenance.txt",
+    "upload_name": "b_maintenance.txt",
+    "sha256": "8b56788b58040a67d017615bbab54574be665a2a18bf51d15e431808647be20a",
+    "bytes": 248,
+    "format": ".txt",
+    "http": 200,
+    "doc_id": 18,
+    "uploaded_path": "java-uploads\\f547ee41-ce1c-4147-ada9-d3955019e525_b_maintenance.txt",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 21,
+    "matched_facts": [
+      "ZP-91 校准片装箱规格：每盒 11 枚；可拆盒按枚取用。",
+      "星盘压机 SP-X64 显示故障码 MX-614 时，表示回油滤网堵塞；先更换回油滤网，再复位。"
+    ],
+    "matched_fact_count": 2,
+    "expected_fact_count": 2,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 21,
+        "chunk_index": 0,
+        "text": "云岬智造虚构演示资料：维护规程 MT-2026。\n\nZP-91 校准片装箱规格：每盒 11 枚；可拆盒按枚取用。\n\n星盘压机 SP-X64 显示故障码 MX-614 时，表示回油滤网堵塞；先更换回油滤网，再复位。",
+        "text_sha256": "fc8142eaaaef36f08f0be483ef40a9b55e516fa233a39c643e4845685a4de688"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 18,
+        "source": "<isolated-upload>/f547ee41-ce1c-4147-ada9-d3955019e525_b_maintenance.txt",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 599
+  },
+  {
+    "group": "B",
+    "stable_source_id": "B/b_quality_table.docx",
+    "manifest_path": "b_quality_table.docx",
+    "file": "b_quality_table.docx",
+    "upload_name": "b_quality_table.docx",
+    "sha256": "19c2d1ba842c497a5879128e046628b63b39b37ccda51386395b39a1ad3d1611",
+    "bytes": 37076,
+    "format": ".docx",
+    "http": 200,
+    "doc_id": 19,
+    "uploaded_path": "java-uploads\\7d8f367e-fcda-4111-bd99-64cea6a2ad56_b_quality_table.docx",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 22,
+    "matched_facts": [
+      "表1 采样指标。列依次为型号、抽检件数、允收缺陷件数。",
+      "表2 工位排班。列依次为工位、每班件数、班次数。"
+    ],
+    "matched_fact_count": 2,
+    "expected_fact_count": 9,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 22,
+        "chunk_index": 0,
+        "text": "云岬智造虚构演示资料：质检台账，批次方案 QC-T26。\n\n表1 采样指标。列依次为型号、抽检件数、允收缺陷件数。\n\n型号\n\n抽检件数\n\n允收缺陷件数\n\n炬轮 JL-Q31\n\n27\n\n2\n\n炬轮 JL-Q32\n\n43\n\n3\n\n炬轮 JL-Q33\n\n59\n\n4\n\n表2 工位排班。列依次为工位、每班件数、班次数。\n\n工位\n\n每班件数\n\n班次数\n\n检验站 AX-51\n\n34\n\n3\n\n检验站 AX-52\n\n26\n\n2",
+        "text_sha256": "a3ca8135841fb2b7f81ff040718817520764628437940723037b22ea93d92644"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 19,
+        "source": "<isolated-upload>/7d8f367e-fcda-4111-bd99-64cea6a2ad56_b_quality_table.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 644
+  },
+  {
+    "group": "B",
+    "stable_source_id": "B/b_factory_test.pdf",
+    "manifest_path": "b_factory_test.pdf",
+    "file": "b_factory_test.pdf",
+    "upload_name": "b_factory_test.pdf",
+    "sha256": "665401c20848643b421f143a61a91fef4e2a47c8063724d1e0ce04808d90c080",
+    "bytes": 1092,
+    "format": ".pdf",
+    "http": 200,
+    "doc_id": 20,
+    "uploaded_path": "java-uploads\\222bdb98-d702-419f-8373-fc22db634d8b_b_factory_test.pdf",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 24,
+    "matched_facts": [
+      "Page 1: Test cell PX-771 must stabilize for 19 seconds before laser alignment.",
+      "Page 2: The PX-771 laser alignment tolerance is 0.37 mm."
+    ],
+    "matched_fact_count": 2,
+    "expected_fact_count": 2,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 23,
+        "chunk_index": 0,
+        "text": "FICTIONAL CLOUDCAPE FACTORY TEST MANUAL. TEST-P9.\n\nPage 1: Test cell PX-771 must stabilize for 19 seconds before laser alignment.",
+        "text_sha256": "351d087d29b0ff5ad6736c0a15bd6c7f7d9719ce7e8e1bf07245ece54dc7dada"
+      },
+      {
+        "id": 24,
+        "chunk_index": 0,
+        "text": "FICTIONAL CLOUDCAPE FACTORY TEST MANUAL. TEST-P9.\n\nPage 2: The PX-771 laser alignment tolerance is 0.37 mm.",
+        "text_sha256": "e7b3f444d11e5454ec421d65621bf64a003f6d57f6bbf4f272ad98fa87a461ac"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 20,
+        "source": "<isolated-upload>/222bdb98-d702-419f-8373-fc22db634d8b_b_factory_test.pdf",
+        "page": 0,
+        "page_label": "1",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": 20,
+        "source": "<isolated-upload>/222bdb98-d702-419f-8373-fc22db634d8b_b_factory_test.pdf",
+        "page": 1,
+        "page_label": "2",
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 604
+  },
+  {
+    "group": "B",
+    "stable_source_id": "B/b_versions.md",
+    "manifest_path": "b_versions.md",
+    "file": "b_versions.md",
+    "upload_name": "b_versions.md",
+    "sha256": "24e91c760f1d4821c7d011e69d8f9baad37c9a435c4626028a3267aa79c9f06f",
+    "bytes": 286,
+    "format": ".md",
+    "http": 200,
+    "doc_id": 21,
+    "uploaded_path": "java-uploads\\97069b7e-8726-46e0-9085-cd25a1beba4f_b_versions.md",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 25,
+    "matched_facts": [
+      "镜轴 JA-52 旧规程 MA-1.4：有效期至 2026-04-14（含当天），润滑剂补注量 18 毫升。",
+      "镜轴 JA-52 新规程 MA-2.7：从 2026-04-15 起生效，替代 MA-1.4；润滑剂补注量 31 毫升。"
+    ],
+    "matched_fact_count": 2,
+    "expected_fact_count": 2,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 25,
+        "chunk_index": 0,
+        "text": "云岬智造虚构演示资料：镜轴维护规程版本历史。\n\n镜轴 JA-52 旧规程 MA-1.4：有效期至 2026-04-14（含当天），润滑剂补注量 18 毫升。\n\n镜轴 JA-52 新规程 MA-2.7：从 2026-04-15 起生效，替代 MA-1.4；润滑剂补注量 31 毫升。",
+        "text_sha256": "2f006829b52cadeb012ae3eb606701ea691d0b66abd5e5638b2233dd03bc22d8"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 21,
+        "source": "<isolated-upload>/97069b7e-8726-46e0-9085-cd25a1beba4f_b_versions.md",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 547
+  },
+  {
+    "group": "B",
+    "stable_source_id": "B/b_facility.txt",
+    "manifest_path": "b_facility.txt",
+    "file": "b_facility.txt",
+    "upload_name": "b_facility.txt",
+    "sha256": "4dbff33664fd568c571cfa815dbdddadbf0c3a0b924fd787bc32afd928830520",
+    "bytes": 577,
+    "format": ".txt",
+    "http": 200,
+    "doc_id": 22,
+    "uploaded_path": "java-uploads\\6053aa50-8f3d-4ccf-af1b-ae3beb950cba_b_facility.txt",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 26,
+    "matched_facts": [
+      "北鹭机房冷却回路 BL-R83 的日常压差检查阈值为 17 千帕；达到阈值须登记设施巡检单。",
+      "北鹭机房备用电池 BL-C44 旧版 FS-1.6 有效至 2026-06-09（含）；巡检间隔 29 天。",
+      "北鹭机房备用电池 BL-C44 新版 FS-2.9 于 2026-06-10 起替代 FS-1.6；巡检间隔 13 天。",
+      "北鹭机房风量校准计划：BL-F82 每组 23 个测点，共 4 组，重复测点为 0 个。",
+      "北鹭机房独立校准计划不含风机采购报价。"
+    ],
+    "matched_fact_count": 5,
+    "expected_fact_count": 5,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 26,
+        "chunk_index": 0,
+        "text": "云岬智造虚构演示资料：北鹭机房设施记录（仅测试留出组）。\n\n北鹭机房冷却回路 BL-R83 的日常压差检查阈值为 17 千帕；达到阈值须登记设施巡检单。\n\n北鹭机房备用电池 BL-C44 旧版 FS-1.6 有效至 2026-06-09（含）；巡检间隔 29 天。\n\n北鹭机房备用电池 BL-C44 新版 FS-2.9 于 2026-06-10 起替代 FS-1.6；巡检间隔 13 天。\n\n北鹭机房风量校准计划：BL-F82 每组 23 个测点，共 4 组，重复测点为 0 个。\n\n北鹭机房独立校准计划不含风机采购报价。",
+        "text_sha256": "554954d03107a2988719d1fdfd24b6c92f57c0da372806be5834b1dfed355923"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 22,
+        "source": "<isolated-upload>/6053aa50-8f3d-4ccf-af1b-ae3beb950cba_b_facility.txt",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 540
+  },
+  {
+    "group": "B",
+    "stable_source_id": "B/b_ocr_label.png",
+    "manifest_path": "b_ocr_label.png",
+    "file": "b_ocr_label.png",
+    "upload_name": "b_ocr_label.png",
+    "sha256": "33aa3f34d4389711ded89b732ea4fde948c4c496ac49a5709bd3b925849b08f6",
+    "bytes": 37953,
+    "format": ".png",
+    "http": 200,
+    "doc_id": 23,
+    "uploaded_path": "java-uploads\\88243cb9-8052-46d0-ad36-c37a5a504c2f_b_ocr_label.png",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "PROCESSING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 1,
+    "vector_chunks": 1,
+    "vector_total": 27,
+    "matched_facts": [
+      "ASSET ZQ-8197",
+      "FILTER LOT KX-3742",
+      "CHECK LIMIT 86 kPa"
+    ],
+    "matched_fact_count": 3,
+    "expected_fact_count": 3,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 27,
+        "chunk_index": 0,
+        "text": "FICTIONAL CLOUDCAPE LABEL\nASSET ZQ-8197\nFILTER LOT KX-3742\n\nCHECK LIMIT 86 kPa",
+        "text_sha256": "2f3c888f1a9ec9d459e791609fc9418058316fdad63b9d027a8a7369ab9ac34f"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 23,
+        "source": "<isolated-upload>/88243cb9-8052-46d0-ad36-c37a5a504c2f_b_ocr_label.png",
+        "page": 1,
+        "page_label": null,
+        "chunk_index": null
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 1055
+  },
+  {
+    "group": "P3",
+    "stable_source_id": "P3/p3_inventory.csv",
+    "manifest_path": "p3_inventory.csv",
+    "file": "p3_inventory.csv",
+    "upload_name": "p3_inventory.csv",
+    "sha256": "d1b021cd1c98a7a1ddd95237b72f09a983b7b2d956c823bb22647dc01cc7b986",
+    "bytes": 141,
+    "format": ".csv",
+    "http": 200,
+    "doc_id": 24,
+    "uploaded_path": "java-uploads\\3a636ce2-a759-4e6d-a8a5-992c97b9f40a_p3_inventory.csv",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 29,
+    "matched_facts": [
+      "East, wing",
+      "17",
+      "West",
+      "29"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 28,
+        "chunk_index": 0,
+        "text": "CSV row 1\nasset_code: CC-P3-CSV-41\nzone: East, wing\nretention_days: 17\nnotes: First line\nSecond line",
+        "text_sha256": "34480bc287f0ffec5cee422ab73ae9c34ce9fc89a3da05b1ce64dd040f7e6c25"
+      },
+      {
+        "id": 29,
+        "chunk_index": 1,
+        "text": "CSV row 2\nasset_code: CC-P3-CSV-42\nzone: West wing\nretention_days: 29\nnotes: Normal inspection",
+        "text_sha256": "2032cda027a07c45cdb0f8611dc4acf34a06324021a1e63ece524e7fe5588119"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 24,
+        "source": "<isolated-upload>/3a636ce2-a759-4e6d-a8a5-992c97b9f40a_p3_inventory.csv",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      },
+      {
+        "doc_id": 24,
+        "source": "<isolated-upload>/3a636ce2-a759-4e6d-a8a5-992c97b9f40a_p3_inventory.csv",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 1
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 572
+  },
+  {
+    "group": "P3",
+    "stable_source_id": "P3/p3_quality.docx",
+    "manifest_path": "p3_quality.docx",
+    "file": "p3_quality.docx",
+    "upload_name": "p3_quality.docx",
+    "sha256": "877b66cb9509cb0a0c866c535b2fff39100a639351dabbd1323899b2e344ffc3",
+    "bytes": 36898,
+    "format": ".docx",
+    "http": 200,
+    "doc_id": 25,
+    "uploaded_path": "java-uploads\\9fec4f55-554d-4f0a-9ac8-ff3d6b045c7c_p3_quality.docx",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 5,
+    "vector_chunks": 5,
+    "vector_total": 34,
+    "matched_facts": [
+      "North",
+      "South"
+    ],
+    "matched_fact_count": 2,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 30,
+        "chunk_index": 0,
+        "text": "P3 synthetic quality dispatch",
+        "text_sha256": "ddfd5e6931af8e307f85de0307bd34b62012db19c6ac3435e75cffed6d8fd633"
+      },
+      {
+        "id": 31,
+        "chunk_index": 1,
+        "text": "Table effective version CC-P3-DOCX-10.",
+        "text_sha256": "43c0d08f9dacb71620703fe34d3db69a5735e1e57d36bcc70b0b7223961518a9"
+      },
+      {
+        "id": 32,
+        "chunk_index": 2,
+        "text": "Table 1 row 1\ndispatch_code: CC-P3-DOCX-41\ninspection_minutes: 12\nsample_count: 4\nresponsible_team: North desk",
+        "text_sha256": "ea6eb0af9fb737dac6051645b760d566f79698d3320dc5024b644c17097fbac4"
+      },
+      {
+        "id": 33,
+        "chunk_index": 3,
+        "text": "Table 1 row 2\ndispatch_code: CC-P3-DOCX-42\ninspection_minutes: 35\nsample_count: 9\nresponsible_team: South desk",
+        "text_sha256": "4a4787d4734a9427a8fc35eb1e07972dfe59d8fc1b8f7bc9b2c47b5cb8674626"
+      },
+      {
+        "id": 34,
+        "chunk_index": 4,
+        "text": "Post-table approval CC-P3-DOCX-99.",
+        "text_sha256": "8e4f3828801ec405823f50ea9bfb6c97063f56b3a20ae0c666754f8611f09858"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 25,
+        "source": "<isolated-upload>/9fec4f55-554d-4f0a-9ac8-ff3d6b045c7c_p3_quality.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 0
+      },
+      {
+        "doc_id": 25,
+        "source": "<isolated-upload>/9fec4f55-554d-4f0a-9ac8-ff3d6b045c7c_p3_quality.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 1
+      },
+      {
+        "doc_id": 25,
+        "source": "<isolated-upload>/9fec4f55-554d-4f0a-9ac8-ff3d6b045c7c_p3_quality.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 2
+      },
+      {
+        "doc_id": 25,
+        "source": "<isolated-upload>/9fec4f55-554d-4f0a-9ac8-ff3d6b045c7c_p3_quality.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 3
+      },
+      {
+        "doc_id": 25,
+        "source": "<isolated-upload>/9fec4f55-554d-4f0a-9ac8-ff3d6b045c7c_p3_quality.docx",
+        "page": null,
+        "page_label": null,
+        "chunk_index": 4
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 555
+  },
+  {
+    "group": "P3",
+    "stable_source_id": "P3/p3_mixed.pdf",
+    "manifest_path": "p3_mixed.pdf",
+    "file": "p3_mixed.pdf",
+    "upload_name": "p3_mixed.pdf",
+    "sha256": "9a4c9dd9ae8e34a8b538f71f207cff339bd029b735bfd62a3bfe9ac039632f1e",
+    "bytes": 29241,
+    "format": ".pdf",
+    "http": 200,
+    "doc_id": 26,
+    "uploaded_path": "java-uploads\\12d987b9-7b2b-448a-8fc3-8bf596e12eb6_p3_mixed.pdf",
+    "terminal_status": "COMPLETED",
+    "status_sequence": [
+      "PENDING",
+      "PROCESSING",
+      "COMPLETED"
+    ],
+    "sql_chunks": 2,
+    "vector_chunks": 2,
+    "vector_total": 36,
+    "matched_facts": [
+      "CC-P3-PDF-41",
+      "18 days",
+      "CC-P3-PDF-42",
+      "37 days"
+    ],
+    "matched_fact_count": 4,
+    "expected_fact_count": 4,
+    "error_class": "",
+    "parsed_chunks": [
+      {
+        "id": 35,
+        "chunk_index": 0,
+        "text": "CC-P3-PDF-41 Retention 18 days",
+        "text_sha256": "f460a90a225d36cc70e08f86065855c3c9714a5d19e35f9bca6b1093eabc950c"
+      },
+      {
+        "id": 36,
+        "chunk_index": 1,
+        "text": "CC-P3-PDF-42\nRetention 37 days",
+        "text_sha256": "a762b4f78bd0ea9f72a865d5dbe8a2a6fc55e4367861b6af488ad8ec3bb986cc"
+      }
+    ],
+    "vector_metadata": [
+      {
+        "doc_id": 26,
+        "source": "<isolated-upload>/12d987b9-7b2b-448a-8fc3-8bf596e12eb6_p3_mixed.pdf",
+        "page": 0,
+        "page_label": null,
+        "chunk_index": 0
+      },
+      {
+        "doc_id": 26,
+        "source": "<isolated-upload>/12d987b9-7b2b-448a-8fc3-8bf596e12eb6_p3_mixed.pdf",
+        "page": 1,
+        "page_label": null,
+        "chunk_index": 1
+      }
+    ],
+    "outcome": "parsed_indexed",
+    "elapsed_ms": 1587
+  }
+]

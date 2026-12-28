@@ -82,7 +82,7 @@ class RouterAgent:
             执行结果
         """
         _t0 = time.time()
-        task_type = self.classify_task(input_text, is_admin)
+        task_type = self._enforce_role(self.classify_task(input_text, is_admin), is_admin)
         logger.info(f"[RouterAgent] Routing to: {task_type.value} for input: {input_text[:50]}...")
         self._publish_intent_event(task_type, input_text,
                                    duration_ms=int((time.time() - _t0) * 1000))
@@ -148,7 +148,7 @@ class RouterAgent:
             JSON格式的事件流
         """
         _t0 = time.time()
-        task_type = self.classify_task(input_text, is_admin)
+        task_type = self._enforce_role(self.classify_task(input_text, is_admin), is_admin)
         logger.info(f"[RouterAgent] Streaming route to: {task_type.value}")
         self._publish_intent_event(task_type, input_text,
                                    duration_ms=int((time.time() - _t0) * 1000))
@@ -218,6 +218,15 @@ class RouterAgent:
                 "content": str(e)
             })
 
+    @staticmethod
+    def _enforce_role(task_type: TaskType, is_admin: bool) -> TaskType:
+        """Intent classification is not authorization. Only the trusted admin entry may route here."""
+        if is_admin is not True and task_type in (
+                TaskType.ADMIN_COPILOT, TaskType.KNOWLEDGE_INSPECTION):
+            logger.warning("[RouterAgent] Privileged intent rejected for ordinary request")
+            return TaskType.KNOWLEDGE_QA
+        return task_type
+
     def classify_task(self, input_text: str, is_admin: bool = False) -> TaskType:
         """
         分类任务类型 - 委托给统一分类器
@@ -247,6 +256,11 @@ class RouterAgent:
         }
 
         task_type = intent_to_task.get(result.intent, TaskType.KNOWLEDGE_QA)
+        # Do not route a non-admin to privileged workflows even if LLM or
+        # keyword classification mistakenly selected an admin intent.
+        permitted_task = self._enforce_role(task_type, is_admin)
+        if permitted_task != task_type:
+            return permitted_task
 
         # KNOWLEDGE_QA 进一步判断复杂度，可能升级为 REASONING
         if task_type == TaskType.KNOWLEDGE_QA:

@@ -4,7 +4,7 @@ from fastapi.responses import StreamingResponse
 from starlette.concurrency import iterate_in_threadpool
 from pydantic import BaseModel
 from core.parser import DocumentParser
-from core.upload_contract import document_extension, usable_documents, UnsupportedDocument, EmptyDocument
+from core.upload_contract import document_extension, usable_documents, UnsupportedDocument, EmptyDocument, DocumentLimit
 from core.vector_store import vector_store
 from core.llm import LLMService
 from core.mysql_client import mysql_client
@@ -17,6 +17,7 @@ import time
 import uuid
 from core.events import EventBus, Event
 from core.run_context import set_run_id
+from core.provider_telemetry import begin_run, finish_run
 
 
 # 配置结构化日志
@@ -232,6 +233,8 @@ async def parse_document(request: ParseRequest):
         return {"status": "success", "chunks_count": len(chunks)}
     except UnsupportedDocument:
         raise HTTPException(status_code=415, detail="不支持的文档格式") from None
+    except DocumentLimit:
+        raise HTTPException(status_code=413, detail="Document resource limit exceeded") from None
     except EmptyDocument:
         raise HTTPException(status_code=422, detail="文件无可索引文本或 OCR 失败") from None
     except HTTPException as e:
@@ -270,6 +273,9 @@ async def ask_question(request: ChatRequest):
     event_bus = EventBus()
 
     start_time = time.time()
+    metrics_started = time.perf_counter()
+    metrics_route, metrics_status = "unknown", "FAILED"
+    begin_run(run_id)
     try:
         logger.info(f"Received question: {request.question}, username: {request.username}, is_admin: {request.is_admin}")
         event_bus.publish(Event(
@@ -291,6 +297,7 @@ async def ask_question(request: ChatRequest):
             logger.info(f"Answering identity question for user: {request.username}")
             answer = f"你是 {request.username}，是本系统的注册用户。"
             response = {"answer": answer, "sources": [], "task_type": "chitchat"}
+            metrics_status = "COMPLETED"
         else:
             # 使用 RouterAgent 进行任务路由
             result = router_agent.route(
@@ -303,6 +310,7 @@ async def ask_question(request: ChatRequest):
                 is_admin=request.is_admin
             )
             
+            metrics_status = "FAILED" if result.get("error") else "COMPLETED"
             # 构建响应
             response = {
                 "answer": result.get("answer", ""),
@@ -325,15 +333,21 @@ async def ask_question(request: ChatRequest):
             })
         )
 
-        event_bus.publish(Event(
-            event_type="run_completed", run_id=run_id,
-            data={"output": response.get("answer", ""),
-                  "task_type": response.get("task_type", "unknown"),
-                  "total_ms": process_time},
-        ))
+        if metrics_status == "COMPLETED":
+            event_bus.publish(Event(
+                event_type="run_completed", run_id=run_id,
+                data={"output": response.get("answer", ""),
+                      "task_type": response.get("task_type", "unknown"),
+                      "total_ms": process_time},
+            ))
+        else:
+            event_bus.publish(Event(event_type="run_failed", run_id=run_id,
+                                    data={"error": "问答未成功完成", "total_ms": process_time}))
 
+        metrics_route = response.get('task_type', 'unknown')
         return response
     except HTTPException as e:
+        metrics_status = "FAILED"
         process_time = time.time() - start_time
         logger.info(
             json.dumps({
@@ -349,6 +363,7 @@ async def ask_question(request: ChatRequest):
         ))
         raise
     except Exception as e:
+        metrics_status = "FAILED"
         process_time = time.time() - start_time
         logger.error(f"Error processing question: {str(e)}")
         event_bus.publish(Event(
@@ -365,6 +380,8 @@ async def ask_question(request: ChatRequest):
         )
         # 不返回具体错误信息，避免泄露内部实现细节
         raise HTTPException(status_code=500, detail="问答处理失败")
+    finally:
+        finish_run(run_id, metrics_route, False, metrics_status, metrics_started)
 
 @router.post("/ask/stream")
 async def ask_question_stream(request: ChatRequest):
@@ -372,11 +389,15 @@ async def ask_question_stream(request: ChatRequest):
     流式问答接口 (Server-Sent Events) - 使用 RouterAgent
     """
     start_time = time.time()
+    metrics_started = time.perf_counter()
     run_id = str(uuid.uuid4())
     set_run_id(run_id)  # 流式链路同样绑定 run_id，评估事件才能落到本次运行
     event_bus = EventBus()
 
     async def event_generator():
+        metrics_route, metrics_status = "unknown", "CANCELLED"
+        first_token_at, end_count = None, 0
+        begin_run(run_id)
         try:
             logger.info(f"Streaming question: {request.question}, username: {request.username}, is_admin: {request.is_admin}")
 
@@ -399,9 +420,13 @@ async def ask_question_stream(request: ChatRequest):
                 logger.info(f"Streaming identity answer for user: {request.username}")
                 answer = f"你是 {request.username}，是本系统的注册用户。"
                 # 流式返回身份回答
+                metrics_route = "chitchat"
                 for char in answer:
+                    if first_token_at is None and char.strip(): first_token_at = time.perf_counter()
                     yield f"data: {json.dumps({'type': 'token', 'content': char})}\n\n"
                 yield f"data: {json.dumps({'type': 'end', 'content': answer, 'task_type': 'chitchat'})}\n\n"
+                end_count = 1
+                metrics_status = "COMPLETED"
                 # 补 run_completed: 该分支此前直接 return, 会让 agent_run 永远停在 RUNNING
                 event_bus.publish(Event(
                     event_type="run_completed", run_id=run_id,
@@ -435,11 +460,15 @@ async def ask_question_stream(request: ChatRequest):
                 try:
                     _evt = json.loads(event_data)
                     _type = _evt.get("type")
+                    if _type == "routed":
+                        metrics_route = _evt.get("task_type", "unknown")
                     if _type == "token":
+                        if first_token_at is None and str(_evt.get("content") or "").strip(): first_token_at = time.perf_counter()
                         answer_parts.append(_evt.get("content") or "")
                     elif _type == "error":
                         stream_error = str(_evt.get("content") or "流式问答失败")[:500]
                     elif _type == "end":
+                        end_count += 1
                         # end 携带完整回答(可能是字符串或 {answer, sources, task_type}), 以其为准
                         _c = _evt.get("content")
                         if isinstance(_c, str):
@@ -459,11 +488,12 @@ async def ask_question_stream(request: ChatRequest):
                     "process_time": process_time
                 })
             )
-            if stream_error is not None:
+            metrics_status = "COMPLETED" if stream_error is None and end_count == 1 else "FAILED"
+            if metrics_status != "COMPLETED":
                 # SSE 已发出 error，HTTP 状态无法再改；运行记录不能误标 COMPLETED。
                 event_bus.publish(Event(
                     event_type="run_failed", run_id=run_id,
-                    data={"error": stream_error, "total_ms": process_time},
+                    data={"error": stream_error or "流式问答未完整结束", "total_ms": process_time},
                 ))
             else:
                 event_bus.publish(Event(
@@ -473,6 +503,7 @@ async def ask_question_stream(request: ChatRequest):
                 ))
 
         except Exception as e:
+            metrics_status = "FAILED"
             process_time = time.time() - start_time
             logger.error(f"Error in streaming question: {str(e)}")
             event_bus.publish(Event(
@@ -488,6 +519,12 @@ async def ask_question_stream(request: ChatRequest):
                 })
             )
             yield f"data: {json.dumps({'type': 'error', 'content': '流式问答处理失败'})}\n\n"
+
+        finally:
+            if metrics_status == "CANCELLED":
+                event_bus.publish(Event(event_type="run_failed", run_id=run_id,
+                                        data={"error": "流式问答已中断"}))
+            finish_run(run_id, metrics_route, True, metrics_status, metrics_started, first_token_at, end_count == 1)
 
     return StreamingResponse(
         event_generator(),

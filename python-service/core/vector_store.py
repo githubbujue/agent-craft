@@ -6,6 +6,7 @@ from langchain_community.embeddings import DashScopeEmbeddings, HuggingFaceEmbed
 from langchain_core.documents import Document
 from core.reranker import create_reranker, BaseReranker
 from core.config import config
+from core.provider_telemetry import EmbeddingUsageClient
 
 # pymilvus 和 Milvus 是可选依赖，仅在使用 Milvus 时需要
 try:
@@ -55,6 +56,8 @@ class VectorStoreManager:
                     model="text-embedding-v1",
                     dashscope_api_key=api_key
                 )
+                if getattr(self.embeddings, "client", None) is not None:
+                    self.embeddings.client = EmbeddingUsageClient(self.embeddings.client, self.embeddings.model)
             else:
                 config.logger.warning("DASHSCOPE_API_KEY not found. Falling back to local HuggingFace Embeddings.")
                 self.embeddings = HuggingFaceEmbeddings(model_name=config.LOCAL_EMBEDDING_MODEL)

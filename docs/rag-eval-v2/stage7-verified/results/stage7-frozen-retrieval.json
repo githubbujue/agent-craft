@@ -1,0 +1,193 @@
+{
+  "chosen": {
+    "query_mode": "routed",
+    "method": "vector",
+    "threshold": 0.4,
+    "top_k": 10
+  },
+  "plan_sha256": "1c7e43bb07694a5fa2f495626b709868c243121ea8eb3cb2704f59ff43d1080f",
+  "dataset_sha256": "560b859f8f2653f160c501ffc12bf09149a09ac7609a8f4f5366b00461059438",
+  "corpus_seal": "5d2b1a27a34ad1ee79746039e7e84b1330ea4979739160c408ca157cabea9cb2",
+  "selection": {
+    "routed_baseline_negative_fp": 0.8333333333333334,
+    "direct_grid": [
+      {
+        "threshold": 0.35,
+        "top_k": 3,
+        "recall": 0.8214285714285714,
+        "literal_evidence_recall": 0.8253968253968254,
+        "mrr": 0.8095238095238095,
+        "negative_fp": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "top_k": 5,
+        "recall": 0.8333333333333334,
+        "literal_evidence_recall": 0.8333333333333334,
+        "mrr": 0.8095238095238095,
+        "negative_fp": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "top_k": 10,
+        "recall": 0.8571428571428571,
+        "literal_evidence_recall": 0.8571428571428571,
+        "mrr": 0.8134920634920636,
+        "negative_fp": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "top_k": 3,
+        "recall": 0.7380952380952381,
+        "literal_evidence_recall": 0.7182539682539681,
+        "mrr": 0.7857142857142857,
+        "negative_fp": 0.8333333333333334
+      },
+      {
+        "threshold": 0.4,
+        "top_k": 5,
+        "recall": 0.75,
+        "literal_evidence_recall": 0.7261904761904762,
+        "mrr": 0.7857142857142857,
+        "negative_fp": 0.8333333333333334
+      },
+      {
+        "threshold": 0.4,
+        "top_k": 10,
+        "recall": 0.7738095238095238,
+        "literal_evidence_recall": 0.75,
+        "mrr": 0.7896825396825398,
+        "negative_fp": 0.8333333333333334
+      },
+      {
+        "threshold": 0.45,
+        "top_k": 3,
+        "recall": 0.6904761904761905,
+        "literal_evidence_recall": 0.6944444444444444,
+        "mrr": 0.7380952380952381,
+        "negative_fp": 0.8333333333333334
+      },
+      {
+        "threshold": 0.45,
+        "top_k": 5,
+        "recall": 0.7023809523809523,
+        "literal_evidence_recall": 0.7023809523809523,
+        "mrr": 0.7380952380952381,
+        "negative_fp": 0.8333333333333334
+      },
+      {
+        "threshold": 0.45,
+        "top_k": 10,
+        "recall": 0.7023809523809523,
+        "literal_evidence_recall": 0.7023809523809523,
+        "mrr": 0.7380952380952381,
+        "negative_fp": 0.8333333333333334
+      }
+    ],
+    "routed_grid": [
+      {
+        "threshold": 0.35,
+        "top_k": 3,
+        "recall": 0.8690476190476191,
+        "literal_evidence_recall": 0.8730158730158729,
+        "mrr": 0.8571428571428571,
+        "negative_fp": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.35,
+        "top_k": 5,
+        "recall": 0.8809523809523809,
+        "literal_evidence_recall": 0.8809523809523809,
+        "mrr": 0.8571428571428571,
+        "negative_fp": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.35,
+        "top_k": 10,
+        "recall": 0.9047619047619048,
+        "literal_evidence_recall": 0.9047619047619048,
+        "mrr": 0.8611111111111113,
+        "negative_fp": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.4,
+        "top_k": 3,
+        "recall": 0.7857142857142857,
+        "literal_evidence_recall": 0.7658730158730158,
+        "mrr": 0.8333333333333334,
+        "negative_fp": 0.8333333333333334,
+        "eligible": true
+      },
+      {
+        "threshold": 0.4,
+        "top_k": 5,
+        "recall": 0.7976190476190477,
+        "literal_evidence_recall": 0.7738095238095238,
+        "mrr": 0.8333333333333334,
+        "negative_fp": 0.8333333333333334,
+        "eligible": true
+      },
+      {
+        "threshold": 0.4,
+        "top_k": 10,
+        "recall": 0.8214285714285714,
+        "literal_evidence_recall": 0.7976190476190477,
+        "mrr": 0.8373015873015874,
+        "negative_fp": 0.8333333333333334,
+        "eligible": true
+      },
+      {
+        "threshold": 0.45,
+        "top_k": 3,
+        "recall": 0.7619047619047619,
+        "literal_evidence_recall": 0.7658730158730158,
+        "mrr": 0.8095238095238095,
+        "negative_fp": 0.8333333333333334,
+        "eligible": true
+      },
+      {
+        "threshold": 0.45,
+        "top_k": 5,
+        "recall": 0.7738095238095238,
+        "literal_evidence_recall": 0.7738095238095238,
+        "mrr": 0.8095238095238095,
+        "negative_fp": 0.8333333333333334,
+        "eligible": true
+      },
+      {
+        "threshold": 0.45,
+        "top_k": 10,
+        "recall": 0.7738095238095238,
+        "literal_evidence_recall": 0.7738095238095238,
+        "mrr": 0.8095238095238095,
+        "negative_fp": 0.8333333333333334,
+        "eligible": true
+      }
+    ]
+  },
+  "dev_results_sha256": "bbb28559c170860a70449acc1b761f5afb335eed6db469dc56997503cefdad66",
+  "embedding_model": "dashscope",
+  "local_embedding_model": "BAAI/bge-small-zh-v1.5",
+  "llm_model": "deepseek-flash",
+  "spec": {
+    "score": "production normalized float32 cosine; raw threshold >=; topK counts chunks then deduplicate document rank",
+    "candidate_cap": "direct k, rerank 3*k (9/15/30); lexical union 3*k",
+    "thresholds": [
+      0.35,
+      0.4,
+      0.45
+    ],
+    "topk": [
+      3,
+      5,
+      10
+    ],
+    "simple": "production SimpleReranker character Jaccard+coverage",
+    "bm25": "unicode alnum unigram+bigram; k1=1.2,b=.75; RRF k=60; lexical union vector candidates",
+    "no_answer": "any retrieved document = negative-evidence false positive, not an answer error",
+    "objective": "dev actual routed L1 direct cosine/L2 actual rewrite simple require negative nonempty <= routed baseline; max mean recall then literal evidence recall then MRR, fewer no-answer hits, lower k, higher threshold; oracle/hybrid/forced rewrite diagnostic only"
+  }
+}

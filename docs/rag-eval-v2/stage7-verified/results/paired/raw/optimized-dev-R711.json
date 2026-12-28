@@ -1,0 +1,150 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L2",
+  "first_token_ms": 2574.7,
+  "end_ms": 3014.1,
+  "elapsed_ms": 3030.5,
+  "delta_events": 99,
+  "answer": "根据知识库（《云岬智造 合同审查手册 LC-2026.3》版本有效性 A04），2026-11-15 以前签署的合同适用旧版归档期限：签署后 **10 个工作日**。\n\n你问题中提到的 2026年11月20日属于新版生效（2026-11-15）之后签署，所以适用 6 个工作日；而新版生效之前签署的则适用 10 个工作日。",
+  "answer_chars": 161,
+  "source_files": [
+    "a_03_contract_review.docx",
+    "01_employee_policy.md"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 12,
+      "doc": "<isolated-upload>/53d0ce92-c71c-4f85-86cc-befede62d418_a_03_contract_review.docx",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.6137275099754333,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": 1,
+      "doc": "<isolated-upload>/128453d2-99c8-4ab8-8b7e-317da76d6edb_01_employee_policy.md",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.4089707136154175,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "12",
+    "1"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 18,
+  "qa_log_id": 7,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "36eeca6f-2e57-4609-bb70-bf8a4130ba0e",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "message_count": 2,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 1053,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "rerank_completed",
+        "status": "COMPLETED",
+        "duration_ms": null,
+        "input": "",
+        "output": {
+          "candidates": 2,
+          "kept": 2
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 161,
+        "input": "在2026年11月20日新规生效之前签署的合同，其归档期限是多少？",
+        "output": {
+          "chunk_count": 2,
+          "avg_score": 0.511
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 771,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "chain": "L2",
+          "answer_length": 161,
+          "has_sources": true,
+          "source_count": 2,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "question_rewritten",
+        "status": "COMPLETED",
+        "duration_ms": 893,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "rewritten": "在2026年11月20日新规生效之前签署的合同，其归档期限是多少？"
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "那如果在新版生效之前签的呢？",
+        "output": {
+          "chain": "L2",
+          "chunk_count": 2,
+          "avg_score": 0.511,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到2个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "id": "R711",
+  "arm": "optimized",
+  "split": "dev",
+  "question": "那如果在新版生效之前签的呢？",
+  "context_sha256": "890ba51bfc9b0e99811d5c9f311f5bf0af316a2ba7d4246adc8d2c09e77f98f5",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

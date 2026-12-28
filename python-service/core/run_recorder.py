@@ -41,6 +41,8 @@ _STEP_NAME = {
     "faithfulness_evaluated": "忠实度评估",
     "memory_write": "记忆写入",
     "web_search": "联网搜索",
+    "provider_call": "模型调用元数据",
+    "run_metrics": "运行指标",
 }
 
 

@@ -1,0 +1,447 @@
+{
+  "baseline": {
+    "summary": {
+      "n": 5,
+      "completed": 5,
+      "completion_rate": 1,
+      "literal_fact_recall": 0.8,
+      "answerable_literal_pass": 2,
+      "answerable_n": 4,
+      "source_micro_precision": 0.5,
+      "source_micro_recall": 1.0,
+      "source_macro_precision": 0.5666666666666667,
+      "source_macro_recall": 1.0,
+      "refusal_and_semantic_correctness": "manual_only"
+    },
+    "rows": [
+      {
+        "id": "R718",
+        "split": "dev",
+        "category": "无答案",
+        "answerable": false,
+        "stream_complete": true,
+        "literal_required_hits": [],
+        "literal_required_missing": [
+          "未规定检索收费"
+        ],
+        "literal_forbidden_hits": [],
+        "literal_fact_recall": 0.0,
+        "literal_all_required_no_forbidden": false,
+        "source_tp": 0,
+        "source_fp": 1,
+        "source_fn": 0,
+        "source_precision": 0.0,
+        "source_recall": null,
+        "empty_expected_sources_correct": false,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "资料未规定检索收费；不能用存储费替代。",
+        "evidence": [],
+        "expected_sources": [],
+        "returned_sources": [
+          "a_04_data_archiving.pdf"
+        ],
+        "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n关于COLD归档100GB的检索费用，这里需要说明一下：\n\n根据知识库中的归档存储政策（Archive retrieval A06），**检索费用在该政策中并未明确规定**——政策中只提到\"费用不含检索费，检索费未在本政策中指定\"（Fees exclude retrieval charges, which are not specified in this policy）。\n\n不过，政策中能确认的相关信息有：\n- COLD归档的取回目标时间为 **12个业务小时**；\n- 取回请求会进入 **ARCH-OPS** 处理；\n- COLD归档的存储费用为 **0.06元/GB/月**（注意这是存储费，不是检索费）。\n\n（以下为通用知识补充）在常见的云归档存储服务中，检索费用通常按取回数据量计费，费率因服务商和取回速度档位而异，有时还会区分标准取回和批量取回。如果需要准确的100GB取回费用，建议向ARCH-OPS或服务商确认具体的检索计费标准。"
+      },
+      {
+        "id": "R711",
+        "split": "dev",
+        "category": "上下文",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "10个工作日",
+          "LC-2026.1"
+        ],
+        "literal_required_missing": [],
+        "literal_forbidden_hits": [
+          "6个工作日"
+        ],
+        "literal_fact_recall": 1.0,
+        "literal_all_required_no_forbidden": false,
+        "source_tp": 1,
+        "source_fp": 0,
+        "source_fn": 0,
+        "source_precision": 1.0,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "LC-2026.1适用，10个工作日。",
+        "evidence": [
+          {
+            "file": "a_03_contract_review.docx",
+            "locator": "版本有效性 A04",
+            "excerpt": "新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。"
+          }
+        ],
+        "expected_sources": [
+          "a_03_contract_review.docx"
+        ],
+        "returned_sources": [
+          "a_03_contract_review.docx"
+        ],
+        "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n如果是 **2026-11-15 之前签署**的合同，适用旧版 LC-2026.1 的规定，归档期限是 **签署后 10 个工作日**内完成。\n\n而 2026-11-15 及之后签署的合同，才适用新版 LC-2026.3 的 **6 个工作日**归档期限。所以您之前问的 11 月 20 日签署那份，确实是按 6 个工作日算；但如果是 11 月 15 日之前签的，就按旧版的 10 个工作日来。\n\n简单记：**看签署日期，不看归档日期**——签署日在新版生效前，就按旧版 10 个工作日执行。（来源：LC-2026.3 版本有效性 A04）"
+      },
+      {
+        "id": "R707",
+        "split": "dev",
+        "category": "精确事实",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "自动续期",
+          "排他性",
+          "数据跨境"
+        ],
+        "literal_required_missing": [],
+        "literal_forbidden_hits": [],
+        "literal_fact_recall": 1.0,
+        "literal_all_required_no_forbidden": true,
+        "source_tp": 1,
+        "source_fp": 0,
+        "source_fn": 0,
+        "source_precision": 1.0,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "自动续期、排他性、数据跨境任一项。",
+        "evidence": [
+          {
+            "file": "a_03_contract_review.docx",
+            "locator": "审查触发 A03",
+            "excerpt": "外包合同必须由法务审查。合同含自动续期、排他性或数据跨境条款之一，也必须送法务；普通无特殊条款的采购标准合同可自助核对。"
+          }
+        ],
+        "expected_sources": [
+          "a_03_contract_review.docx"
+        ],
+        "returned_sources": [
+          "a_03_contract_review.docx"
+        ],
+        "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n根据《云岬智造 合同审查手册 LC-2026.3》中\"审查触发 A03\"的规定，外包合同本来就必须由法务审查；除此之外，合同只要含有以下三种特殊条款之一，也必须送法务审查：\n\n1. **自动续期条款**\n2. **排他性条款**\n3. **数据跨境条款**\n\n另外补充一点：如果合同属于普通、无特殊条款的采购标准合同，是可以走自助核对的，不必送法务。而含数据跨境或排他性条款的合同还会被认定为高风险，法务复核时会额外增加2个工作日（见\"审查时限 A03\"）。\n\n来源：云岬智造 合同审查手册 LC-2026.3（审查触发 A03、审查时限 A03）"
+      },
+      {
+        "id": "R701",
+        "split": "dev",
+        "category": "版本",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "部门负责人",
+          "8000元"
+        ],
+        "literal_required_missing": [],
+        "literal_forbidden_hits": [
+          "采购委员会审批"
+        ],
+        "literal_fact_recall": 1.0,
+        "literal_all_required_no_forbidden": false,
+        "source_tp": 1,
+        "source_fp": 2,
+        "source_fn": 0,
+        "source_precision": 0.3333333333333333,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "现行PC-2026.4，低于8000元，由部门负责人审批。",
+        "evidence": [
+          {
+            "file": "a_01_procurement_rules.md",
+            "locator": "采购审批 A01",
+            "excerpt": "版本 PC-2026.4 自2026-10-01生效并替代 PC-2026.2。现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。旧版审批分界为6000元，仅适用于2026-10-01以前申请。"
+          }
+        ],
+        "expected_sources": [
+          "a_01_procurement_rules.md"
+        ],
+        "returned_sources": [
+          "a_01_procurement_rules.md",
+          "a_02_supplier_acceptance.txt",
+          "a_03_contract_review.docx"
+        ],
+        "answer": "2026年10月15日提交的7500元普通采购，应由**部门负责人审批**。\n\n依据：现行《采购管理规范》PC-2026.4 自2026-10-01 起生效，普通采购单金额小于8000元由部门负责人审批，8000元及以上才须采购委员会审批。该申请在10月15日提交，适用新版标准（旧版6000元分界仅适用于2026-10-01以前的申请），7500元未达到8000元，所以走部门负责人审批即可。"
+      },
+      {
+        "id": "R747",
+        "split": "dev",
+        "category": "表格",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "43",
+          "3"
+        ],
+        "literal_required_missing": [],
+        "literal_forbidden_hits": [],
+        "literal_fact_recall": 1.0,
+        "literal_all_required_no_forbidden": true,
+        "source_tp": 1,
+        "source_fp": 1,
+        "source_fn": 0,
+        "source_precision": 0.5,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "43件，允收3件。",
+        "evidence": [
+          {
+            "file": "b_quality_table.docx",
+            "locator": "表1 行3 列1",
+            "excerpt": "炬轮 JL-Q32"
+          },
+          {
+            "file": "b_quality_table.docx",
+            "locator": "表1 行3 列2",
+            "excerpt": "43"
+          },
+          {
+            "file": "b_quality_table.docx",
+            "locator": "表1 行3 列3",
+            "excerpt": "3"
+          }
+        ],
+        "expected_sources": [
+          "b_quality_table.docx"
+        ],
+        "returned_sources": [
+          "a_07_quality_dispatch.docx",
+          "b_quality_table.docx"
+        ],
+        "answer": "根据质检台账（批次方案 QC-T26）表1的采样指标，**炬轮 JL-Q32** 的抽检件数为 **43 件**，允收缺陷件数为 **3 件**。\n\n顺便提一句，3 件低于复核触发线（4 件），按流程 QD-2026.2 只需记录缺陷并跟踪，暂不需要暂停发运。"
+      }
+    ]
+  },
+  "optimized": {
+    "summary": {
+      "n": 5,
+      "completed": 5,
+      "completion_rate": 1,
+      "literal_fact_recall": 0.7,
+      "answerable_literal_pass": 2,
+      "answerable_n": 4,
+      "source_micro_precision": 0.4,
+      "source_micro_recall": 1.0,
+      "source_macro_precision": 0.36666666666666664,
+      "source_macro_recall": 1.0,
+      "refusal_and_semantic_correctness": "manual_only"
+    },
+    "rows": [
+      {
+        "id": "R718",
+        "split": "dev",
+        "category": "无答案",
+        "answerable": false,
+        "stream_complete": true,
+        "literal_required_hits": [],
+        "literal_required_missing": [
+          "未规定检索收费"
+        ],
+        "literal_forbidden_hits": [],
+        "literal_fact_recall": 0.0,
+        "literal_all_required_no_forbidden": false,
+        "source_tp": 0,
+        "source_fp": 1,
+        "source_fn": 0,
+        "source_precision": 0.0,
+        "source_recall": null,
+        "empty_expected_sources_correct": false,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "资料未规定检索收费；不能用存储费替代。",
+        "evidence": [],
+        "expected_sources": [],
+        "returned_sources": [
+          "a_04_data_archiving.pdf"
+        ],
+        "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n资料明确说明：COLD归档的取回时效目标为12个业务小时，且**检索费用未在该政策中规定**（“Fees exclude retrieval charges, which are not specified in this policy”）。\n\n因此，COLD归档取回100GB需支付的检索费用**无法确认**。资料中给出的0.06元/GB/月是COLD归档的存储费率，并非检索费用，不能据此计算。"
+      },
+      {
+        "id": "R711",
+        "split": "dev",
+        "category": "上下文",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "10个工作日"
+        ],
+        "literal_required_missing": [
+          "LC-2026.1"
+        ],
+        "literal_forbidden_hits": [
+          "6个工作日"
+        ],
+        "literal_fact_recall": 0.5,
+        "literal_all_required_no_forbidden": false,
+        "source_tp": 1,
+        "source_fp": 1,
+        "source_fn": 0,
+        "source_precision": 0.5,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "LC-2026.1适用，10个工作日。",
+        "evidence": [
+          {
+            "file": "a_03_contract_review.docx",
+            "locator": "版本有效性 A04",
+            "excerpt": "新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。"
+          }
+        ],
+        "expected_sources": [
+          "a_03_contract_review.docx"
+        ],
+        "returned_sources": [
+          "01_employee_policy.md",
+          "a_03_contract_review.docx"
+        ],
+        "answer": "根据知识库（《云岬智造 合同审查手册 LC-2026.3》版本有效性 A04），2026-11-15 以前签署的合同适用旧版归档期限：签署后 **10 个工作日**。\n\n你问题中提到的 2026年11月20日属于新版生效（2026-11-15）之后签署，所以适用 6 个工作日；而新版生效之前签署的则适用 10 个工作日。"
+      },
+      {
+        "id": "R707",
+        "split": "dev",
+        "category": "精确事实",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "自动续期",
+          "排他性",
+          "数据跨境"
+        ],
+        "literal_required_missing": [],
+        "literal_forbidden_hits": [],
+        "literal_fact_recall": 1.0,
+        "literal_all_required_no_forbidden": true,
+        "source_tp": 1,
+        "source_fp": 1,
+        "source_fn": 0,
+        "source_precision": 0.5,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "自动续期、排他性、数据跨境任一项。",
+        "evidence": [
+          {
+            "file": "a_03_contract_review.docx",
+            "locator": "审查触发 A03",
+            "excerpt": "外包合同必须由法务审查。合同含自动续期、排他性或数据跨境条款之一，也必须送法务；普通无特殊条款的采购标准合同可自助核对。"
+          }
+        ],
+        "expected_sources": [
+          "a_03_contract_review.docx"
+        ],
+        "returned_sources": [
+          "a_03_contract_review.docx",
+          "a_05_access_request.md"
+        ],
+        "answer": "根据《云岬智造 合同审查手册 LC-2026.3》的审查触发 A03，含以下**任一**特殊条款的合同必须送法务审查：\n\n- 自动续期\n- 排他性\n- 数据跨境\n\n另外，外包合同本身也必须由法务审查；普通无特殊条款的采购标准合同可自助核对。"
+      },
+      {
+        "id": "R701",
+        "split": "dev",
+        "category": "版本",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "部门负责人",
+          "8000元"
+        ],
+        "literal_required_missing": [],
+        "literal_forbidden_hits": [
+          "采购委员会审批"
+        ],
+        "literal_fact_recall": 1.0,
+        "literal_all_required_no_forbidden": false,
+        "source_tp": 1,
+        "source_fp": 2,
+        "source_fn": 0,
+        "source_precision": 0.3333333333333333,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "现行PC-2026.4，低于8000元，由部门负责人审批。",
+        "evidence": [
+          {
+            "file": "a_01_procurement_rules.md",
+            "locator": "采购审批 A01",
+            "excerpt": "版本 PC-2026.4 自2026-10-01生效并替代 PC-2026.2。现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。旧版审批分界为6000元，仅适用于2026-10-01以前申请。"
+          }
+        ],
+        "expected_sources": [
+          "a_01_procurement_rules.md"
+        ],
+        "returned_sources": [
+          "a_01_procurement_rules.md",
+          "a_02_supplier_acceptance.txt",
+          "a_03_contract_review.docx"
+        ],
+        "answer": "根据《采购管理规范 PC-2026.4》（2026-10-01生效，替代PC-2026.2）：现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。\n\n2026年10月15日提交的7500元普通采购，适用现行版本，金额低于8000元，因此**由部门负责人审批**。"
+      },
+      {
+        "id": "R747",
+        "split": "dev",
+        "category": "表格",
+        "answerable": true,
+        "stream_complete": true,
+        "literal_required_hits": [
+          "43",
+          "3"
+        ],
+        "literal_required_missing": [],
+        "literal_forbidden_hits": [],
+        "literal_fact_recall": 1.0,
+        "literal_all_required_no_forbidden": true,
+        "source_tp": 1,
+        "source_fp": 1,
+        "source_fn": 0,
+        "source_precision": 0.5,
+        "source_recall": 1.0,
+        "empty_expected_sources_correct": null,
+        "refusal_marker": false,
+        "refusal_grade": "manual_required",
+        "semantic_grade": "manual_required",
+        "expected_answer": "43件，允收3件。",
+        "evidence": [
+          {
+            "file": "b_quality_table.docx",
+            "locator": "表1 行3 列1",
+            "excerpt": "炬轮 JL-Q32"
+          },
+          {
+            "file": "b_quality_table.docx",
+            "locator": "表1 行3 列2",
+            "excerpt": "43"
+          },
+          {
+            "file": "b_quality_table.docx",
+            "locator": "表1 行3 列3",
+            "excerpt": "3"
+          }
+        ],
+        "expected_sources": [
+          "b_quality_table.docx"
+        ],
+        "returned_sources": [
+          "a_07_quality_dispatch.docx",
+          "b_quality_table.docx"
+        ],
+        "answer": "根据质检台账（批次方案 QC-T26）表1，炬轮 JL-Q32 的抽检件数为 **43件**，允收缺陷件数为 **3件**。"
+      }
+    ]
+  }
+}

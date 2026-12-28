@@ -1,0 +1,663 @@
+{
+  "version": "rag-eval-v2",
+  "source_commit": "7211d7543ff8c6d0128b44ee431bf3b375ba4e85",
+  "files": [
+    {
+      "title": "云岬智造 员工制度 CC-HR-2026.2",
+      "format": "Markdown",
+      "blocks": [
+        "虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。",
+        "正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。",
+        "新员工试用期 90 天；入职后 7 个自然日内完成安全培训。",
+        "标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。"
+      ],
+      "bytes": 482,
+      "sha256": "6984ee0173de4ec584cc6131da950ff5a17d49e292c51e77c672d8146fcf003d",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "虚构企业演示数据，非真实公司。生效日期：2026-07-01；制度版本 CC-HR-2026.2。",
+        "正式员工每自然月可申请远程办公 4 天。需在前一工作日 17:00 前提交；紧急情况由直属主管审批。",
+        "新员工试用期 90 天；入职后 7 个自然日内完成安全培训。",
+        "标准工作时间 09:00–18:00；年度培训经费每人 1800 元。差旅请引用《02_travel_expense.docx》。"
+      ],
+      "file": "01_employee_policy.md",
+      "source_set": "legacy"
+    },
+    {
+      "title": "云岬智造 差旅报销规范 FIN-2026.3",
+      "format": "DOCX",
+      "blocks": [
+        "虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。",
+        "国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。",
+        "差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。",
+        "差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。"
+      ],
+      "bytes": 37053,
+      "sha256": "6bf612635c60faa2f0857b6e4844d403515e850d9bc143a1fd0a22e55a3a5811",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "虚构企业演示数据。生效日期：2026-08-01；本规范 FIN-2026.3 替代旧版本 FIN-2025.1。",
+        "国内差旅普通住宿上限为 420 元/晚；枢纽城市上限为 560 元/晚。超标准费用须获得财务负责人书面批准。",
+        "差旅餐补 85 元/天；交通补贴 40 元/天；补贴按完整差旅日核算，不需餐饮发票。",
+        "差旅结束后 10 个工作日内提交电子发票、审批单与行程单；报销审批顺序为直属主管、财务审核、出纳付款。"
+      ],
+      "file": "02_travel_expense.docx",
+      "source_set": "legacy"
+    },
+    {
+      "title": "CloudCape Demo Customer Support SLA v3.2",
+      "format": "PDF",
+      "blocks": [
+        "FICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.",
+        "Gold support: P1 initial response 15 minutes; service restoration target 2 hours. P2 initial response 2 hours; restoration target 8 hours.",
+        "Silver support: P1 initial response 45 minutes; service restoration target 6 hours. P2 initial response 4 hours; restoration target 16 hours.",
+        "Support coverage: Gold 24x7; Silver 09:00-18:00 on business days. P1 means total production outage; P2 means major feature degradation. Follow incident runbook CC-OPS-7."
+      ],
+      "bytes": 1273,
+      "sha256": "55234a799e62ff3387d31349bc52b822a64691d8bd7609321942176dbefbe538",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "FICTIONAL DEMO DATA. Effective 2026-09-01. Applies to CloudCape Demo products.",
+        "Gold support: P1 initial response 15 minutes; service restoration target 2 hours. P2 initial response 2 hours; restoration target 8 hours.",
+        "Silver support: P1 initial response 45 minutes; service restoration target 6 hours. P2 initial response 4 hours; restoration target 16 hours.",
+        "Support coverage: Gold 24x7; Silver 09:00-18:00 on business days. P1 means total production outage; P2 means major feature degradation. Follow incident runbook CC-OPS-7."
+      ],
+      "file": "03_support_sla.pdf",
+      "source_set": "legacy"
+    },
+    {
+      "title": "云岬智造 IT 运维 FAQ IT-2026.4",
+      "format": "TXT",
+      "blocks": [
+        "虚构企业演示数据。版本 IT-2026.4。",
+        "VPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。",
+        "错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。",
+        "备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。",
+        "密码重置请求需通过双因素身份核验。禁止在工单中附上传统密码或令牌；SLA 级别参见 03_support_sla.pdf。"
+      ],
+      "bytes": 631,
+      "sha256": "9a447043d2073f51c92c5f097cec60efea61b4b8bacc280df6a80c557505512e",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "虚构企业演示数据。版本 IT-2026.4。",
+        "VPN 登录失败且错误码 E-217 表示设备证书过期。先重新同步设备证书，再重启 VPN 客户端；仍失败则提交工单至队列 NET-OPS。",
+        "错误码 E-308 表示时钟偏差超过 120 秒；同步系统时间后重试，不应重置账号。",
+        "备份任务每天 02:30 执行，保留 14 个自然日；恢复申请进入队列 DATA-RESTORE，由值班工程师处理。",
+        "密码重置请求需通过双因素身份核验。禁止在工单中附上传统密码或令牌；SLA 级别参见 03_support_sla.pdf。"
+      ],
+      "file": "04_it_faq.txt",
+      "source_set": "legacy"
+    },
+    {
+      "title": "云岬智造 网关软件版本说明 REL-2026.12",
+      "format": "Markdown",
+      "blocks": [
+        "虚构企业演示数据；发布说明 REL-2026.12。",
+        "稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。",
+        "轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。",
+        "升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NET-OPS 工单。"
+      ],
+      "bytes": 521,
+      "sha256": "1a8a21832d3c6a87fc5daa12454df1c479400424151c111d5bb3e742cfa312d0",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "虚构企业演示数据；发布说明 REL-2026.12。",
+        "稳定版本 Nimbus 4.2.1 发布于 2026-12-12；支持 CC-GW240 和 CC-GW520，修复故障代码 R-77（夜间任务重复调度）。",
+        "轻量版 CC-GW110 当前稳定版本 Nimbus 3.9.8；不支持 Nimbus 4.2.1。禁止跨型号强制升级。",
+        "升级前备份设备配置；升级后运行 15 分钟健康检查。若连续三次启动失败，回滚到前一稳定版本并提交 NET-OPS 工单。"
+      ],
+      "file": "08_release_notes.md",
+      "source_set": "legacy"
+    },
+    {
+      "title": "云岬智造 历史差旅规范 FIN-2025.1",
+      "format": "TXT",
+      "blocks": [
+        "虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。",
+        "FIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。",
+        "此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。"
+      ],
+      "bytes": 360,
+      "sha256": "1fb1b2fa13e96efb913a5c2f123adab036584a458a4ae59ab17157cd7cc05dd8",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "虚构企业演示归档。仅用于历史审计，不适用于 2026-08-01 及以后出差。",
+        "FIN-2025.1 的普通住宿上限为 350 元/晚，餐补 70 元/天；报销提交期限 15 个工作日。",
+        "此历史规范于 2026-08-01 被 FIN-2026.3 替代。当前标准必须参照 02_travel_expense.docx。"
+      ],
+      "file": "09_archived_expense.txt",
+      "source_set": "legacy"
+    },
+    {
+      "title": "云岬智造 运维与产品表格参考（可检索副本）",
+      "format": "Markdown",
+      "blocks": [
+        "虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。",
+        "## 重大故障处置 CC-OPS-7",
+        "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+        "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+        "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+        "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。",
+        "## 产品规格 CAT-2026.5\n| 型号 | 名称 | 最大节点数 | 标准功耗_W | 工作温度_C | 支持等级 |\n|---|---|---|---|---|---|\n| CC-GW110 | 云岬网关轻量版 | 32 | 18 | 0~40 | Silver |\n| CC-GW240 | 云岬网关专业版 | 128 | 42 | -10~50 | Gold |\n| CC-GW520 | 云岬网关集群版 | 512 | 96 | -20~60 | Gold |",
+        "## 仓储快照 INV-2026.12.20\n| 型号 | 仓库 | 现货数量 | 补货周期_工作日 |\n|---|---|---|---|\n| CC-GW110 | 东区演示仓 | 37 | 5 |\n| CC-GW240 | 东区演示仓 | 12 | 8 |\n| CC-GW520 | 东区演示仓 | 3 | 13 |\n| CC-GW110 | 西区演示仓 | 20 | 6 |\n| CC-GW240 | 西区演示仓 | 8 | 9 |\n| CC-GW520 | 西区演示仓 | 1 | 15 |",
+        "产品规格中的支持等级对应 03_support_sla.pdf；库存数量单位台，周期单位工作日。"
+      ],
+      "bytes": 1538,
+      "sha256": "869ef7a1e00e4aa2bb2444278f0062962d2125160018469e6f39ebc0760cc557",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "虚构企业演示数据。该文档为 05_incident_runbook.pptx、06_product_specs.xlsx、07_inventory.csv 的内容副本，各节原始版本号不变。",
+        "## 重大故障处置 CC-OPS-7",
+        "虚构企业演示数据；流程版本 CC-OPS-7，2026-09-01 生效。",
+        "P1 处置：确认影响范围，5 分钟内创建事故编号；召集事故指挥官与 NET-OPS；每 20 分钟更新一次公告。",
+        "P2 处置：创建支持工单；每 60 分钟更新进展；需要时升级事故指挥官。",
+        "恢复验收：连续 15 分钟健康检查全部通过，才可宣布恢复。P1 复盘须在 2 个工作日内完成。SLA 时间见 03_support_sla.pdf。",
+        "## 产品规格 CAT-2026.5\n| 型号 | 名称 | 最大节点数 | 标准功耗_W | 工作温度_C | 支持等级 |\n|---|---|---|---|---|---|\n| CC-GW110 | 云岬网关轻量版 | 32 | 18 | 0~40 | Silver |\n| CC-GW240 | 云岬网关专业版 | 128 | 42 | -10~50 | Gold |\n| CC-GW520 | 云岬网关集群版 | 512 | 96 | -20~60 | Gold |",
+        "## 仓储快照 INV-2026.12.20\n| 型号 | 仓库 | 现货数量 | 补货周期_工作日 |\n|---|---|---|---|\n| CC-GW110 | 东区演示仓 | 37 | 5 |\n| CC-GW240 | 东区演示仓 | 12 | 8 |\n| CC-GW520 | 东区演示仓 | 3 | 13 |\n| CC-GW110 | 西区演示仓 | 20 | 6 |\n| CC-GW240 | 西区演示仓 | 8 | 9 |\n| CC-GW520 | 西区演示仓 | 1 | 15 |",
+        "产品规格中的支持等级对应 03_support_sla.pdf；库存数量单位台，周期单位工作日。"
+      ],
+      "file": "10_operations_reference.md",
+      "source_set": "legacy"
+    },
+    {
+      "title": "CloudCape Demo OCR Notice",
+      "format": "PNG",
+      "blocks": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-71",
+        "INSPECTION INTERVAL: 23 DAYS",
+        "REPORT QUEUE: FIELD-VERIFY"
+      ],
+      "bytes": 41632,
+      "sha256": "674d8a38aeaa80e3fd82061e6f68b11d6ba847c53fbd173642614bbb5f16ded9",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-71",
+        "INSPECTION INTERVAL: 23 DAYS",
+        "REPORT QUEUE: FIELD-VERIFY"
+      ],
+      "file": "11_ocr_notice.png",
+      "source_set": "legacy"
+    },
+    {
+      "title": "CloudCape Demo OCR JPG Notice",
+      "format": "JPG",
+      "blocks": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-72",
+        "INSPECTION INTERVAL: 31 DAYS",
+        "REPORT QUEUE: QA-VERIFY"
+      ],
+      "bytes": 99309,
+      "sha256": "7730fbef29dcb88a03dabc76011e94491ed10b35b24b35fdb8766db9a96955c1",
+      "ingestion_expectation": "supported",
+      "unique_facts": [
+        "FICTIONAL DEMO DATA",
+        "DEVICE CHECKPOINT: CC-OCR-72",
+        "INSPECTION INTERVAL: 31 DAYS",
+        "REPORT QUEUE: QA-VERIFY"
+      ],
+      "file": "12_ocr_notice.jpg",
+      "source_set": "legacy"
+    },
+    {
+      "title": "云岬智造 采购管理规范 PC-2026.4",
+      "split": "dev",
+      "format": "MD",
+      "sections": {
+        "采购审批 A01": "版本 PC-2026.4 自2026-10-01生效并替代 PC-2026.2。现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。旧版审批分界为6000元，仅适用于2026-10-01以前申请。",
+        "供应商比价 A01": "单笔采购达到12000元须提供3家有效报价；单一来源采购必须提交原因说明和采购委员会书面批准，不适用常规比价规则。",
+        "采购时序 A02": "采购确认后，常规订单由采购专员在2个工作日内下发；加急订单由采购值班组在4个工作小时内下发。到货验收规则见 a_02_supplier_acceptance.txt。"
+      },
+      "sha256": "87442e71d2e04ee9c1a3b0b37481566b1e9a1814ace2b8bbbc6e531eec6c4f87",
+      "bytes": 736,
+      "summary": "采购审批 A01；供应商比价 A01；采购时序 A02",
+      "unique_facts": [
+        "版本 PC-2026.4 自2026-10-01生效并替代 PC-2026.2。现行普通采购单金额小于8000元由部门负责人审批；8000元及以上须采购委员会审批。旧版审批分界为6000元，仅适用于2026-10-01以前申请。",
+        "单笔采购达到12000元须提供3家有效报价；单一来源采购必须提交原因说明和采购委员会书面批准，不适用常规比价规则。",
+        "采购确认后，常规订单由采购专员在2个工作日内下发；加急订单由采购值班组在4个工作小时内下发。到货验收规则见 a_02_supplier_acceptance.txt。"
+      ],
+      "file": "a_01_procurement_rules.md",
+      "source_set": "A",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造 供应商交付验收 SA-2026.1",
+      "split": "dev",
+      "format": "TXT",
+      "sections": {
+        "到货验收 A02": "普通订单到货后3个工作日内完成验收；加急订单到货后8个工作小时内完成验收。验收失败须在1个工作日内向供应商发出纠正通知。",
+        "订单与验收时序 A02": "采购下单计时从采购确认开始；验收计时从到货开始，两段之间实际运输时间另计。常规/加急下单时限参照 a_01_procurement_rules.md。"
+      },
+      "sha256": "06ba771176407cf84c7f6b3e29c5a368358e8b782295c711f4412894ca009cc5",
+      "bytes": 483,
+      "summary": "到货验收 A02；订单与验收时序 A02",
+      "unique_facts": [
+        "普通订单到货后3个工作日内完成验收；加急订单到货后8个工作小时内完成验收。验收失败须在1个工作日内向供应商发出纠正通知。",
+        "采购下单计时从采购确认开始；验收计时从到货开始，两段之间实际运输时间另计。常规/加急下单时限参照 a_01_procurement_rules.md。"
+      ],
+      "file": "a_02_supplier_acceptance.txt",
+      "source_set": "A",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造 合同审查手册 LC-2026.3",
+      "split": "dev",
+      "format": "DOCX",
+      "sections": {
+        "审查触发 A03": "外包合同必须由法务审查。合同含自动续期、排他性或数据跨境条款之一，也必须送法务；普通无特殊条款的采购标准合同可自助核对。",
+        "审查时限 A03": "法务标准审查时限5个工作日；高风险合同需增加2个工作日复核。高风险包括数据跨境或排他性。",
+        "版本有效性 A04": "新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。",
+        "合同签署 A04": "未经批准的合同不得先签后审。批准版本与正式签署版本不一致，须退回法务重新审核。"
+      },
+      "sha256": "da039818b9eeeb54abd883c9509b3dc7f5a664143a52c4cb23716139306a6cc5",
+      "bytes": 37161,
+      "summary": "审查触发 A03；审查时限 A03；版本有效性 A04；合同签署 A04",
+      "unique_facts": [
+        "外包合同必须由法务审查。合同含自动续期、排他性或数据跨境条款之一，也必须送法务；普通无特殊条款的采购标准合同可自助核对。",
+        "法务标准审查时限5个工作日；高风险合同需增加2个工作日复核。高风险包括数据跨境或排他性。",
+        "新版 LC-2026.3 于2026-11-15生效，替代 LC-2026.1。现行合同归档须在签署后6个工作日内完成；旧版为10个工作日，仅适用于2026-11-15以前签署合同。",
+        "未经批准的合同不得先签后审。批准版本与正式签署版本不一致，须退回法务重新审核。"
+      ],
+      "file": "a_03_contract_review.docx",
+      "source_set": "A",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "CloudCape Demo Data Retention DR-2026.3",
+      "split": "dev",
+      "format": "PDF",
+      "sections": {
+        "Page 1 / Retention schedule A05": "Current DR-2026.3 effective 2026-09-10 supersedes DR-2026.1. Retain access audit logs for 180 days (previously 90 days); procurement approval records for 730 days; temporary import files for 7 days.",
+        "Page 1 / Legal hold A05": "Legal hold overrides scheduled deletion. Release requires written approval by Legal. Retention periods are calendar days.",
+        "Page 2 / Archive storage A06": "Archive storage classes: HOT archives cost 0.18 yuan per GB per month; COLD archives cost 0.06 yuan per GB per month. Monthly fee equals stored GB multiplied by the class rate.",
+        "Page 2 / Archive retrieval A06": "HOT retrieval target 2 business hours; COLD retrieval target 12 business hours. Retrieval requests enter ARCH-OPS. Fees exclude retrieval charges, which are not specified in this policy."
+      },
+      "sha256": "bc996378fe3409fa1cbab1f76103732c2393569d42774b484dc78aaed9fd9b07",
+      "bytes": 1880,
+      "summary": "Page 1 / Retention schedule A05；Page 1 / Legal hold A05；Page 2 / Archive storage A06；Page 2 / Archive retrieval A06",
+      "unique_facts": [
+        "Current DR-2026.3 effective 2026-09-10 supersedes DR-2026.1. Retain access audit logs for 180 days (previously 90 days); procurement approval records for 730 days; temporary import files for 7 days.",
+        "Legal hold overrides scheduled deletion. Release requires written approval by Legal. Retention periods are calendar days.",
+        "Archive storage classes: HOT archives cost 0.18 yuan per GB per month; COLD archives cost 0.06 yuan per GB per month. Monthly fee equals stored GB multiplied by the class rate.",
+        "HOT retrieval target 2 business hours; COLD retrieval target 12 business hours. Retrieval requests enter ARCH-OPS. Fees exclude retrieval charges, which are not specified in this policy."
+      ],
+      "file": "a_04_data_archiving.pdf",
+      "source_set": "A",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造 权限审批与回收 AC-2026.2",
+      "split": "dev",
+      "format": "MD",
+      "sections": {
+        "权限审批 A07": "普通只读报表权限由数据所有者审批；批量导出权限须数据所有者及信息安全组双重审批。临时批量导出权限最长72小时，逾期自动回收。",
+        "服务账号审批 A07": "服务账号新增权限必须由系统所有者与安全组批准；不得复用员工个人账号。",
+        "权限复核 A08": "高权限账号每30个自然日复核一次，普通账号每90个自然日复核一次；离职账号自人事确认离职起2小时内停用。",
+        "复核记录 A08": "权限复核结果保存至队列 ACCESS-AUDIT；复核未通过的高权限账号应立即冻结。"
+      },
+      "sha256": "d50acd3cd9be4d85da2ccd9475c25f9c231ba1ef58b962211ebec10bd4811b39",
+      "bytes": 715,
+      "summary": "权限审批 A07；服务账号审批 A07；权限复核 A08；复核记录 A08",
+      "unique_facts": [
+        "普通只读报表权限由数据所有者审批；批量导出权限须数据所有者及信息安全组双重审批。临时批量导出权限最长72小时，逾期自动回收。",
+        "服务账号新增权限必须由系统所有者与安全组批准；不得复用员工个人账号。",
+        "高权限账号每30个自然日复核一次，普通账号每90个自然日复核一次；离职账号自人事确认离职起2小时内停用。",
+        "权限复核结果保存至队列 ACCESS-AUDIT；复核未通过的高权限账号应立即冻结。"
+      ],
+      "file": "a_05_access_request.md",
+      "source_set": "A",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造 实验室预约与样品管理 LAB-2026.5",
+      "split": "heldout",
+      "format": "MD",
+      "sections": {
+        "资格与现行版本 A09": "LAB-2026.5 自2026-12-05生效，替代 LAB-2026.3。现行激光实验台授权证书有效期120个自然日，旧版为180天。预约必须在证书有效期内；未授权者不得独立操作。",
+        "实验室预约 A09": "取消预约须至少提前6小时；晚于该时限取消计为一次迟取消。预约窗口为未来14天。",
+        "设备时段表 A10": "| 设备 | 每次最长时长（小时） | 同日最多次数 | 样品上限（个） |\n|---|---:|---:|---:|\n| CC-LAB-A | 3 | 2 | 8 |\n| CC-LAB-B | 2 | 3 | 5 |\n| CC-LAB-C | 4 | 1 | 12 |",
+        "样品计量 A10": "样品上限按每次预约计算；每日最大样品处理量为单次样品上限乘以同日最多次数，前提为全部预约完成。"
+      },
+      "sha256": "793a740ddd5fda4652cb98630164df43e405c1c4c19cd246a26b5a26bed04169",
+      "bytes": 845,
+      "summary": "资格与现行版本 A09；实验室预约 A09；设备时段表 A10；样品计量 A10",
+      "unique_facts": [
+        "LAB-2026.5 自2026-12-05生效，替代 LAB-2026.3。现行激光实验台授权证书有效期120个自然日，旧版为180天。预约必须在证书有效期内；未授权者不得独立操作。",
+        "取消预约须至少提前6小时；晚于该时限取消计为一次迟取消。预约窗口为未来14天。",
+        "| 设备 | 每次最长时长（小时） | 同日最多次数 | 样品上限（个） |\n|---|---:|---:|---:|\n| CC-LAB-A | 3 | 2 | 8 |\n| CC-LAB-B | 2 | 3 | 5 |\n| CC-LAB-C | 4 | 1 | 12 |",
+        "样品上限按每次预约计算；每日最大样品处理量为单次样品上限乘以同日最多次数，前提为全部预约完成。"
+      ],
+      "file": "a_06_laboratory_scheduling.md",
+      "source_set": "A",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造 质量复核与退件流程 QD-2026.2",
+      "split": "heldout",
+      "format": "DOCX",
+      "sections": {
+        "复核触发 A11": "质量抽检发现同批次不合格样品达到4件，暂停该批次发运并提交 QC-RECHECK 工单。低于4件时，仅记录缺陷并跟踪。",
+        "复核时序 A11": "复核时限为2个工作日，从 QC-RECHECK 工单建立开始计算。复核合格且质量负责人批准后方可解除发运暂停。",
+        "退件安排 A12": "| 缺陷分类 | 包装额度 | 标签 |\n|---|---|---|\n| 轻微瑕疵 | 28元/箱 | Q-MIN |\n| 严重瑕疵 | 46元/箱 | Q-MAJ |\n运输费用另计；没有提供退件运输价格。",
+        "退件标签 A12": "轻微瑕疵标签 Q-MIN，严重瑕疵标签 Q-MAJ；退件必须附批次编号和缺陷分类，不得附员工个人信息。"
+      },
+      "sha256": "aec7e4e29815311192c77a2b2b68800fb78d81ace5ae5db5f1444933fcfce40a",
+      "bytes": 37336,
+      "summary": "复核触发 A11；复核时序 A11；退件安排 A12；退件标签 A12",
+      "unique_facts": [
+        "质量抽检发现同批次不合格样品达到4件，暂停该批次发运并提交 QC-RECHECK 工单。低于4件时，仅记录缺陷并跟踪。",
+        "复核时限为2个工作日，从 QC-RECHECK 工单建立开始计算。复核合格且质量负责人批准后方可解除发运暂停。",
+        "| 缺陷分类 | 包装额度 | 标签 |\n|---|---|---|\n| 轻微瑕疵 | 28元/箱 | Q-MIN |\n| 严重瑕疵 | 46元/箱 | Q-MAJ |\n运输费用另计；没有提供退件运输价格。",
+        "轻微瑕疵标签 Q-MIN，严重瑕疵标签 Q-MAJ；退件必须附批次编号和缺陷分类，不得附员工个人信息。"
+      ],
+      "file": "a_07_quality_dispatch.docx",
+      "source_set": "A",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造虚构演示资料：新品雾桥模块说明 MB-2026。所有编号为合成。",
+      "format": "MD",
+      "blocks": [
+        "云岬智造虚构演示资料：新品雾桥模块说明 MB-2026。所有编号为合成。",
+        "雾桥 MB-A17 的滤芯更换周期为 73 个运行小时。更换后执行零点校验。",
+        "雾桥 MB-C29 每个模块需要 7 枚 ZP-91 校准片。"
+      ],
+      "bytes": 249,
+      "sha256": "d0449eece593060b908cd4f42d62ba8a58d0fbc1b952d419d81d6794a3b9a3c5",
+      "unique_facts": [
+        "雾桥 MB-A17 的滤芯更换周期为 73 个运行小时。更换后执行零点校验。",
+        "雾桥 MB-C29 每个模块需要 7 枚 ZP-91 校准片。"
+      ],
+      "file": "b_product.md",
+      "source_set": "B",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造虚构演示资料：维护规程 MT-2026。",
+      "format": "TXT",
+      "blocks": [
+        "云岬智造虚构演示资料：维护规程 MT-2026。",
+        "ZP-91 校准片装箱规格：每盒 11 枚；可拆盒按枚取用。",
+        "星盘压机 SP-X64 显示故障码 MX-614 时，表示回油滤网堵塞；先更换回油滤网，再复位。"
+      ],
+      "bytes": 248,
+      "sha256": "8b56788b58040a67d017615bbab54574be665a2a18bf51d15e431808647be20a",
+      "unique_facts": [
+        "ZP-91 校准片装箱规格：每盒 11 枚；可拆盒按枚取用。",
+        "星盘压机 SP-X64 显示故障码 MX-614 时，表示回油滤网堵塞；先更换回油滤网，再复位。"
+      ],
+      "file": "b_maintenance.txt",
+      "source_set": "B",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造虚构演示资料：质检台账，批次方案 QC-T26。",
+      "format": "DOCX",
+      "blocks": [
+        "云岬智造虚构演示资料：质检台账，批次方案 QC-T26。",
+        "表1 采样指标。列依次为型号、抽检件数、允收缺陷件数。",
+        [
+          "型号",
+          "抽检件数",
+          "允收缺陷件数"
+        ],
+        [
+          "炬轮 JL-Q31",
+          "27",
+          "2"
+        ],
+        [
+          "炬轮 JL-Q32",
+          "43",
+          "3"
+        ],
+        [
+          "炬轮 JL-Q33",
+          "59",
+          "4"
+        ],
+        "表2 工位排班。列依次为工位、每班件数、班次数。",
+        [
+          "工位",
+          "每班件数",
+          "班次数"
+        ],
+        [
+          "检验站 AX-51",
+          "34",
+          "3"
+        ],
+        [
+          "检验站 AX-52",
+          "26",
+          "2"
+        ]
+      ],
+      "bytes": 37076,
+      "sha256": "19c2d1ba842c497a5879128e046628b63b39b37ccda51386395b39a1ad3d1611",
+      "unique_facts": [
+        "表1 采样指标。列依次为型号、抽检件数、允收缺陷件数。",
+        [
+          "型号",
+          "抽检件数",
+          "允收缺陷件数"
+        ],
+        [
+          "炬轮 JL-Q31",
+          "27",
+          "2"
+        ],
+        [
+          "炬轮 JL-Q32",
+          "43",
+          "3"
+        ],
+        [
+          "炬轮 JL-Q33",
+          "59",
+          "4"
+        ],
+        "表2 工位排班。列依次为工位、每班件数、班次数。",
+        [
+          "工位",
+          "每班件数",
+          "班次数"
+        ],
+        [
+          "检验站 AX-51",
+          "34",
+          "3"
+        ],
+        [
+          "检验站 AX-52",
+          "26",
+          "2"
+        ]
+      ],
+      "file": "b_quality_table.docx",
+      "source_set": "B",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "FICTIONAL CLOUDCAPE FACTORY TEST MANUAL. TEST-P9.",
+      "format": "PDF",
+      "blocks": [
+        "FICTIONAL CLOUDCAPE FACTORY TEST MANUAL. TEST-P9.",
+        "Page 1: Test cell PX-771 must stabilize for 19 seconds before laser alignment.",
+        "Page 2: The PX-771 laser alignment tolerance is 0.37 mm."
+      ],
+      "bytes": 1092,
+      "sha256": "665401c20848643b421f143a61a91fef4e2a47c8063724d1e0ce04808d90c080",
+      "unique_facts": [
+        "Page 1: Test cell PX-771 must stabilize for 19 seconds before laser alignment.",
+        "Page 2: The PX-771 laser alignment tolerance is 0.37 mm."
+      ],
+      "file": "b_factory_test.pdf",
+      "source_set": "B",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造虚构演示资料：镜轴维护规程版本历史。",
+      "format": "MD",
+      "blocks": [
+        "云岬智造虚构演示资料：镜轴维护规程版本历史。",
+        "镜轴 JA-52 旧规程 MA-1.4：有效期至 2026-04-14（含当天），润滑剂补注量 18 毫升。",
+        "镜轴 JA-52 新规程 MA-2.7：从 2026-04-15 起生效，替代 MA-1.4；润滑剂补注量 31 毫升。"
+      ],
+      "bytes": 286,
+      "sha256": "24e91c760f1d4821c7d011e69d8f9baad37c9a435c4626028a3267aa79c9f06f",
+      "unique_facts": [
+        "镜轴 JA-52 旧规程 MA-1.4：有效期至 2026-04-14（含当天），润滑剂补注量 18 毫升。",
+        "镜轴 JA-52 新规程 MA-2.7：从 2026-04-15 起生效，替代 MA-1.4；润滑剂补注量 31 毫升。"
+      ],
+      "file": "b_versions.md",
+      "source_set": "B",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "云岬智造虚构演示资料：北鹭机房设施记录（仅测试留出组）。",
+      "format": "TXT",
+      "blocks": [
+        "云岬智造虚构演示资料：北鹭机房设施记录（仅测试留出组）。",
+        "北鹭机房冷却回路 BL-R83 的日常压差检查阈值为 17 千帕；达到阈值须登记设施巡检单。",
+        "北鹭机房备用电池 BL-C44 旧版 FS-1.6 有效至 2026-06-09（含）；巡检间隔 29 天。",
+        "北鹭机房备用电池 BL-C44 新版 FS-2.9 于 2026-06-10 起替代 FS-1.6；巡检间隔 13 天。",
+        "北鹭机房风量校准计划：BL-F82 每组 23 个测点，共 4 组，重复测点为 0 个。",
+        "北鹭机房独立校准计划不含风机采购报价。"
+      ],
+      "bytes": 577,
+      "sha256": "4dbff33664fd568c571cfa815dbdddadbf0c3a0b924fd787bc32afd928830520",
+      "unique_facts": [
+        "北鹭机房冷却回路 BL-R83 的日常压差检查阈值为 17 千帕；达到阈值须登记设施巡检单。",
+        "北鹭机房备用电池 BL-C44 旧版 FS-1.6 有效至 2026-06-09（含）；巡检间隔 29 天。",
+        "北鹭机房备用电池 BL-C44 新版 FS-2.9 于 2026-06-10 起替代 FS-1.6；巡检间隔 13 天。",
+        "北鹭机房风量校准计划：BL-F82 每组 23 个测点，共 4 组，重复测点为 0 个。",
+        "北鹭机房独立校准计划不含风机采购报价。"
+      ],
+      "file": "b_facility.txt",
+      "source_set": "B",
+      "ingestion_expectation": "supported"
+    },
+    {
+      "title": "FICTIONAL CLOUDCAPE LABEL",
+      "format": "PNG",
+      "blocks": [
+        "FICTIONAL CLOUDCAPE LABEL",
+        "ASSET ZQ-8197",
+        "FILTER LOT KX-3742",
+        "CHECK LIMIT 86 kPa"
+      ],
+      "bytes": 37953,
+      "sha256": "33aa3f34d4389711ded89b732ea4fde948c4c496ac49a5709bd3b925849b08f6",
+      "unique_facts": [
+        "ASSET ZQ-8197",
+        "FILTER LOT KX-3742",
+        "CHECK LIMIT 86 kPa"
+      ],
+      "file": "b_ocr_label.png",
+      "source_set": "B",
+      "ingestion_expectation": "supported"
+    }
+  ],
+  "questions": 96,
+  "split_counts": {
+    "legacy": 24,
+    "dev": 48,
+    "heldout": 24
+  },
+  "category_split_counts": {
+    "dev": {
+      "版本": 6,
+      "近义": 7,
+      "精确事实": 11,
+      "多跳计算": 7,
+      "上下文": 5,
+      "跨文档": 2,
+      "无答案": 6,
+      "表格": 4
+    },
+    "heldout": {
+      "版本": 4,
+      "上下文": 2,
+      "无答案": 3,
+      "表格": 3,
+      "多跳计算": 3,
+      "精确事实": 4,
+      "近义": 2,
+      "OCR": 3
+    },
+    "legacy": {
+      "L1": 6,
+      "table": 4,
+      "version": 2,
+      "L2_followup": 4,
+      "L3_multi": 5,
+      "unanswerable": 3
+    }
+  },
+  "groups": {
+    "dev": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08"
+    ],
+    "heldout": [
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "B09",
+      "B10",
+      "B11",
+      "B12"
+    ],
+    "legacy": [
+      "legacy_Q01",
+      "legacy_Q02",
+      "legacy_Q03",
+      "legacy_Q04",
+      "legacy_Q05",
+      "legacy_Q06",
+      "legacy_Q07",
+      "legacy_Q08",
+      "legacy_Q09",
+      "legacy_Q10",
+      "legacy_Q11",
+      "legacy_Q12",
+      "legacy_Q13",
+      "legacy_Q14",
+      "legacy_Q15",
+      "legacy_Q16",
+      "legacy_Q17",
+      "legacy_Q18",
+      "legacy_Q19",
+      "legacy_Q20",
+      "legacy_Q21",
+      "legacy_Q22",
+      "legacy_Q23",
+      "legacy_Q24"
+    ]
+  },
+  "physical_source_overlap_dev_heldout": 0,
+  "question_files_sha256": {
+    "benchmark_questions.json": "560b859f8f2653f160c501ffc12bf09149a09ac7609a8f4f5366b00461059438",
+    "dev_questions.json": "06513d81135c5a66752e6421a5977d4f20217d4730602185084a93bb72d86190",
+    "heldout_questions.json": "285a37c41f8b2bd2cec75558d994a577f66818425d3cb18dd797dbe1a129fe45",
+    "legacy_questions.json": "07b84350383567cbb993854fa3beac74726bc7a2f09405913e3879ec22402b2b"
+  }
+}

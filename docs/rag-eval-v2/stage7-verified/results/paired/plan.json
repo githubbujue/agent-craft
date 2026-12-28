@@ -1,0 +1,77 @@
+{
+  "kind": "stage7-paired-v1",
+  "dataset_sha256": "560b859f8f2653f160c501ffc12bf09149a09ac7609a8f4f5366b00461059438",
+  "seed": "stage7-paid-small-v1",
+  "samples": {
+    "dev": [
+      {
+        "id": "R718",
+        "category": "无答案",
+        "group": "A06",
+        "split": "dev"
+      },
+      {
+        "id": "R711",
+        "category": "上下文",
+        "group": "A04",
+        "split": "dev"
+      },
+      {
+        "id": "R707",
+        "category": "精确事实",
+        "group": "A03",
+        "split": "dev"
+      },
+      {
+        "id": "R701",
+        "category": "版本",
+        "group": "A01",
+        "split": "dev"
+      },
+      {
+        "id": "R747",
+        "category": "表格",
+        "group": "B04",
+        "split": "dev"
+      }
+    ],
+    "heldout": [
+      {
+        "id": "R727",
+        "category": "无答案",
+        "group": "A09",
+        "split": "heldout"
+      },
+      {
+        "id": "R763",
+        "category": "上下文",
+        "group": "B09",
+        "split": "heldout"
+      },
+      {
+        "id": "R733",
+        "category": "精确事实",
+        "group": "A11",
+        "split": "heldout"
+      },
+      {
+        "id": "R764",
+        "category": "版本",
+        "group": "B10",
+        "split": "heldout"
+      },
+      {
+        "id": "R767",
+        "category": "OCR",
+        "group": "B11",
+        "split": "heldout"
+      }
+    ]
+  },
+  "arms": [
+    "baseline",
+    "optimized"
+  ],
+  "max_sse_requests": 20,
+  "failure_abort": 2
+}

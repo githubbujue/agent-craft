@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Set;
 
 public final class KnowledgeUploadPolicy {
-    private static final Set<String> EXTENSIONS = Set.of("txt", "md", "pdf", "docx",
+    private static final Set<String> EXTENSIONS = Set.of("txt", "md", "pdf", "docx", "csv",
             "png", "jpg", "jpeg", "gif", "bmp", "tiff", "tif");
 
     private KnowledgeUploadPolicy() {}

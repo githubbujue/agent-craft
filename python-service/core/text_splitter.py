@@ -260,23 +260,18 @@ class AdaptiveChunker:
         """分割文档"""
         logger.info(f"Splitting {len(documents)} documents using '{self.strategy}' strategy")
 
-        # 检测文档类型
+        result=[]
         for doc in documents:
-            file_type = doc.metadata.get('file_type', '').lower()
-
-            # 根据文件类型调整策略
-            if file_type == 'pdf':
-                # PDF文档可能有多列布局，使用更保守的策略
-                self.splitter = RecursiveCharacterTextSplitter(
-                    chunk_size=self.chunk_size,
-                    chunk_overlap=self.chunk_overlap,
-                    separators=["\n\n", "\n", " ", ""]
-                )
-            elif file_type == 'image':
-                # 图片OCR结果通常不需要进一步切分
-                return documents
-
-        return self.splitter.split_documents(documents)
+            file_type=doc.metadata.get('file_type','').lower()
+            if file_type=='image':
+                result.append(doc)
+                continue
+            splitter=self.splitter
+            if file_type=='pdf':
+                splitter=RecursiveCharacterTextSplitter(chunk_size=self.chunk_size,
+                    chunk_overlap=self.chunk_overlap,separators=["\n\n","\n"," ",""])
+            result.extend(splitter.split_documents([doc]))
+        return result
 
     def update_config(self, config: Dict[str, Any]):
         """更新配置并重新初始化切分器"""

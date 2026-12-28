@@ -1,5 +1,6 @@
 from typing import Dict, Any, Optional, List
 from core.llm import LLMService
+from core.config import config
 from core.vector_store import vector_store
 from core.retrieval_evaluator import evaluate_retrieval, evaluate_answer, publish_step
 from core.faithfulness_judge import trigger_faithfulness_judge
@@ -22,6 +23,11 @@ class ReasoningAgent:
     def reason(self, question: str, context: str = "",
                conversation_id: str = None, user_id: str = None) -> Dict[str, Any]:
         """执行推理流程：分解 → 逐个检索+推理 → 汇总"""
+        # Opt-in only. Keep legacy path and existing shared resources unchanged.
+        if config.RAG_L3_EVIDENCE_POLICY == "verified":
+            from workflows.verified_reasoning_agent import VerifiedReasoningAgent
+            return VerifiedReasoningAgent(self.llm_service, self.vector_store).reason(
+                question, context, conversation_id, user_id)
         logger.info(f"[ReasoningAgent] Starting reasoning for: {question[:50]}...")
 
         try:

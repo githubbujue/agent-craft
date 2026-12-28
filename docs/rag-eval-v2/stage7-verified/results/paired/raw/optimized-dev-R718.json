@@ -1,0 +1,121 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1387.8,
+  "end_ms": 2483.0,
+  "elapsed_ms": 2511.1,
+  "delta_events": 91,
+  "answer": "❗知识库中相关内容有限，以下回答仅供参考。\n\n资料明确说明：COLD归档的取回时效目标为12个业务小时，且**检索费用未在该政策中规定**（“Fees exclude retrieval charges, which are not specified in this policy”）。\n\n因此，COLD归档取回100GB需支付的检索费用**无法确认**。资料中给出的0.06元/GB/月是COLD归档的存储费率，并非检索费用，不能据此计算。",
+  "answer_chars": 222,
+  "source_files": [
+    "a_04_data_archiving.pdf"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 13,
+      "doc": "<isolated-upload>/a9fcb636-9341-4f8e-b50b-301d7abd8296_a_04_data_archiving.pdf",
+      "page": 1,
+      "chunk_index": 0,
+      "score": 0.5762289762496948,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "13"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 14,
+  "qa_log_id": 6,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "827c5315-29f6-418d-a193-4a9db55713e1",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "COLD归档取回100GB需支付多少检索费用？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 1,
+          "avg_score": 0.576,
+          "is_sufficient": false,
+          "confidence": 0.7,
+          "reasoning": "检索结果覆盖度较低（0.30）"
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 44,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 254,
+        "input": "COLD归档取回100GB需支付多少检索费用？",
+        "output": {
+          "chunk_count": 1,
+          "avg_score": 0.576
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 528,
+        "input": "COLD归档取回100GB需支付多少检索费用？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 1077,
+        "input": "COLD归档取回100GB需支付多少检索费用？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 222,
+          "has_sources": true,
+          "source_count": 1,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 3,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      }
+    ]
+  },
+  "id": "R718",
+  "arm": "optimized",
+  "split": "dev",
+  "question": "COLD归档取回100GB需支付多少检索费用？",
+  "context_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "arm_identity_sha256": "4b738a9a3d3bbeb8e2013bf32e1a5d8b0f67bed87d2deeed11bacf8b90a4f892",
+  "provider_calls": {
+    "deepseek": 3,
+    "dashscope": 1
+  },
+  "provider_usage": null,
+  "provider_observation": "actual HTTP attempts counted in isolated ledger; tokens not inferred from SSE deltas"
+}

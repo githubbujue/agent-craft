@@ -1,0 +1,42 @@
+{
+  "bad_columns.csv": {
+    "sha256": "c1c92511d53fd428bb5ba82248511d59b54e8d537c9068422d34ab63a8e90f2d",
+    "bytes": 33
+  },
+  "bad_encoding.csv": {
+    "sha256": "fdcd1970b32c17ae33c92fdd5e280d8b04c0751a1ff4c85cd8d4259ea2261adc",
+    "bytes": 26
+  },
+  "bad_header.csv": {
+    "sha256": "030949ee3480944db3e7c35b022daca6ce4980a5d6ecdbb98a078d491a87e7ee",
+    "bytes": 33
+  },
+  "bad_quotes.csv": {
+    "sha256": "e7c9f0fc34c76fdd516dbfc993bf1d1f796abb47b8d1b51b37d3458491ac90bb",
+    "bytes": 40
+  },
+  "empty_header.csv": {
+    "sha256": "02f2fb700ab5eed192e430a22ad5c316285aa673c9cd351a42a15568f7ccf924",
+    "bytes": 23
+  },
+  "golden.json": {
+    "sha256": "598f780fad155395f41d96fb1c74176e9c3d322f18d8c287902e8f021b1e6970",
+    "bytes": 1325
+  },
+  "make_boundaries.py": {
+    "sha256": "94b2ccb8db0f626e2263aa0a6cc3771d74ec73c7875ade5dafbf493694bf2d00",
+    "bytes": 466
+  },
+  "p3_inventory.csv": {
+    "sha256": "d1b021cd1c98a7a1ddd95237b72f09a983b7b2d956c823bb22647dc01cc7b986",
+    "bytes": 141
+  },
+  "p3_mixed.pdf": {
+    "sha256": "9a4c9dd9ae8e34a8b538f71f207cff339bd029b735bfd62a3bfe9ac039632f1e",
+    "bytes": 29241
+  },
+  "p3_quality.docx": {
+    "sha256": "877b66cb9509cb0a0c866c535b2fff39100a639351dabbd1323899b2e344ffc3",
+    "bytes": 36898
+  }
+}

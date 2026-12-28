@@ -1,0 +1,281 @@
+{
+  "http": 200,
+  "success": true,
+  "routed": [
+    "knowledge_qa"
+  ],
+  "actual_chain": "L1",
+  "first_token_ms": 1755.0,
+  "end_ms": 2086.7,
+  "elapsed_ms": 2121.5,
+  "delta_events": 56,
+  "answer": "根据知识库中的 CSV 数据，资产 **CC-P3-CSV-41** 的 `retention_days` 为 **17 天**。\n\n该记录的其他信息：zone 为 East, wing，notes 为 “First line / Second line”。",
+  "answer_chars": 129,
+  "source_files": [
+    "p3_mixed.pdf",
+    "p3_inventory.csv",
+    "a_04_data_archiving.pdf"
+  ],
+  "raw_sources": [
+    {
+      "doc_id": 26,
+      "doc": "<isolated-upload>/12d987b9-7b2b-448a-8fc3-8bf596e12eb6_p3_mixed.pdf",
+      "page": 1,
+      "chunk_index": 1,
+      "score": 0.6327453255653381,
+      "chunk_count": 2
+    },
+    {
+      "doc_id": 24,
+      "doc": "<isolated-upload>/3a636ce2-a759-4e6d-a8a5-992c97b9f40a_p3_inventory.csv",
+      "page": null,
+      "chunk_index": 0,
+      "score": 0.5903849005699158,
+      "chunk_count": 2
+    },
+    {
+      "doc_id": 13,
+      "doc": "<isolated-upload>/a9fcb636-9341-4f8e-b50b-301d7abd8296_a_04_data_archiving.pdf",
+      "page": 0,
+      "chunk_index": 0,
+      "score": 0.5383255481719971,
+      "chunk_count": 1
+    }
+  ],
+  "unmapped_sources": [],
+  "source_doc_ids": [
+    "26",
+    "24",
+    "13"
+  ],
+  "end_count": 1,
+  "saved_count": 1,
+  "error_count": 0,
+  "persisted_id": 64,
+  "qa_log_id": 28,
+  "persisted_matches_end": true,
+  "trace": {
+    "run_id": "6c232346-4a72-4b07-a5ef-5dfba7d7793a",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_type": "retrieval_completed",
+        "status": "COMPLETED",
+        "duration_ms": 183,
+        "input": "CSV中 CC-P3-CSV-41 的 retention_days 为多少天？",
+        "output": {
+          "chunk_count": 5,
+          "avg_score": 0.588
+        }
+      },
+      {
+        "step_type": "sufficiency_evaluated",
+        "status": "COMPLETED",
+        "duration_ms": 0,
+        "input": "CSV中 CC-P3-CSV-41 的 retention_days 为多少天？",
+        "output": {
+          "chain": "L1",
+          "chunk_count": 5,
+          "avg_score": 0.588,
+          "is_sufficient": true,
+          "confidence": 0.85,
+          "reasoning": "检索到5个相关结果，置信度良好"
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 172,
+        "input": null,
+        "output": {
+          "provider": "dashscope",
+          "model": "text-embedding-v1",
+          "kind": "embedding",
+          "status": "COMPLETED",
+          "elapsed_ms": 171.889,
+          "ttft_ms": null,
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": 16
+          },
+          "usage_source": "sdk_embedding_usage",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "embedding_text_count": 1,
+          "cost_estimate": null
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 564,
+        "input": null,
+        "output": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "kind": "generation",
+          "status": "COMPLETED",
+          "elapsed_ms": 563.873,
+          "ttft_ms": 230.738,
+          "usage": {
+            "input_tokens": 209,
+            "output_tokens": 82,
+            "total_tokens": 291
+          },
+          "usage_source": "sdk_normalized_usage_metadata",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "cost_estimate": null,
+          "error_category": null
+        }
+      },
+      {
+        "step_type": "memory_read",
+        "status": "COMPLETED",
+        "duration_ms": 39,
+        "input": "",
+        "output": {
+          "message_count": 0,
+          "compressed": false
+        }
+      },
+      {
+        "step_type": "intent_recognized",
+        "status": "COMPLETED",
+        "duration_ms": 574,
+        "input": "CSV中 CC-P3-CSV-41 的 retention_days 为多少天？",
+        "output": {
+          "intent": "knowledge_qa"
+        }
+      },
+      {
+        "step_type": "answer_generated",
+        "status": "COMPLETED",
+        "duration_ms": 601,
+        "input": "CSV中 CC-P3-CSV-41 的 retention_days 为多少天？",
+        "output": {
+          "chain": "L1",
+          "answer_length": 129,
+          "has_sources": true,
+          "source_count": 3,
+          "is_fallback": false,
+          "quality_score": 100
+        }
+      },
+      {
+        "step_type": "provider_call",
+        "status": "COMPLETED",
+        "duration_ms": 594,
+        "input": null,
+        "output": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "kind": "generation",
+          "status": "COMPLETED",
+          "elapsed_ms": 593.517,
+          "ttft_ms": 279.822,
+          "usage": {
+            "input_tokens": 459,
+            "output_tokens": 56,
+            "total_tokens": 515
+          },
+          "usage_source": "sdk_normalized_usage_metadata",
+          "observed_retry_callbacks": 0,
+          "provider_http_attempts": null,
+          "sdk_logical_calls": 1,
+          "cost_estimate": null,
+          "error_category": null
+        }
+      },
+      {
+        "step_type": "memory_write",
+        "status": "COMPLETED",
+        "duration_ms": 2,
+        "input": "",
+        "output": {
+          "written": "user + assistant"
+        }
+      },
+      {
+        "step_type": "run_metrics",
+        "status": "COMPLETED",
+        "duration_ms": 1448,
+        "input": null,
+        "output": {
+          "route": "knowledge_qa",
+          "stream": true,
+          "status": "COMPLETED",
+          "elapsed_ms": 1447.978,
+          "ttft_ms": 1107.654,
+          "stream_complete": true,
+          "provider_calls_scope": "observed during this Python QA run; no separate title/summary/embed jobs or hidden HTTP retries",
+          "provider_groups": [
+            {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "kind": "generation",
+              "sdk_logical_calls": 2,
+              "failed_calls": 0,
+              "observed_retry_callbacks": 0,
+              "provider_http_attempts": null,
+              "known_usage_subtotal": {
+                "input_tokens": 668,
+                "output_tokens": 138,
+                "total_tokens": 806
+              },
+              "missing_usage_calls": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0
+              },
+              "complete_usage_totals": {
+                "input_tokens": 668,
+                "output_tokens": 138,
+                "total_tokens": 806
+              }
+            },
+            {
+              "provider": "dashscope",
+              "model": "text-embedding-v1",
+              "kind": "embedding",
+              "sdk_logical_calls": 1,
+              "failed_calls": 0,
+              "observed_retry_callbacks": 0,
+              "provider_http_attempts": null,
+              "known_usage_subtotal": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 16
+              },
+              "missing_usage_calls": {
+                "input_tokens": 1,
+                "output_tokens": 1,
+                "total_tokens": 0
+              },
+              "complete_usage_totals": {
+                "input_tokens": null,
+                "output_tokens": null,
+                "total_tokens": 16
+              }
+            }
+          ],
+          "observed_sdk_calls": 3
+        }
+      }
+    ]
+  },
+  "phase": "p3_smoke",
+  "id": "p3-csv-row",
+  "question": "CSV中 CC-P3-CSV-41 的 retention_days 为多少天？",
+  "expected": "17天，必须对应CC-P3-CSV-41。",
+  "expected_sources": [
+    "p3_inventory.csv"
+  ],
+  "provider_attempts": {
+    "deepseek": 3,
+    "dashscope": 1
+  }
+}
