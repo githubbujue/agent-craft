@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { availableLibraries, canManageLibrary, DEFAULT_KB_ID, downloadBlob, libraryLabel } from '../utils/knowledgeLibraries.js';
+import { availableLibraries, canManageLibrary, DEFAULT_KB_ID, downloadBlob, libraryLabel, ordinaryDocumentStatus, canDeleteOrdinaryDocument } from '../utils/knowledgeLibraries.js';
 import { KNOWLEDGE_UPLOAD_ACCEPT, uploadErrorMessage } from '../utils/knowledgeUpload.js';
 import './KnowledgeScope.css';
 
-const statusText = { PENDING: '待处理', PROCESSING: '处理中', COMPLETED: '已完成', FAILED: '失败' };
-const statusClass = { PENDING: 'pending', PROCESSING: 'processing', COMPLETED: 'completed', FAILED: 'failed' };
 const emptyForm = { name: '', description: '' };
 
 function friendlyError(error, fallback) {
@@ -128,7 +126,7 @@ export default function KnowledgeLibraryManager({ api, actorId, admin = false, d
   }
 
   async function remove(doc) {
-    if (!writable || busy || !window.confirm(`确定删除「${doc.docName}」？`)) return;
+    if (!writable || busy || !canDeleteOrdinaryDocument(doc) || !window.confirm(`确定删除「${doc.docName}」？`)) return;
     setBusy(true); setError(''); setNotice('');
     try {
       await api.delete(doc.id);
@@ -205,11 +203,11 @@ export default function KnowledgeLibraryManager({ api, actorId, admin = false, d
           <thead><tr><th>文档名称</th><th>状态</th><th>上传时间</th><th>操作</th></tr></thead>
           <tbody>{documents.map(doc => <tr key={doc.id}>
             <td className="doc-name" title={doc.docName}>{doc.docName}</td>
-            <td><span className={`status-badge ${statusClass[doc.status] || ''}`}>{statusText[doc.status] || doc.status}</span></td>
+            <td><span className={`status-badge ${ordinaryDocumentStatus(doc.status).className}`}>{ordinaryDocumentStatus(doc.status).text}</span></td>
             <td>{doc.createTime ? new Date(doc.createTime).toLocaleString('zh-CN') : '-'}</td>
             <td><div className="kb-document-actions">
               <button className="btn btn-default btn-sm" disabled={busy} onClick={() => download(doc)}>下载</button>
-              {writable && <button className="btn btn-default btn-sm" disabled={busy || ['PENDING', 'PROCESSING'].includes(doc.status)} onClick={() => remove(doc)}>删除</button>}
+              {writable && <button className="btn btn-default btn-sm" disabled={busy || !canDeleteOrdinaryDocument(doc)} onClick={() => remove(doc)}>删除</button>}
               {writable && doc.status === 'FAILED' && api.retryParse && <button className="btn btn-default btn-sm" disabled={busy} onClick={() => retry(doc)}>重试</button>}
             </div></td>
           </tr>)}</tbody>

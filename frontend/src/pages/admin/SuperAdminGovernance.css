@@ -1,0 +1,20 @@
+.governance-page { display: grid; gap: 14px; }
+.governance-warning { border: 1px solid var(--warning); padding: 12px; background: var(--warning-soft); color: var(--text-primary); border-radius: 8px; }
+.governance-tabs,.governance-pager,.governance-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.governance-pager { margin-top: 12px; justify-content: flex-end; }
+.governance-table { overflow-x: auto; }
+.governance-table td { max-width: 260px; overflow-wrap: anywhere; }
+.governance-table .governance-actions { min-width: 200px; }
+.governance-actions .btn { font-size: 12px; padding: 5px 8px; }
+.governance-private { font-weight: 600; color: var(--danger); }
+.governance-notice { color: var(--success); }
+.governance-error { color: var(--danger); }
+.governance-dialog label { display: block; margin: 12px 0; }
+.governance-dialog select,.governance-dialog input:not([type=checkbox]) { width: 100%; margin-top: 6px; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; }
+.governance-dialog input[type=checkbox] { margin-right: 6px; }
+.governance-preview { width: min(900px, 90vw) !important; max-width: 90vw !important; }
+.governance-preview .modal-header { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.governance-preview .modal-body { max-height: 72vh; overflow: auto; }
+.governance-preview iframe { width: 100%; height: 60vh; border: 1px solid var(--border-color); }
+.governance-preview img { max-width: 100%; object-fit: contain; }
+.governance-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: monospace; }

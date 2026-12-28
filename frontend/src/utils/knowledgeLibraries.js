@@ -56,3 +56,18 @@ export function scopeRequest(mode, ids = []) {
   if (!ids.length || ids.length > MAX_KB_SELECTION) throw new Error('请指定 1–5 个知识库');
   return { kbMode: 'manual', kbIds: [...ids] };
 }
+
+// Normal owner/shared-management actions cannot bypass the governance lifecycle.
+export function ordinaryDocumentStatus(status) {
+  const labels = {
+    PENDING: ['待处理', 'pending'], PROCESSING: ['处理中', 'processing'],
+    COMPLETED: ['已完成', 'completed'], FAILED: ['失败', 'failed'],
+    ARCHIVED: ['已归档（仅治理台恢复）', 'archived'],
+    DELETING: ['删除处理中／需治理处理', 'deleting'],
+  };
+  const [text, className] = labels[status] || [String(status ?? '未知'), ''];
+  return { text, className };
+}
+export function canDeleteOrdinaryDocument(doc) {
+  return ['COMPLETED', 'FAILED'].includes(doc?.status);
+}

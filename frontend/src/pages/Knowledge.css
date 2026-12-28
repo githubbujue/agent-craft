@@ -120,3 +120,13 @@
   background-color: var(--danger-soft);
   color: var(--danger);
 }
+
+/* Governance states are read-only in normal knowledge management. */
+.status-badge.archived {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+.status-badge.deleting {
+  background: var(--warning-soft);
+  color: var(--warning);
+}

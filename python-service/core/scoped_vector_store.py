@@ -225,6 +225,7 @@ class ScopedVectorStore:
         combined = [d for d in combined if refreshed_docs.get(d.metadata["doc_id"], (None,))[0] == d.metadata["kb_id"]]
         for d in combined:
             d.metadata["kb_name"] = refreshed_libraries[d.metadata["kb_id"]].name
+            d.metadata["source"] = refreshed_docs[d.metadata["doc_id"]][1]
         combined.sort(key=lambda d: d.metadata["score"], reverse=True)
         # This is a candidate stage trace, not a claim of final evidence/citations.
         publish_step("knowledge_scope", {"mode": scope.mode,

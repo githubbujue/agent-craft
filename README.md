@@ -187,3 +187,7 @@ React 18 / Vite · MySQL / Redis · 通义千问 / DeepSeek（百炼 OpenAI 兼�
 - 既有项目升级应先备份并在维护窗口运行两份专用幂等Stage8 SQL，再同步加载Java、Python及前端；不要用历史 `sql/init.sql` 升级正式库。个人库写入后不得直接退回旧版无库权限的程序。
 
 第六阶段实测：14道端到端题完成，12道有标准答案题为7完全正确/3部分正确/2缺金标准依据，2道无答案题适当处理。同6题配对 Hit@5 由1/6到3/6（改写+简单关键词重排，不是 cross-encoder 证据）；0.35仅候选诊断，不改正式0.45阈值。8/8 SSE故障无错误assistant/QA落库，2个恢复通过。最终回归 Java138、Python289、Node9，前端构建成功。
+
+### 超级管理员治理
+
+[第八阶段补充：独立文档治理、审计与显式授权](docs/stage8-super-admin-governance.md)。治理权限不会扩大 Agent 的私人知识检索权限。

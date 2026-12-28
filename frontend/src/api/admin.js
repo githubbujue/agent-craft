@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { governanceId, governanceReason } from '../utils/governance.js';
 import { knowledgeForm } from '../utils/knowledgeLibraries.js';
 import { clearAdminSession } from '../utils/accountSecurity.js';
 
@@ -30,8 +31,9 @@ api.interceptors.response.use(
       if (blob?.type?.includes('application/json')) {
         return blob.text().then(text => {
           let message = '下载失败';
-          try { message = JSON.parse(text).message || message; } catch { /* non-JSON body */ }
-          throw new Error(message);
+          let resultCode;
+          try { const result = JSON.parse(text); message = result.message || message; resultCode = result.code; } catch { /* non-JSON body */ }
+          const error = new Error(message); error.resultCode = resultCode; throw error;
         });
       }
       return blob;
@@ -39,7 +41,9 @@ api.interceptors.response.use(
     if (response.data.code === 200) {
       return response.data;
     }
-    return Promise.reject(new Error(response.data.message || 'Request failed'));
+    const error = new Error(response.data.message || 'Request failed');
+    error.resultCode = response.data.code;
+    return Promise.reject(error);
   },
   error => {
     // Unauthorized - clear token and redirect to login
@@ -86,6 +90,23 @@ export const knowledgeManagementAPI = {
   view: (id) => api.get(`/knowledge/view/${id}`, { baseURL: '/api' }),
   download: (id) => api.get(`/knowledge/download/${id}`, { baseURL: '/api', responseType: 'blob' }),
   retryParse: (id) => api.post('/knowledge/retry-parse', { id }),
+};
+
+// Governance deliberately uses a distinct, capability-checked admin namespace.
+export const governanceAPI = {
+  capability: () => api.get('/governance/capability'),
+  libraries: (page = 1, size = 20) => api.get('/governance/libraries', { params: { page, size } }),
+  documents: (kbId, page = 1, size = 20) => api.get(`/governance/libraries/${governanceId(kbId)}/documents`, { params: { page, size } }),
+  audit: (page = 1, size = 20) => api.get('/governance/audit', { params: { page, size } }),
+  preview: (docId, reasonCode) => api.post(`/governance/documents/${governanceId(docId)}/preview`, governanceReason(reasonCode), { responseType: 'blob' }),
+  download: (docId, reasonCode) => api.post(`/governance/documents/${governanceId(docId)}/download`, governanceReason(reasonCode), { responseType: 'blob' }),
+  rename: (docId, name, reasonCode) => api.patch(`/governance/documents/${governanceId(docId)}/rename`, { name, ...governanceReason(reasonCode) }),
+  archive: (docId, reasonCode) => api.post(`/governance/documents/${governanceId(docId)}/archive`, governanceReason(reasonCode)),
+  restore: (docId, reasonCode) => api.post(`/governance/documents/${governanceId(docId)}/restore`, governanceReason(reasonCode)),
+  delete: (docId, reasonCode, confirm) => {
+    if (confirm !== true) throw new Error('必须明确确认永久删除');
+    return api.delete(`/governance/documents/${governanceId(docId)}`, { data: { ...governanceReason(reasonCode), confirm: true } });
+  },
 };
 
 export const qaLogAPI = {

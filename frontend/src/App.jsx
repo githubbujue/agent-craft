@@ -15,6 +15,7 @@ import AgentRunManagement from './pages/admin/AgentRunManagement';
 import KnowledgeInspection from './pages/admin/KnowledgeInspection';
 import Reports from './pages/admin/Reports';
 import AdminChat from './pages/admin/AdminChat';
+import SuperAdminGovernance from './pages/admin/SuperAdminGovernance';
 import EvalDashboard from './pages/admin/EvalDashboard';
 import AccountSettings from './pages/AccountSettings';
 
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="users" element={<UserManagement />} />
           <Route path="memory" element={<MemoryManagement />} />
           <Route path="knowledge" element={<KnowledgeManagement />} />
+          <Route path="governance" element={<SuperAdminGovernance />} />
           <Route path="logs" element={<QaLogManagement />} />
           <Route path="agent-runs" element={<AgentRunManagement />} />
           <Route path="inspection" element={<KnowledgeInspection />} />

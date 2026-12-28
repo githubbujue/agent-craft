@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { availableLibraries, canManageLibrary, scopedSelection, libraryLabel, sourceLibraryLabel, knowledgeForm, MAX_KB_SELECTION, scopeRequest } from '../src/utils/knowledgeLibraries.js';
+import { availableLibraries, canManageLibrary, scopedSelection, libraryLabel, sourceLibraryLabel, knowledgeForm, MAX_KB_SELECTION, scopeRequest, ordinaryDocumentStatus, canDeleteOrdinaryDocument } from '../src/utils/knowledgeLibraries.js';
 import userAxios, { knowledgeAPI, chatAPI } from '../src/api/index.js';
 import adminAxios, { knowledgeManagementAPI } from '../src/api/admin.js';
 
@@ -104,4 +104,13 @@ test('actual user SSE client sends kbIds without altering the SSE event contract
     await chatAPI.sendMessageStream({ userId: 7, conversationId: 1, content: 'auto', ...scopeRequest() }, { onError: error => { throw error; } });
     assert.deepEqual(captured.body, { userId: 7, conversationId: 1, content: 'auto', kbMode: 'auto' });
   } finally { globalThis.fetch = oldFetch; }
+});
+
+
+test('ordinary management displays governance statuses but blocks lifecycle deletion', () => {
+  assert.deepEqual(ordinaryDocumentStatus('ARCHIVED'), {text:'已归档（仅治理台恢复）', className:'archived'});
+  assert.deepEqual(ordinaryDocumentStatus('DELETING'), {text:'删除处理中／需治理处理', className:'deleting'});
+  assert.equal(canDeleteOrdinaryDocument({status:'COMPLETED'}), true);
+  assert.equal(canDeleteOrdinaryDocument({status:'FAILED'}), true);
+  for (const status of ['ARCHIVED','DELETING','PENDING','PROCESSING','UNKNOWN',undefined]) assert.equal(canDeleteOrdinaryDocument({status}), false);
 });
